@@ -21,6 +21,7 @@
     "seed:content-stories-2": "tsx prisma/seed-content-stories-2.ts",
     "seed:content-stories-3": "tsx prisma/seed-content-stories-3.ts",
     "seed:content-stories-4": "tsx prisma/seed-content-stories-4.ts",
+    "seed:content-stories-5": "tsx prisma/seed-content-stories-5.ts",
     "seed:gymops": "tsx prisma/seed-gymops.ts",
     "seed:taxonomy": "tsx prisma/seed-taxonomy.ts",
     "publish:batch": "tsx prisma/publish-batch.ts",
