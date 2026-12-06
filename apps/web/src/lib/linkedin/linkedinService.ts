@@ -14,6 +14,8 @@ export interface PublishLinkedInPostResult {
   error?: string;
   /** True when an image was requested but the post went out as plain text instead. */
   imageSkipped?: boolean;
+  /** True when LinkedIn rejected the access token itself (expired, revoked or invalid). */
+  tokenExpired?: boolean;
 }
 
 export interface PostImage {
@@ -130,7 +132,8 @@ export async function publishLinkedInPost(text: string, image?: PostImage): Prom
 
     if (!response.ok) {
       const data = await response.json().catch(() => null);
-      return { success: false, postUrn: null, error: data?.message ?? `LinkedIn API error (${response.status}).` };
+      const error: string = data?.message ?? `LinkedIn API error (${response.status}).`;
+      return { success: false, postUrn: null, error, tokenExpired: response.status === 401 || /token.*(expired|revoked|invalid)/i.test(error) };
     }
 
     return { success: true, postUrn: response.headers.get("x-restli-id"), imageSkipped };

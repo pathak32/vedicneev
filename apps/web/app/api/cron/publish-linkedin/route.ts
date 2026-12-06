@@ -41,6 +41,7 @@ export async function GET(request: Request) {
   });
 
   const results: { id: string; ok: boolean; error?: string }[] = [];
+  let tokenExpired = false;
   for (const block of due) {
     const text = composeLinkedInPost(block);
     // Maths posts get an image card when LINKEDIN_IMAGE_CARDS=true; null means plain text.
@@ -49,6 +50,7 @@ export async function GET(request: Request) {
     if (card && result.imageSkipped) console.warn("[LinkedIn card] image could not be attached; posted as text.");
     if (!result.success) {
       results.push({ id: block.id, ok: false, error: result.error });
+      if (result.tokenExpired) tokenExpired = true;
       continue;
     }
     await prisma.contentBlock.update({
@@ -61,5 +63,22 @@ export async function GET(request: Request) {
     results.push({ id: block.id, ok: true });
   }
 
-  return NextResponse.json({ success: true, published: results.filter((r) => r.ok).length, results });
+  const published = results.filter((r) => r.ok).length;
+  // A failed post answers 502, not 200, so the scheduler's own failure alert
+  // (GitHub's red run and email, cron-job.org's failure notice) fires instead of
+  // reporting a quiet success. An expired token is called out by name.
+  if (results.some((r) => !r.ok)) {
+    return NextResponse.json(
+      {
+        success: false,
+        published,
+        tokenExpired,
+        error: tokenExpired ? "LinkedIn access token expired or revoked. Generate a new LINKEDIN_ACCESS_TOKEN and redeploy." : "A scheduled post failed to publish.",
+        results,
+      },
+      { status: 502 }
+    );
+  }
+
+  return NextResponse.json({ success: true, published, results });
 }
