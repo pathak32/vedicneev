@@ -96,6 +96,123 @@ async function createPost(
   });
 }
 
+export interface PostVideo {
+  bytes: Uint8Array;
+  /** Short title LinkedIn shows with the video. */
+  title: string;
+}
+
+const VIDEO_READY_TIMEOUT_MS = 45_000;
+const VIDEO_POLL_INTERVAL_MS = 3_000;
+
+/**
+ * Uploads an MP4 through the same register-upload flow as images, with the
+ * feedshare-video recipe (Share on LinkedIn, w_member_social), then waits
+ * until LinkedIn has finished processing it. Returns the asset URN, or an
+ * error message. Never throws.
+ */
+async function uploadVideo(
+  accessToken: string,
+  authorUrn: string,
+  bytes: Uint8Array
+): Promise<{ asset: string } | { error: string }> {
+  try {
+    const register = await fetch("https://api.linkedin.com/v2/assets?action=registerUpload", {
+      method: "POST",
+      headers: authHeaders(accessToken),
+      body: JSON.stringify({
+        registerUploadRequest: {
+          recipes: ["urn:li:digitalmediaRecipe:feedshare-video"],
+          owner: authorUrn,
+          serviceRelationships: [{ relationshipType: "OWNER", identifier: "urn:li:userGeneratedContent" }],
+        },
+      }),
+    });
+    if (!register.ok) {
+      const data = await register.json().catch(() => null);
+      return { error: data?.message ?? `Video register failed (${register.status}).` };
+    }
+
+    const registered = await register.json();
+    const uploadUrl: string | undefined =
+      registered?.value?.uploadMechanism?.["com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest"]?.uploadUrl;
+    const asset: string | undefined = registered?.value?.asset;
+    if (!uploadUrl || !asset) return { error: "LinkedIn gave no upload address for the video." };
+
+    const upload = await fetch(uploadUrl, {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/octet-stream" },
+      body: bytes as unknown as BodyInit,
+    });
+    if (!upload.ok) return { error: `Video upload failed (${upload.status}).` };
+
+    // The post can only reference the video once processing has finished.
+    const assetId = asset.split(":").pop();
+    const deadline = Date.now() + VIDEO_READY_TIMEOUT_MS;
+    while (Date.now() < deadline) {
+      const check = await fetch(`https://api.linkedin.com/v2/assets/${assetId}`, { headers: authHeaders(accessToken) });
+      if (check.ok) {
+        const info = await check.json().catch(() => null);
+        const status: string | undefined = info?.recipes?.[0]?.status;
+        if (status === "AVAILABLE") return { asset };
+        if (status === "PROCESSING_FAILED" || status === "CLIENT_ERROR") return { error: `LinkedIn could not process the video (${status}).` };
+      }
+      await new Promise((resolve) => setTimeout(resolve, VIDEO_POLL_INTERVAL_MS));
+    }
+    return { error: "LinkedIn was still processing the video after 45 seconds." };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "Video upload failed." };
+  }
+}
+
+/**
+ * Publishes one video post as LINKEDIN_AUTHOR_URN. Unlike the image path
+ * there is deliberately no text-only fallback: a daily video post that went
+ * out as bare text would use up the day's slot without the video.
+ */
+export async function publishLinkedInVideoPost(text: string, video: PostVideo): Promise<PublishLinkedInPostResult> {
+  const accessToken = process.env.LINKEDIN_ACCESS_TOKEN;
+  const authorUrn = process.env.LINKEDIN_AUTHOR_URN;
+
+  if (!accessToken || !authorUrn) {
+    return { success: false, postUrn: null, error: "LINKEDIN_ACCESS_TOKEN / LINKEDIN_AUTHOR_URN not configured." };
+  }
+
+  const uploaded = await uploadVideo(accessToken, authorUrn, video.bytes);
+  if ("error" in uploaded) {
+    return { success: false, postUrn: null, error: uploaded.error, tokenExpired: /401|token.*(expired|revoked|invalid)/i.test(uploaded.error) };
+  }
+
+  try {
+    const response = await fetch("https://api.linkedin.com/v2/ugcPosts", {
+      method: "POST",
+      headers: authHeaders(accessToken),
+      body: JSON.stringify({
+        author: authorUrn,
+        lifecycleState: "PUBLISHED",
+        specificContent: {
+          "com.linkedin.ugc.ShareContent": {
+            shareCommentary: { text },
+            shareMediaCategory: "VIDEO",
+            media: [{ status: "READY", media: uploaded.asset, title: { text: video.title } }],
+          },
+        },
+        visibility: { "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC" },
+      }),
+    });
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => null);
+      const error: string = data?.message ?? `LinkedIn API error (${response.status}).`;
+      return { success: false, postUrn: null, error, tokenExpired: response.status === 401 || /token.*(expired|revoked|invalid)/i.test(error) };
+    }
+
+    return { success: true, postUrn: response.headers.get("x-restli-id") };
+  } catch (error) {
+    return { success: false, postUrn: null, error: error instanceof Error ? error.message : "Failed to publish." };
+  }
+}
+
 /**
  * Publishes share content as the configured LINKEDIN_AUTHOR_URN (an
  * organization or member URN, e.g. "urn:li:organization:12345678"). With an
