@@ -1,0 +1,69 @@
+// Posts a daily video as an Instagram Reel and as a Facebook Page Reel through
+// Meta's Graph API, with the Page access token from meta-token.mjs. Both use
+// Meta's resumable upload to rupload.facebook.com, so the video needs no
+// public URL. Runs inside the GitHub workflow.
+const GRAPH = "https://graph.facebook.com/v26.0";
+const RUPLOAD = "https://rupload.facebook.com";
+const VERSION = "v26.0";
+const POLL_MS = 10_000;
+const POLL_LIMIT_MS = 5 * 60_000;
+
+export const instagramSecrets = ["META_PAGE_ACCESS_TOKEN", "INSTAGRAM_USER_ID"];
+export const facebookSecrets = ["META_PAGE_ACCESS_TOKEN", "FACEBOOK_PAGE_ID"];
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export async function graph(method, path, params, token) {
+  const body = new URLSearchParams({ ...params, access_token: token });
+  const url = method === "GET" ? `${GRAPH}/${path}?${body}` : `${GRAPH}/${path}`;
+  const response = await fetch(url, method === "GET" ? {} : { method, body });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.error) throw new Error(data.error?.message ?? `Graph API error ${response.status}`);
+  return data;
+}
+
+async function rupload(path, bytes, token) {
+  const response = await fetch(`${RUPLOAD}/${path}`, {
+    method: "POST",
+    headers: {
+      Authorization: `OAuth ${token}`,
+      offset: "0",
+      file_size: String(bytes.byteLength),
+      "Content-Type": "application/octet-stream",
+    },
+    body: bytes,
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.success === false || data.error) {
+    throw new Error(`Video upload to Meta failed: ${data.error?.message ?? data.debug_info?.message ?? response.status}`);
+  }
+}
+
+/** Instagram Reel; returns { id }. Throws on any failure. */
+export async function postToInstagram({ bytes, caption }, env = process.env) {
+  const token = env.META_PAGE_ACCESS_TOKEN;
+  const igUser = env.INSTAGRAM_USER_ID;
+  const container = await graph("POST", `${igUser}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true" }, token);
+  await rupload(`ig-api-upload/${VERSION}/${container.id}`, bytes, token);
+
+  const deadline = Date.now() + POLL_LIMIT_MS;
+  for (;;) {
+    const { status_code: status } = await graph("GET", container.id, { fields: "status_code" }, token);
+    if (status === "FINISHED") break;
+    if (status !== "IN_PROGRESS") throw new Error(`Instagram could not process the video (${status}).`);
+    if (Date.now() > deadline) throw new Error("Instagram was still processing the video after 5 minutes.");
+    await sleep(POLL_MS);
+  }
+  const published = await graph("POST", `${igUser}/media_publish`, { creation_id: container.id }, token);
+  return { id: published.id };
+}
+
+/** Facebook Page Reel; returns { id }. Throws on any failure. */
+export async function postToFacebook({ bytes, caption }, env = process.env) {
+  const token = env.META_PAGE_ACCESS_TOKEN;
+  const page = env.FACEBOOK_PAGE_ID;
+  const { video_id: videoId } = await graph("POST", `${page}/video_reels`, { upload_phase: "start" }, token);
+  await rupload(`video-upload/${VERSION}/${videoId}`, bytes, token);
+  await graph("POST", `${page}/video_reels`, { upload_phase: "finish", video_id: videoId, video_state: "PUBLISHED", description: caption }, token);
+  return { id: videoId, url: `https://www.facebook.com/reel/${videoId}` };
+}

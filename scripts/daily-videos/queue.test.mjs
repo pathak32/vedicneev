@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { linkedinProblem, nextDue } from "./queue.mjs";
+import { captionProblem, isQueueVideoPath, linkedinProblem, nextDue } from "./queue.mjs";
 
 const base = { video: "daily-videos/x.mp4", captions: { linkedin: "hi" }, postAfter: "2026-12-27T03:30:00Z" };
 const now = new Date("2026-12-27T04:00:00Z");
@@ -41,4 +41,56 @@ test("rejects a first line without the link or too long to show", () => {
 test("requires a first comment with the full link", () => {
   assert.match(linkedinProblem({ captions: good.captions }), /firstComment/);
   assert.match(linkedinProblem({ ...good, firstComment: { linkedin: "vedicmindai.in" } }), /firstComment/);
+});
+
+
+const yt = { title: "45 × 11 in 2 seconds #Shorts", description: "Free try karein 👉 https://vedicmindai.in", madeForKids: false };
+
+test("checks YouTube title, description link and the made-for-kids choice", () => {
+  assert.equal(captionProblem({ captions: { youtube: yt } }, "youtube"), null);
+  assert.match(captionProblem({ captions: { youtube: { ...yt, madeForKids: undefined } } }, "youtube"), /madeForKids/);
+  assert.match(captionProblem({ captions: { youtube: { ...yt, title: "a < b" } } }, "youtube"), /< or >/);
+  assert.match(captionProblem({ captions: { youtube: { ...yt, description: "no link" } } }, "youtube"), /must include/);
+  assert.match(captionProblem({ captions: { youtube: { ...yt, title: "x".repeat(101) } } }, "youtube"), /title/);
+  assert.equal(captionProblem({ captions: { youtube: { ...yt, privacy: "unlisted" } } }, "youtube"), null);
+  assert.match(captionProblem({ captions: { youtube: { ...yt, privacy: "hidden" } } }, "youtube"), /privacy/);
+});
+
+test("checks Instagram length and hashtag count, and Facebook text", () => {
+  assert.equal(captionProblem({ captions: { instagram: "Link bio mein 👆 #vedicmaths" } }, "instagram"), null);
+  assert.match(captionProblem({ captions: { instagram: Array.from({ length: 31 }, (_, i) => `#t${i}`).join(" ") } }, "instagram"), /hashtags/);
+  assert.equal(captionProblem({ captions: { facebook: "Free try karein 👉 https://vedicmindai.in" } }, "facebook"), null);
+  assert.match(captionProblem({ captions: { facebook: "" } }, "facebook"), /must be text/);
+});
+
+test("allows only videos under daily-videos/", () => {
+  assert.equal(isQueueVideoPath("daily-videos/2026-12-27/vedic-maths.mp4"), true);
+  assert.equal(isQueueVideoPath("daily-videos/../secret.mp4"), false);
+  assert.equal(isQueueVideoPath("apps/web/x.mp4"), false);
+});
+
+test("a per-platform postAfter makes each platform wait for its own time", async () => {
+  const entry = { ...base, id: "r", approved: true, captions: { facebook: "a", instagram: "b" }, postAfter: { facebook: "2026-12-27T03:00:00Z", instagram: "2026-12-27T14:00:00Z" } };
+  assert.equal(nextDue({ entries: [entry] }, "facebook", now).id, "r");
+  assert.equal(nextDue({ entries: [entry] }, "instagram", now), null);
+});
+
+test("the rotation moves each video Facebook, then Instagram, then YouTube", async () => {
+  const { rotationTimes, nextFirstSlot } = await import("./rotation.mjs");
+  // 10:00 AM IST on Dec 28 -> first slot 12:30 PM IST (07:00 UTC).
+  const first = nextFirstSlot({ entries: [] }, new Date("2026-12-28T04:30:00Z"));
+  assert.equal(first.toISOString(), "2026-12-28T07:00:00.000Z");
+  assert.deepEqual(rotationTimes(first), {
+    facebook: "2026-12-28T07:00:00.000Z",
+    instagram: "2026-12-28T14:00:00.000Z",
+    youtube: "2026-12-29T07:00:00.000Z",
+    linkedin: "2026-12-28T07:00:00.000Z",
+  });
+  // The next video takes the evening Facebook slot and skips LinkedIn.
+  const second = nextFirstSlot({ entries: [{ postAfter: rotationTimes(first) }] }, new Date("2026-12-28T04:30:00Z"));
+  assert.deepEqual(rotationTimes(second), {
+    facebook: "2026-12-28T14:00:00.000Z",
+    instagram: "2026-12-29T07:00:00.000Z",
+    youtube: "2026-12-29T14:00:00.000Z",
+  });
 });

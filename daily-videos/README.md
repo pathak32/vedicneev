@@ -8,6 +8,15 @@ The daily status videos and their captions, posted by the
   post (`postAfter`, UTC) and `approved`.
 - **Nothing posts until `approved` is `true`.** It is set only after Hitesh OKs
   that exact video and caption.
+- `captions` holds one entry per platform; a platform with no caption is skipped:
+  - `linkedin`: text (format below), plus `firstComment.linkedin`.
+  - `youtube`: `{ "title", "description", "madeForKids" }`. Title up to 100
+    characters, no `<` or `>`; the description must include
+    `https://vedicmindai.in`; `madeForKids` is Hitesh's choice (true or false);
+    optional `"privacy"`: `public` (default), `unlisted` or `private`.
+  - `instagram`: text up to 2,200 characters and 30 hashtags. Links in
+    Instagram captions aren't clickable, so point to the link in the bio.
+  - `facebook`: text up to 5,000 characters.
 - After each attempt the workflow writes the result under `posted`. An attempt
   is never retried automatically; to retry a failed one, delete its `posted`
   entry by hand after checking LinkedIn that it did not go out.
@@ -32,3 +41,90 @@ long, or if the first comment is missing.
 LinkedIn puts the poster's name over the top of a video and the caption over
 the bottom, so keep headings and key text out of the top 20% and the bottom
 15% of the frame.
+
+## One-time setup for YouTube, Instagram and Facebook
+
+Until its secrets are set, a platform is skipped. Run the two helper scripts
+on your own computer, inside this repo, and keep the tokens out of chat.
+
+### YouTube (about 15 minutes)
+
+1. In Google Cloud Console, create a project and enable **YouTube Data API v3**.
+2. Under **OAuth consent screen**: External, add your email, add the scope
+   `https://www.googleapis.com/auth/youtube.upload`, then set the publishing
+   status to **In production**. In testing mode the token stops working after 7 days.
+3. Under **Credentials**, create an **OAuth client ID** of type **Desktop app**.
+4. Run `node scripts/daily-videos/youtube-auth.mjs <CLIENT_ID> <CLIENT_SECRET>`,
+   open the link, pick the Google account that owns the channel and allow it.
+   Google shows an "unverified app" warning for your own app: choose
+   Advanced, then continue.
+
+### Instagram and Facebook (about 20 minutes)
+
+1. Make sure the Instagram account is a **professional** account (Creator or
+   Business) and is linked to the Facebook Page.
+2. At developers.facebook.com, create a **Business** app and add the use cases
+   for managing Page content and publishing to Instagram.
+3. In **Graph API Explorer**, pick the app, choose **Get User Access Token** with
+   `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`,
+   `instagram_basic`, `instagram_content_publish` and `business_management`,
+   and pick the Page and Instagram account when asked.
+4. Run `node scripts/daily-videos/meta-token.mjs <APP_ID> <APP_SECRET> <TOKEN>`
+   (App ID and secret are under App settings > Basic). It prints the Page ID,
+   the Instagram account ID and a Page token that doesn't expire.
+5. Switch the app to **Live** mode (it asks for a privacy policy URL). Posts
+   from an app in Development mode may be visible only to people with a role
+   on the app.
+
+### Save the secrets
+
+```bash
+for name in YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN \
+            META_PAGE_ACCESS_TOKEN INSTAGRAM_USER_ID FACEBOOK_PAGE_ID; do
+  gh secret set "$name" -R pathak32/vedicneev   # paste each value when asked
+done
+```
+
+### Check before anything posts
+
+Run Actions > Publish daily videos > Run workflow with **mode: check** (the
+default). It confirms each secret works and prints the YouTube sign-in result,
+the Facebook Page name, the Instagram username and today's Instagram posting
+count. It posts nothing. Locally: `node scripts/daily-videos/check.mjs` with the
+same variables set.
+
+For the first YouTube test, set `"privacy": "unlisted"` in that entry's
+`captions.youtube`, so only people with the link can see it. Switch it to
+public in YouTube Studio once it looks right. Instagram and Facebook have no
+hidden option, so their first test is a real post.
+
+
+## Rotation across Facebook, Instagram and YouTube
+
+Each new video goes to Facebook in one slot (12:30 PM or 7:30 PM India time),
+Instagram in the next slot and YouTube in the one after, so every platform gets
+a different video in each slot. LinkedIn takes only the 12:30 PM videos.
+`node scripts/daily-videos/rotation.mjs <entry id>` writes those times into the
+entry's `postAfter`. It posts nothing; an entry still posts only with
+`"approved": true`, and no schedule runs the workflow until Hitesh says yes.
+
+## Hitesh's voice on the videos
+
+Hitesh records a week of scripts at once, one phone voice note per script,
+numbered to match the script list. Before a video goes to him for approval,
+its clip is mixed in:
+
+    node scripts/daily-videos/add-voice.mjs <video.mp4> <clip.m4a> <out.mp4> [--start 0.5]
+
+The picture and captions stay exactly as they are; the voice is cleaned up and
+the music dips under it while he speaks. Any phone format works (.m4a, .mp3,
+.ogg/.opus, .wav). A clip longer than the video is refused. A video with no
+clip goes out with music only. Clips are kept outside the repo; only the
+finished, approved video is committed here.
+
+## Schedule
+
+The workflow runs by itself at 12:30 PM and 7:30 PM India time (plus a retry
+30 minutes later) and posts only entries with "approved": true whose time has
+come. Add a new approved entry, then give it its slots with
+`node scripts/daily-videos/rotation.mjs <entry id>`.
