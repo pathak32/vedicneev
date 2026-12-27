@@ -5,9 +5,17 @@ name: Publish daily videos
 # its postAfter time has passed, and it was never attempted before on that
 # platform. Each attempt is committed back to the queue, so nothing posts twice.
 #
-# Manual runs only for now (Actions > Publish daily videos > Run workflow).
-# A schedule is added only after Hitesh says yes to one.
+# Runs by itself at 12:30 PM and 7:30 PM India time (07:00 and 14:00 UTC),
+# with a second try 30 minutes later in case GitHub skips or delays a run;
+# Hitesh said yes to this schedule on Dec 27, 2026. Scheduled runs work on
+# main and only ever post approved, due videos. Manual runs still work
+# (Actions > Publish daily videos > Run workflow).
 on:
+  schedule:
+    - cron: "0 7 * * *"
+    - cron: "30 7 * * *"
+    - cron: "0 14 * * *"
+    - cron: "30 14 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -28,6 +36,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Scheduled runs start on the default branch (master, a mirror of
+          # main); post from main so the queue updates land where work happens.
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -42,7 +54,7 @@ jobs:
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
         run: node scripts/daily-videos/check.mjs
       - name: Post approved, due videos
-        if: inputs.mode == 'publish'
+        if: github.event_name == 'schedule' || inputs.mode == 'publish'
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           # YouTube, Instagram and Facebook post only once these secrets are set

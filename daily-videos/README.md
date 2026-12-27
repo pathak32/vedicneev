@@ -107,3 +107,24 @@ a different video in each slot. LinkedIn takes only the 12:30 PM videos.
 `node scripts/daily-videos/rotation.mjs <entry id>` writes those times into the
 entry's `postAfter`. It posts nothing; an entry still posts only with
 `"approved": true`, and no schedule runs the workflow until Hitesh says yes.
+
+## Hitesh's voice on the videos
+
+Hitesh records a week of scripts at once, one phone voice note per script,
+numbered to match the script list. Before a video goes to him for approval,
+its clip is mixed in:
+
+    node scripts/daily-videos/add-voice.mjs <video.mp4> <clip.m4a> <out.mp4> [--start 0.5]
+
+The picture and captions stay exactly as they are; the voice is cleaned up and
+the music dips under it while he speaks. Any phone format works (.m4a, .mp3,
+.ogg/.opus, .wav). A clip longer than the video is refused. A video with no
+clip goes out with music only. Clips are kept outside the repo; only the
+finished, approved video is committed here.
+
+## Schedule
+
+The workflow runs by itself at 12:30 PM and 7:30 PM India time (plus a retry
+30 minutes later) and posts only entries with "approved": true whose time has
+come. Add a new approved entry, then give it its slots with
+`node scripts/daily-videos/rotation.mjs <entry id>`.

@@ -25,6 +25,8 @@ const saveQueue = (queue, message) => {
   writeFileSync(QUEUE_PATH, JSON.stringify(queue, null, 2) + "\n");
   git("add", QUEUE_PATH);
   git("commit", "-m", message);
+  // Someone may have pushed while this run was posting; replay on top.
+  git("pull", "--rebase", "--quiet");
   git("push");
 };
 
