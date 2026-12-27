@@ -79,7 +79,7 @@ for (const platform of PLATFORMS) {
     } else {
       const bytes = readFileSync(entry.video);
       const posted = await DIRECT[platform].post({ bytes, caption: entry.captions[platform] });
-      result = { status: "posted", id: posted.id, ...(posted.url ? { url: posted.url } : {}), ...(posted.privacy ? { privacy: posted.privacy } : {}) };
+      result = { status: "posted", id: posted.id, ...(posted.url ? { url: posted.url } : {}), ...(posted.privacy ? { privacy: posted.privacy } : {}), ...(posted.channel ? { channel: posted.channel } : {}) };
     }
   } catch (error) {
     // A timeout may still have posted, so this is recorded as failed and never retried automatically.

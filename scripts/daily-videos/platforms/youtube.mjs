@@ -56,5 +56,5 @@ export async function postToYouTube({ bytes, caption }, env = process.env) {
   const upload = await fetch(location, { method: "PUT", headers: { "Content-Type": "video/mp4" }, body: bytes });
   const video = await upload.json().catch(() => ({}));
   if (!upload.ok || !video.id) throw new Error(`YouTube upload failed: ${video.error?.message ?? upload.status}`);
-  return { id: video.id, url: `https://youtube.com/shorts/${video.id}`, privacy: video.status?.privacyStatus };
+  return { id: video.id, url: `https://youtube.com/shorts/${video.id}`, privacy: video.status?.privacyStatus, channel: video.snippet?.channelTitle };
 }
