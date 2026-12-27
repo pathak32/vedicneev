@@ -24,8 +24,9 @@
           "at": "2026-12-27T05:13:55.760Z"
         },
         "youtube": {
-          "status": "sending",
-          "at": "2026-12-27T11:10:17.292Z"
+          "status": "failed",
+          "error": "YouTube upload could not start: Unauthorized",
+          "at": "2026-12-27T11:10:18.887Z"
         }
       }
     }
