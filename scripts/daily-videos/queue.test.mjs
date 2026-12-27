@@ -52,6 +52,8 @@ test("checks YouTube title, description link and the made-for-kids choice", () =
   assert.match(captionProblem({ captions: { youtube: { ...yt, title: "a < b" } } }, "youtube"), /< or >/);
   assert.match(captionProblem({ captions: { youtube: { ...yt, description: "no link" } } }, "youtube"), /must include/);
   assert.match(captionProblem({ captions: { youtube: { ...yt, title: "x".repeat(101) } } }, "youtube"), /title/);
+  assert.equal(captionProblem({ captions: { youtube: { ...yt, privacy: "unlisted" } } }, "youtube"), null);
+  assert.match(captionProblem({ captions: { youtube: { ...yt, privacy: "hidden" } } }, "youtube"), /privacy/);
 });
 
 test("checks Instagram length and hashtag count, and Facebook text", () => {

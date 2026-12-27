@@ -9,6 +9,12 @@ name: Publish daily videos
 # A schedule is added only after Hitesh says yes to one.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = only test the secrets and post nothing; publish = post approved, due videos"
+        type: choice
+        options: [check, publish]
+        default: check
 
 permissions:
   contents: write
@@ -25,7 +31,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check the secrets (posts nothing)
+        if: inputs.mode == 'check'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+        run: node scripts/daily-videos/check.mjs
       - name: Post approved, due videos
+        if: inputs.mode == 'publish'
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           # YouTube, Instagram and Facebook post only once these secrets are set

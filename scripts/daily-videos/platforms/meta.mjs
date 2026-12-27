@@ -13,7 +13,7 @@ export const facebookSecrets = ["META_PAGE_ACCESS_TOKEN", "FACEBOOK_PAGE_ID"];
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function graph(method, path, params, token) {
+export async function graph(method, path, params, token) {
   const body = new URLSearchParams({ ...params, access_token: token });
   const url = method === "GET" ? `${GRAPH}/${path}?${body}` : `${GRAPH}/${path}`;
   const response = await fetch(url, method === "GET" ? {} : { method, body });

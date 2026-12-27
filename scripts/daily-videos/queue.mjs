@@ -1,6 +1,8 @@
 // Pure queue logic for the daily video poster, kept separate from git and
 // network calls so it can be tested with `node --test`.
 
+// "unlisted" is for a first test: only people with the link can see it.
+export const YOUTUBE_PRIVACY = ["public", "unlisted", "private"];
 export const PLATFORMS = ["linkedin", "youtube", "instagram", "facebook"];
 
 /**
@@ -60,6 +62,7 @@ export function captionProblem(entry, platform) {
     if (typeof description !== "string" || !description.includes(`https://${SITE}`)) return `the YouTube description must include https://${SITE}`;
     if ([...description].length > YOUTUBE_DESCRIPTION_MAX) return `the YouTube description is longer than ${YOUTUBE_DESCRIPTION_MAX} characters`;
     if (typeof madeForKids !== "boolean") return "captions.youtube.madeForKids must be true or false (Hitesh decides)";
+    if (caption.privacy !== undefined && !YOUTUBE_PRIVACY.includes(caption.privacy)) return `captions.youtube.privacy must be one of ${YOUTUBE_PRIVACY.join(", ")}`;
     return null;
   }
   if (typeof caption !== "string" || caption.trim() === "") return `captions.${platform} must be text`;

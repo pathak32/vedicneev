@@ -12,7 +12,8 @@ The daily status videos and their captions, posted by the
   - `linkedin`: text (format below), plus `firstComment.linkedin`.
   - `youtube`: `{ "title", "description", "madeForKids" }`. Title up to 100
     characters, no `<` or `>`; the description must include
-    `https://vedicmindai.in`; `madeForKids` is Hitesh's choice (true or false).
+    `https://vedicmindai.in`; `madeForKids` is Hitesh's choice (true or false);
+    optional `"privacy"`: `public` (default), `unlisted` or `private`.
   - `instagram`: text up to 2,200 characters and 30 hashtags. Links in
     Instagram captions aren't clickable, so point to the link in the bio.
   - `facebook`: text up to 5,000 characters.
@@ -83,3 +84,17 @@ for name in YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN \
   gh secret set "$name" -R pathak32/vedicneev   # paste each value when asked
 done
 ```
+
+### Check before anything posts
+
+Run Actions > Publish daily videos > Run workflow with **mode: check** (the
+default). It confirms each secret works and prints the YouTube sign-in result,
+the Facebook Page name, the Instagram username and today's Instagram posting
+count. It posts nothing. Locally: `node scripts/daily-videos/check.mjs` with the
+same variables set.
+
+For the first YouTube test, set `"privacy": "unlisted"` in that entry's
+`captions.youtube`, so only people with the link can see it. Switch it to
+public in YouTube Studio once it looks right. Instagram and Facebook have no
+hidden option, so their first test is a real post.
+

@@ -1,16 +1,18 @@
-// Uploads a daily video to YouTube as a public Short through the YouTube Data
-// API (videos.insert, resumable upload). Runs inside the GitHub workflow with
-// the refresh token from scripts/daily-videos/youtube-auth.mjs.
+// Uploads a daily video to YouTube as a Short through the YouTube Data API
+// (videos.insert, resumable upload). Public unless the caption sets privacy to
+// "unlisted" or "private". Runs inside the GitHub workflow with the refresh
+// token from scripts/daily-videos/youtube-auth.mjs.
 //
-// Google's audit page: uploads from unverified API projects are not limited to
-// private, so no audit is needed for public uploads within the default quota.
+// Since Nov 2, 2026, uploads from unverified API projects are no longer
+// limited to private (YouTube API revision history), so no audit is needed.
+// videos.insert has its own quota of 100 calls a day.
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status";
 const EDUCATION_CATEGORY = "27";
 
 export const youtubeSecrets = ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"];
 
-async function accessToken(env) {
+export async function youtubeAccessToken(env) {
   const response = await fetch(TOKEN_URL, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -30,7 +32,7 @@ async function accessToken(env) {
 
 /** Posts the video; returns { id, url }. Throws on any failure. */
 export async function postToYouTube({ bytes, caption }, env = process.env) {
-  const token = await accessToken(env);
+  const token = await youtubeAccessToken(env);
   const start = await fetch(UPLOAD_URL, {
     method: "POST",
     headers: {
@@ -41,7 +43,7 @@ export async function postToYouTube({ bytes, caption }, env = process.env) {
     },
     body: JSON.stringify({
       snippet: { title: caption.title, description: caption.description, categoryId: EDUCATION_CATEGORY },
-      status: { privacyStatus: "public", selfDeclaredMadeForKids: caption.madeForKids, embeddable: true },
+      status: { privacyStatus: caption.privacy ?? "public", selfDeclaredMadeForKids: caption.madeForKids, embeddable: true },
     }),
   });
   const location = start.headers.get("location");
@@ -53,5 +55,5 @@ export async function postToYouTube({ bytes, caption }, env = process.env) {
   const upload = await fetch(location, { method: "PUT", headers: { "Content-Type": "video/mp4" }, body: bytes });
   const video = await upload.json().catch(() => ({}));
   if (!upload.ok || !video.id) throw new Error(`YouTube upload failed: ${video.error?.message ?? upload.status}`);
-  return { id: video.id, url: `https://youtube.com/shorts/${video.id}` };
+  return { id: video.id, url: `https://youtube.com/shorts/${video.id}`, privacy: video.status?.privacyStatus };
 }
