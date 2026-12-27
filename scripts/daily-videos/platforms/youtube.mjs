@@ -49,7 +49,8 @@ export async function postToYouTube({ bytes, caption }, env = process.env) {
   const location = start.headers.get("location");
   if (!start.ok || !location) {
     const data = await start.json().catch(() => ({}));
-    throw new Error(`YouTube upload could not start: ${data.error?.message ?? start.status}`);
+    const reason = data.error?.errors?.[0]?.reason;
+    throw new Error(`YouTube upload could not start: ${data.error?.message ?? start.status}${reason ? ` (${reason})` : ""}`);
   }
 
   const upload = await fetch(location, { method: "PUT", headers: { "Content-Type": "video/mp4" }, body: bytes });

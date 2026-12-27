@@ -31,6 +31,21 @@ if (missing(youtubeSecrets).length) {
     if (!String(info.scope ?? "").includes("youtube.upload")) throw new Error("the token is missing the youtube.upload scope; run youtube-auth.mjs again");
     return "refresh token works and can upload";
   });
+  // Opens an upload session without sending any video, so YouTube says now
+  // whether this account may upload (for example, it has no channel yet).
+  // The session is left unused and expires; nothing is posted.
+  await step("YouTube upload permission", async () => {
+    const token = await youtubeAccessToken(env);
+    const response = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": "1000" },
+      body: JSON.stringify({ snippet: { title: "upload check", categoryId: "27" }, status: { privacyStatus: "private", selfDeclaredMadeForKids: false } }),
+    });
+    if (response.ok && response.headers.get("location")) return "YouTube accepts uploads from this account";
+    const data = await response.json().catch(() => ({}));
+    const reason = data.error?.errors?.[0]?.reason;
+    throw new Error(`${response.status} ${data.error?.message ?? ""}${reason ? ` (${reason})` : ""}`);
+  });
 }
 
 // Meta: the Page token must be valid, not expiring, hold the permissions,
@@ -68,6 +83,28 @@ if (!token) {
     });
   } else {
     console.log("SKIP Instagram: INSTAGRAM_USER_ID not set");
+  }
+}
+
+// Read-only look at what has already been posted, as the platforms report it.
+if (token) {
+  const { readFileSync } = await import("node:fs");
+  const queue = JSON.parse(readFileSync("daily-videos/queue.json", "utf8"));
+  for (const entry of queue.entries ?? []) {
+    const ig = entry.posted?.instagram;
+    if (ig?.status === "posted" && ig.id) {
+      await step(`Instagram post ${entry.id}`, async () => {
+        const media = await graph("GET", ig.id, { fields: "permalink,media_product_type,username" }, token);
+        return `${media.media_product_type} by @${media.username}: ${media.permalink}`;
+      });
+    }
+    const fb = entry.posted?.facebook;
+    if (fb?.status === "posted" && fb.id) {
+      await step(`Facebook post ${entry.id}`, async () => {
+        const video = await graph("GET", fb.id, { fields: "permalink_url,published,status,from" }, token);
+        return `${video.status?.video_status ?? "?"}, published ${video.published}, Page ${video.from?.name ?? "?"}: https://www.facebook.com${video.permalink_url ?? ""}`;
+      });
+    }
   }
 }
 
