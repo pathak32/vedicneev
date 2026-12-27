@@ -213,6 +213,47 @@ export async function publishLinkedInVideoPost(text: string, video: PostVideo): 
   }
 }
 
+export interface AddLinkedInCommentResult {
+  success: boolean;
+  commentUrn: string | null;
+  error?: string;
+}
+
+/**
+ * Adds a comment to a post as LINKEDIN_AUTHOR_URN, through v2/socialActions
+ * (covered by the same w_member_social permission that creates the post).
+ * Used for the link comment under each daily video. LinkedIn can take a
+ * moment to make a new post commentable, so one failed try is retried once.
+ */
+export async function addLinkedInComment(postUrn: string, text: string): Promise<AddLinkedInCommentResult> {
+  const accessToken = process.env.LINKEDIN_ACCESS_TOKEN;
+  const authorUrn = process.env.LINKEDIN_AUTHOR_URN;
+  if (!accessToken || !authorUrn) {
+    return { success: false, commentUrn: null, error: "LINKEDIN_ACCESS_TOKEN / LINKEDIN_AUTHOR_URN not configured." };
+  }
+
+  let lastError = "Comment failed.";
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 3_000));
+    try {
+      const response = await fetch(`https://api.linkedin.com/v2/socialActions/${encodeURIComponent(postUrn)}/comments`, {
+        method: "POST",
+        headers: authHeaders(accessToken),
+        body: JSON.stringify({ actor: authorUrn, object: postUrn, message: { text } }),
+      });
+      const data = await response.json().catch(() => null);
+      if (response.ok) {
+        return { success: true, commentUrn: data?.commentUrn ?? data?.["$URN"] ?? response.headers.get("x-restli-id") };
+      }
+      lastError = data?.message ?? `LinkedIn API error (${response.status}).`;
+      if (response.status === 401 || response.status === 403) break; // Retrying won't help.
+    } catch (error) {
+      lastError = error instanceof Error ? error.message : "Comment failed.";
+    }
+  }
+  return { success: false, commentUrn: null, error: lastError };
+}
+
 /**
  * Publishes share content as the configured LINKEDIN_AUTHOR_URN (an
  * organization or member URN, e.g. "urn:li:organization:12345678"). With an

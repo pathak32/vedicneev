@@ -4,7 +4,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
-import { PLATFORMS, nextDue } from "./queue.mjs";
+import { PLATFORMS, linkedinProblem, nextDue } from "./queue.mjs";
 
 const QUEUE_PATH = "daily-videos/queue.json";
 const ENDPOINTS = { linkedin: "https://www.vedicneev.com/api/cron/publish-daily-video" };
@@ -30,6 +30,15 @@ for (const platform of PLATFORMS) {
     continue;
   }
 
+  // A caption LinkedIn would cut before the link is stopped before anything is
+  // recorded, so it can be fixed in queue.json and picked up by the next run.
+  const problem = platform === "linkedin" ? linkedinProblem(entry) : null;
+  if (problem) {
+    console.error(`${platform}: ${entry.id} not sent: ${problem}.`);
+    failed = true;
+    continue;
+  }
+
   // Record the attempt before calling out, so a crash can never lead to a second post.
   entry.posted = { ...entry.posted, [platform]: { status: "sending", at: new Date().toISOString() } };
   saveQueue(queue, `chore(daily-videos): send ${entry.id} to ${platform}`);
@@ -40,12 +49,12 @@ for (const platform of PLATFORMS) {
     const response = await fetch(ENDPOINTS[platform], {
       method: "POST",
       headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ videoPath: entry.video, commit, caption: entry.captions[platform], title: entry.title }),
+      body: JSON.stringify({ videoPath: entry.video, commit, caption: entry.captions[platform], title: entry.title, firstComment: entry.firstComment?.[platform] }),
       signal: AbortSignal.timeout(90_000),
     });
     const data = await response.json().catch(() => ({}));
     result = response.ok && data.success
-      ? { status: "posted", postUrn: data.postUrn ?? null }
+      ? { status: "posted", postUrn: data.postUrn ?? null, commentUrn: data.commentUrn ?? null, ...(data.commentError ? { commentError: data.commentError } : {}) }
       : { status: "failed", error: data.error ?? `HTTP ${response.status}` };
   } catch (error) {
     // A timeout may still have posted, so this is recorded as failed and never retried automatically.
@@ -58,6 +67,11 @@ for (const platform of PLATFORMS) {
   saveQueue(latest, `chore(daily-videos): ${entry.id} ${result.status} on ${platform}`);
   console.log(`${platform}: ${entry.id} ${result.status}${result.error ? ` (${result.error})` : ""}`);
   if (result.status !== "posted") failed = true;
+  // The video is up but its link comment isn't: the run goes red so Hitesh hears, and nothing reposts.
+  if (result.commentError) {
+    console.error(`${platform}: ${entry.id} posted, but the link comment failed (${result.commentError}).`);
+    failed = true;
+  }
 }
 
 // A red run makes GitHub email Hitesh when a post fails.
