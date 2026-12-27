@@ -1,0 +1,64 @@
+import { NextResponse } from "next/server";
+
+import { isValidCommit, isValidVideoPath } from "@/lib/linkedin/dailyVideo";
+import { publishLinkedInVideoPost } from "@/lib/linkedin/linkedinService";
+
+/**
+ * Posts one daily status video to LinkedIn. Called only by the
+ * "Publish daily videos" GitHub workflow (scripts/daily-videos/publish.mjs),
+ * which decides what is due and approved and records the result back in
+ * daily-videos/queue.json. This route only uploads and posts.
+ *
+ * The video is read from this public repository at an exact commit, so the
+ * route can only ever post a file that was committed under daily-videos/.
+ */
+export const dynamic = "force-dynamic";
+// Upload plus LinkedIn's processing wait can take most of a minute.
+export const maxDuration = 60;
+
+const REPO_RAW_BASE = "https://raw.githubusercontent.com/pathak32/vedicneev";
+const MAX_VIDEO_BYTES = 100 * 1024 * 1024;
+const MAX_CAPTION_CHARS = 3000; // LinkedIn's limit for post text.
+
+export async function POST(request: Request) {
+  const cronSecret = process.env.CRON_SECRET;
+  if (!cronSecret) {
+    return NextResponse.json({ error: "CRON_SECRET is not configured on the server." }, { status: 500 });
+  }
+  if (request.headers.get("authorization") !== `Bearer ${cronSecret}`) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
+  const body = await request.json().catch(() => null);
+  const { videoPath, commit, caption, title } = (body ?? {}) as Record<string, unknown>;
+
+  if (!isValidVideoPath(videoPath)) return NextResponse.json({ error: "videoPath must be an .mp4 under daily-videos/." }, { status: 400 });
+  if (!isValidCommit(commit)) return NextResponse.json({ error: "commit must be a full commit SHA." }, { status: 400 });
+  if (typeof caption !== "string" || caption.trim() === "" || caption.length > MAX_CAPTION_CHARS) {
+    return NextResponse.json({ error: `caption must be 1 to ${MAX_CAPTION_CHARS} characters.` }, { status: 400 });
+  }
+  const videoTitle = typeof title === "string" && title.trim() !== "" ? title.slice(0, 200) : "VedicMindAI";
+
+  const videoResponse = await fetch(`${REPO_RAW_BASE}/${commit}/${videoPath}`, { cache: "no-store" });
+  if (!videoResponse.ok) {
+    return NextResponse.json({ error: `Could not read the video from the repo (${videoResponse.status}).` }, { status: 502 });
+  }
+  const bytes = new Uint8Array(await videoResponse.arrayBuffer());
+  if (bytes.byteLength === 0 || bytes.byteLength > MAX_VIDEO_BYTES) {
+    return NextResponse.json({ error: "The video is empty or larger than 100 MB." }, { status: 400 });
+  }
+
+  const result = await publishLinkedInVideoPost(caption, { bytes, title: videoTitle });
+  if (!result.success) {
+    return NextResponse.json(
+      {
+        success: false,
+        tokenExpired: Boolean(result.tokenExpired),
+        error: result.tokenExpired ? "LinkedIn access token expired or revoked. Generate a new LINKEDIN_ACCESS_TOKEN and redeploy." : result.error,
+      },
+      { status: 502 }
+    );
+  }
+
+  return NextResponse.json({ success: true, postUrn: result.postUrn });
+}

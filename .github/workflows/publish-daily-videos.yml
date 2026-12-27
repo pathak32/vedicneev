@@ -1,0 +1,34 @@
+name: Publish daily videos
+
+# Posts the daily status videos listed in daily-videos/queue.json. An entry
+# posts only when it has "approved": true (set after Hitesh OKs that video),
+# its postAfter time has passed, and it was never attempted before on that
+# platform. Each attempt is committed back to the queue, so nothing posts twice.
+#
+# Manual runs only for now (Actions > Publish daily videos > Run workflow).
+# A schedule is added once the LinkedIn sample has gone out well.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-daily-videos
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Post approved, due videos
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          node scripts/daily-videos/publish.mjs
