@@ -98,3 +98,12 @@ For the first YouTube test, set `"privacy": "unlisted"` in that entry's
 public in YouTube Studio once it looks right. Instagram and Facebook have no
 hidden option, so their first test is a real post.
 
+
+## Rotation across Facebook, Instagram and YouTube
+
+Each new video goes to Facebook in one slot (12:30 PM or 7:30 PM India time),
+Instagram in the next slot and YouTube in the one after, so every platform gets
+a different video in each slot. LinkedIn takes only the 12:30 PM videos.
+`node scripts/daily-videos/rotation.mjs <entry id>` writes those times into the
+entry's `postAfter`. It posts nothing; an entry still posts only with
+`"approved": true`, and no schedule runs the workflow until Hitesh says yes.

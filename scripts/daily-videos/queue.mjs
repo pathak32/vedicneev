@@ -16,10 +16,22 @@ export function nextDue(queue, platform, now = new Date()) {
     if (entry.approved !== true) continue;
     if (entry.posted?.[platform]) continue;
     if (!entry.captions?.[platform]) continue;
-    if (Number.isNaN(Date.parse(entry.postAfter)) || Date.parse(entry.postAfter) > now.getTime()) continue;
+    const due = Date.parse(dueAt(entry, platform) ?? "");
+    if (Number.isNaN(due) || due > now.getTime()) continue;
     return entry;
   }
   return null;
+}
+
+/**
+ * When an entry may post on a platform. postAfter is either one time for every
+ * platform, or one time per platform (the rotation, see rotation.mjs). A
+ * platform missing from a per-platform postAfter never posts that entry.
+ */
+export function dueAt(entry, platform) {
+  const { postAfter } = entry;
+  if (postAfter && typeof postAfter === "object") return postAfter[platform];
+  return postAfter;
 }
 
 // In the LinkedIn video viewer only about the first 40 characters of the
