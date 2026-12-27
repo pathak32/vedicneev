@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { linkedinProblem, nextDue } from "./queue.mjs";
+import { captionProblem, isQueueVideoPath, linkedinProblem, nextDue } from "./queue.mjs";
 
 const base = { video: "daily-videos/x.mp4", captions: { linkedin: "hi" }, postAfter: "2026-12-27T03:30:00Z" };
 const now = new Date("2026-12-27T04:00:00Z");
@@ -41,4 +41,28 @@ test("rejects a first line without the link or too long to show", () => {
 test("requires a first comment with the full link", () => {
   assert.match(linkedinProblem({ captions: good.captions }), /firstComment/);
   assert.match(linkedinProblem({ ...good, firstComment: { linkedin: "vedicmindai.in" } }), /firstComment/);
+});
+
+
+const yt = { title: "45 × 11 in 2 seconds #Shorts", description: "Free try karein 👉 https://vedicmindai.in", madeForKids: false };
+
+test("checks YouTube title, description link and the made-for-kids choice", () => {
+  assert.equal(captionProblem({ captions: { youtube: yt } }, "youtube"), null);
+  assert.match(captionProblem({ captions: { youtube: { ...yt, madeForKids: undefined } } }, "youtube"), /madeForKids/);
+  assert.match(captionProblem({ captions: { youtube: { ...yt, title: "a < b" } } }, "youtube"), /< or >/);
+  assert.match(captionProblem({ captions: { youtube: { ...yt, description: "no link" } } }, "youtube"), /must include/);
+  assert.match(captionProblem({ captions: { youtube: { ...yt, title: "x".repeat(101) } } }, "youtube"), /title/);
+});
+
+test("checks Instagram length and hashtag count, and Facebook text", () => {
+  assert.equal(captionProblem({ captions: { instagram: "Link bio mein 👆 #vedicmaths" } }, "instagram"), null);
+  assert.match(captionProblem({ captions: { instagram: Array.from({ length: 31 }, (_, i) => `#t${i}`).join(" ") } }, "instagram"), /hashtags/);
+  assert.equal(captionProblem({ captions: { facebook: "Free try karein 👉 https://vedicmindai.in" } }, "facebook"), null);
+  assert.match(captionProblem({ captions: { facebook: "" } }, "facebook"), /must be text/);
+});
+
+test("allows only videos under daily-videos/", () => {
+  assert.equal(isQueueVideoPath("daily-videos/2026-12-27/vedic-maths.mp4"), true);
+  assert.equal(isQueueVideoPath("daily-videos/../secret.mp4"), false);
+  assert.equal(isQueueVideoPath("apps/web/x.mp4"), false);
 });

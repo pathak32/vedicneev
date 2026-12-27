@@ -8,6 +8,14 @@ The daily status videos and their captions, posted by the
   post (`postAfter`, UTC) and `approved`.
 - **Nothing posts until `approved` is `true`.** It is set only after Hitesh OKs
   that exact video and caption.
+- `captions` holds one entry per platform; a platform with no caption is skipped:
+  - `linkedin`: text (format below), plus `firstComment.linkedin`.
+  - `youtube`: `{ "title", "description", "madeForKids" }`. Title up to 100
+    characters, no `<` or `>`; the description must include
+    `https://vedicmindai.in`; `madeForKids` is Hitesh's choice (true or false).
+  - `instagram`: text up to 2,200 characters and 30 hashtags. Links in
+    Instagram captions aren't clickable, so point to the link in the bio.
+  - `facebook`: text up to 5,000 characters.
 - After each attempt the workflow writes the result under `posted`. An attempt
   is never retried automatically; to retry a failed one, delete its `posted`
   entry by hand after checking LinkedIn that it did not go out.
@@ -32,3 +40,46 @@ long, or if the first comment is missing.
 LinkedIn puts the poster's name over the top of a video and the caption over
 the bottom, so keep headings and key text out of the top 20% and the bottom
 15% of the frame.
+
+## One-time setup for YouTube, Instagram and Facebook
+
+Until its secrets are set, a platform is skipped. Run the two helper scripts
+on your own computer, inside this repo, and keep the tokens out of chat.
+
+### YouTube (about 15 minutes)
+
+1. In Google Cloud Console, create a project and enable **YouTube Data API v3**.
+2. Under **OAuth consent screen**: External, add your email, add the scope
+   `https://www.googleapis.com/auth/youtube.upload`, then set the publishing
+   status to **In production**. In testing mode the token stops working after 7 days.
+3. Under **Credentials**, create an **OAuth client ID** of type **Desktop app**.
+4. Run `node scripts/daily-videos/youtube-auth.mjs <CLIENT_ID> <CLIENT_SECRET>`,
+   open the link, pick the Google account that owns the channel and allow it.
+   Google shows an "unverified app" warning for your own app: choose
+   Advanced, then continue.
+
+### Instagram and Facebook (about 20 minutes)
+
+1. Make sure the Instagram account is a **professional** account (Creator or
+   Business) and is linked to the Facebook Page.
+2. At developers.facebook.com, create a **Business** app and add the use cases
+   for managing Page content and publishing to Instagram.
+3. In **Graph API Explorer**, pick the app, choose **Get User Access Token** with
+   `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`,
+   `instagram_basic`, `instagram_content_publish` and `business_management`,
+   and pick the Page and Instagram account when asked.
+4. Run `node scripts/daily-videos/meta-token.mjs <APP_ID> <APP_SECRET> <TOKEN>`
+   (App ID and secret are under App settings > Basic). It prints the Page ID,
+   the Instagram account ID and a Page token that doesn't expire.
+5. Switch the app to **Live** mode (it asks for a privacy policy URL). Posts
+   from an app in Development mode may be visible only to people with a role
+   on the app.
+
+### Save the secrets
+
+```bash
+for name in YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN \
+            META_PAGE_ACCESS_TOKEN INSTAGRAM_USER_ID FACEBOOK_PAGE_ID; do
+  gh secret set "$name" -R pathak32/vedicneev   # paste each value when asked
+done
+```

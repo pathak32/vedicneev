@@ -6,7 +6,7 @@ name: Publish daily videos
 # platform. Each attempt is committed back to the queue, so nothing posts twice.
 #
 # Manual runs only for now (Actions > Publish daily videos > Run workflow).
-# A schedule is added once the LinkedIn sample has gone out well.
+# A schedule is added only after Hitesh says yes to one.
 on:
   workflow_dispatch:
 
@@ -28,6 +28,14 @@ jobs:
       - name: Post approved, due videos
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          # YouTube, Instagram and Facebook post only once these secrets are set
+          # (see daily-videos/README.md); until then they are skipped.
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"

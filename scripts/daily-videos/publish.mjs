@@ -4,10 +4,20 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
-import { PLATFORMS, linkedinProblem, nextDue } from "./queue.mjs";
+import { postToFacebook, postToInstagram, facebookSecrets, instagramSecrets } from "./platforms/meta.mjs";
+import { postToYouTube, youtubeSecrets } from "./platforms/youtube.mjs";
+import { PLATFORMS, captionProblem, isQueueVideoPath, nextDue } from "./queue.mjs";
 
 const QUEUE_PATH = "daily-videos/queue.json";
-const ENDPOINTS = { linkedin: "https://www.vedicneev.com/api/cron/publish-daily-video" };
+const LINKEDIN_ENDPOINT = "https://www.vedicneev.com/api/cron/publish-daily-video";
+
+// YouTube, Instagram and Facebook are posted straight from this workflow with
+// their own GitHub secrets; a platform whose secrets aren't set is skipped.
+const DIRECT = {
+  youtube: { secrets: youtubeSecrets, post: postToYouTube },
+  instagram: { secrets: instagramSecrets, post: postToInstagram },
+  facebook: { secrets: facebookSecrets, post: postToFacebook },
+};
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const readQueue = () => JSON.parse(readFileSync(QUEUE_PATH, "utf8"));
@@ -19,10 +29,28 @@ const saveQueue = (queue, message) => {
 };
 
 const secret = process.env.CRON_SECRET;
-if (!secret) throw new Error("CRON_SECRET is not set.");
+const isSetUp = (platform) =>
+  platform === "linkedin" ? Boolean(secret) : DIRECT[platform].secrets.every((name) => Boolean(process.env[name]));
+
+async function postLinkedIn(entry, commit) {
+  const response = await fetch(LINKEDIN_ENDPOINT, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ videoPath: entry.video, commit, caption: entry.captions.linkedin, title: entry.title, firstComment: entry.firstComment?.linkedin }),
+    signal: AbortSignal.timeout(90_000),
+  });
+  const data = await response.json().catch(() => ({}));
+  return response.ok && data.success
+    ? { status: "posted", postUrn: data.postUrn ?? null, commentUrn: data.commentUrn ?? null, ...(data.commentError ? { commentError: data.commentError } : {}) }
+    : { status: "failed", error: data.error ?? `HTTP ${response.status}` };
+}
 
 let failed = false;
 for (const platform of PLATFORMS) {
+  if (!isSetUp(platform)) {
+    console.log(`${platform}: not set up yet (its secrets are missing), skipped.`);
+    continue;
+  }
   const queue = readQueue();
   const entry = nextDue(queue, platform);
   if (!entry) {
@@ -30,9 +58,9 @@ for (const platform of PLATFORMS) {
     continue;
   }
 
-  // A caption LinkedIn would cut before the link is stopped before anything is
-  // recorded, so it can be fixed in queue.json and picked up by the next run.
-  const problem = platform === "linkedin" ? linkedinProblem(entry) : null;
+  // A bad caption or video path is stopped before anything is recorded, so it
+  // can be fixed in queue.json and picked up by the next run.
+  const problem = isQueueVideoPath(entry.video) ? captionProblem(entry, platform) : "video must be an .mp4 under daily-videos/";
   if (problem) {
     console.error(`${platform}: ${entry.id} not sent: ${problem}.`);
     failed = true;
@@ -46,16 +74,13 @@ for (const platform of PLATFORMS) {
 
   let result;
   try {
-    const response = await fetch(ENDPOINTS[platform], {
-      method: "POST",
-      headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ videoPath: entry.video, commit, caption: entry.captions[platform], title: entry.title, firstComment: entry.firstComment?.[platform] }),
-      signal: AbortSignal.timeout(90_000),
-    });
-    const data = await response.json().catch(() => ({}));
-    result = response.ok && data.success
-      ? { status: "posted", postUrn: data.postUrn ?? null, commentUrn: data.commentUrn ?? null, ...(data.commentError ? { commentError: data.commentError } : {}) }
-      : { status: "failed", error: data.error ?? `HTTP ${response.status}` };
+    if (platform === "linkedin") {
+      result = await postLinkedIn(entry, commit);
+    } else {
+      const bytes = readFileSync(entry.video);
+      const posted = await DIRECT[platform].post({ bytes, caption: entry.captions[platform] });
+      result = { status: "posted", id: posted.id, ...(posted.url ? { url: posted.url } : {}) };
+    }
   } catch (error) {
     // A timeout may still have posted, so this is recorded as failed and never retried automatically.
     result = { status: "failed", error: error instanceof Error ? error.message : String(error) };

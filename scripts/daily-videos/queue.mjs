@@ -1,7 +1,7 @@
 // Pure queue logic for the daily video poster, kept separate from git and
 // network calls so it can be tested with `node --test`.
 
-export const PLATFORMS = ["linkedin"]; // youtube, instagram, facebook come after the LinkedIn sample.
+export const PLATFORMS = ["linkedin", "youtube", "instagram", "facebook"];
 
 /**
  * The next entry to post on a platform: approved by Hitesh, due, and never
@@ -38,4 +38,40 @@ export function linkedinProblem(entry) {
   if (typeof comment !== "string" || !comment.includes(`https://${SITE}`)) return `firstComment.linkedin must include https://${SITE}`;
   if ([...comment].length > LINKEDIN_COMMENT_MAX) return `firstComment.linkedin is longer than ${LINKEDIN_COMMENT_MAX} characters`;
   return null;
+}
+
+// Limits from each platform's API docs. Instagram and Facebook Reel captions
+// don't make links clickable, so those captions point to the profile link.
+const YOUTUBE_TITLE_MAX = 100;
+const YOUTUBE_DESCRIPTION_MAX = 5000;
+const INSTAGRAM_CAPTION_MAX = 2200;
+const INSTAGRAM_HASHTAG_MAX = 30;
+const FACEBOOK_CAPTION_MAX = 5000;
+
+/** Why an entry's caption for a platform can't be posted, or null if it is fine. */
+export function captionProblem(entry, platform) {
+  const caption = entry.captions?.[platform];
+  if (platform === "linkedin") return linkedinProblem(entry);
+  if (platform === "youtube") {
+    if (typeof caption !== "object" || caption === null) return "captions.youtube must be { title, description, madeForKids }";
+    const { title, description, madeForKids } = caption;
+    if (typeof title !== "string" || title.trim() === "" || [...title].length > YOUTUBE_TITLE_MAX) return `the YouTube title must be 1 to ${YOUTUBE_TITLE_MAX} characters`;
+    if (/[<>]/.test(title) || /[<>]/.test(description ?? "")) return "YouTube does not accept < or > in the title or description";
+    if (typeof description !== "string" || !description.includes(`https://${SITE}`)) return `the YouTube description must include https://${SITE}`;
+    if ([...description].length > YOUTUBE_DESCRIPTION_MAX) return `the YouTube description is longer than ${YOUTUBE_DESCRIPTION_MAX} characters`;
+    if (typeof madeForKids !== "boolean") return "captions.youtube.madeForKids must be true or false (Hitesh decides)";
+    return null;
+  }
+  if (typeof caption !== "string" || caption.trim() === "") return `captions.${platform} must be text`;
+  if (platform === "instagram") {
+    if ([...caption].length > INSTAGRAM_CAPTION_MAX) return `the Instagram caption is longer than ${INSTAGRAM_CAPTION_MAX} characters`;
+    if ((caption.match(/#[^\s#]+/g) ?? []).length > INSTAGRAM_HASHTAG_MAX) return `Instagram allows at most ${INSTAGRAM_HASHTAG_MAX} hashtags`;
+  }
+  if (platform === "facebook" && [...caption].length > FACEBOOK_CAPTION_MAX) return `the Facebook caption is longer than ${FACEBOOK_CAPTION_MAX} characters`;
+  return null;
+}
+
+/** An .mp4 committed under daily-videos/, with no way to step outside it. */
+export function isQueueVideoPath(path) {
+  return typeof path === "string" && /^daily-videos\/[A-Za-z0-9_\-/]+\.mp4$/.test(path) && !path.includes("..");
 }
