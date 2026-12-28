@@ -70,8 +70,10 @@
       },
       "posted": {
         "linkedin": {
-          "status": "sending",
-          "at": "2026-12-28T14:55:53.540Z"
+          "status": "posted",
+          "postUrn": "urn:li:ugcPost:7543328928304611328",
+          "commentUrn": "urn:li:comment:(urn:li:ugcPost:7543328928304611328,7543328930049515521)",
+          "at": "2026-12-28T14:56:05.370Z"
         }
       }
     },
