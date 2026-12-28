@@ -76,8 +76,9 @@
           "at": "2026-12-28T14:56:05.370Z"
         },
         "instagram": {
-          "status": "sending",
-          "at": "2026-12-28T14:56:06.873Z"
+          "status": "failed",
+          "error": "Video upload to Meta failed: Request processing failed",
+          "at": "2026-12-28T14:56:41.461Z"
         }
       }
     },
