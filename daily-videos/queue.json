@@ -79,6 +79,10 @@
           "status": "failed",
           "error": "Video upload to Meta failed: Request processing failed",
           "at": "2026-12-28T14:56:41.461Z"
+        },
+        "facebook": {
+          "status": "sending",
+          "at": "2026-12-28T14:56:42.980Z"
         }
       }
     },
