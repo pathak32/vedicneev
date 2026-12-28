@@ -5,17 +5,18 @@ name: Publish daily videos
 # its postAfter time has passed, and it was never attempted before on that
 # platform. Each attempt is committed back to the queue, so nothing posts twice.
 #
-# Runs by itself at 12:30 PM and 7:30 PM India time (07:00 and 14:00 UTC),
-# with a second try 30 minutes later in case GitHub skips or delays a run;
-# Hitesh said yes to this schedule on Dec 27, 2026. Scheduled runs work on
-# main and only ever post approved, due videos. Manual runs still work
-# (Actions > Publish daily videos > Run workflow).
+# Posts at 12:30 PM and 7:30 PM India time (07:00 and 14:00 UTC); Hitesh said
+# yes to this schedule on Dec 27, 2026. GitHub often drops scheduled runs
+# (on Dec 28 it started none of them), so each slot gets a two-hour window
+# with a try every 10 minutes, off the top of the hour when GitHub is busiest.
+# Extra tries are harmless: a run posts only approved, due videos that were
+# never tried on that platform, so a video goes out once, on the first run
+# that starts. Hitesh said yes to the more reliable timer on Dec 28, 2026.
+# Manual runs still work (Actions > Publish daily videos > Run workflow).
 on:
   schedule:
-    - cron: "0 7 * * *"
-    - cron: "30 7 * * *"
-    - cron: "0 14 * * *"
-    - cron: "30 14 * * *"
+    - cron: "4-59/10 7,8 * * *"
+    - cron: "4-59/10 14,15 * * *"
   workflow_dispatch:
     inputs:
       mode:
