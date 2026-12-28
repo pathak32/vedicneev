@@ -1,0 +1,57 @@
+name: Make cloned voice
+
+# Turns script files in daily-videos/voice-text/ into voice tracks with
+# Hitesh's cloned ElevenLabs voice, when a script is added or changed on a
+# voice branch. The .mp3 files come out as a download on the run (Artifacts);
+# nothing is committed, queued or posted. The voice then goes over a video
+# with add-voice.mjs and the video waits for Hitesh's OK as usual.
+# Secrets: ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID.
+on:
+  push:
+    branches: ["feat/elevenlabs-voice", "voice/**"]
+    paths: ["daily-videos/voice-text/**"]
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Script file in daily-videos/voice-text/, e.g. 03-97x96.txt"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Make the voice tracks
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          set -euo pipefail
+          mkdir -p voice-out
+          if [ -z "$ELEVENLABS_API_KEY" ] || [ -z "$ELEVENLABS_VOICE_ID" ]; then
+            echo "ElevenLabs secrets are not set yet, so no voice was made."; exit 0
+          fi
+          if [ -n "${SCRIPT:-}" ]; then
+            files="daily-videos/voice-text/$(basename "$SCRIPT")"
+          else
+            files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'daily-videos/voice-text/*.txt' || true)
+          fi
+          if [ -z "$files" ]; then echo "No changed scripts."; exit 0; fi
+          for f in $files; do
+            node scripts/daily-videos/tts-voice.mjs "$f" "voice-out/$(basename "${f%.txt}").mp3"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cloned-voice
+          path: voice-out/
+          if-no-files-found: ignore
+          retention-days: 7
