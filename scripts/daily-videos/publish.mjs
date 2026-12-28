@@ -80,7 +80,11 @@ for (const platform of PLATFORMS) {
       result = await postLinkedIn(entry, commit);
     } else {
       const bytes = readFileSync(entry.video);
-      const posted = await DIRECT[platform].post({ bytes, caption: entry.captions[platform] });
+      // The repo is public, so the video at this commit has a public address
+      // that Instagram can fetch if Meta's direct upload refuses the file.
+      const repo = process.env.GITHUB_REPOSITORY;
+      const videoUrl = repo ? `https://raw.githubusercontent.com/${repo}/${commit}/${entry.video}` : undefined;
+      const posted = await DIRECT[platform].post({ bytes, caption: entry.captions[platform], videoUrl });
       result = { status: "posted", id: posted.id, ...(posted.url ? { url: posted.url } : {}), ...(posted.privacy ? { privacy: posted.privacy } : {}), ...(posted.channel ? { channel: posted.channel } : {}) };
     }
   } catch (error) {

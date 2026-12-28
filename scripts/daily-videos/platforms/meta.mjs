@@ -40,11 +40,21 @@ async function rupload(path, bytes, token) {
 }
 
 /** Instagram Reel; returns { id }. Throws on any failure. */
-export async function postToInstagram({ bytes, caption }, env = process.env) {
+// If Meta's upload server refuses the file (it answered "Request processing
+// failed" for every try on Dec 28, 2026), Instagram fetches the same video
+// from its public GitHub address instead. A container whose upload failed is
+// never published, so nothing posts twice.
+export async function postToInstagram({ bytes, caption, videoUrl }, env = process.env) {
   const token = env.META_PAGE_ACCESS_TOKEN;
   const igUser = env.INSTAGRAM_USER_ID;
-  const container = await graph("POST", `${igUser}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true" }, token);
-  await rupload(`ig-api-upload/${VERSION}/${container.id}`, bytes, token);
+  let container = await graph("POST", `${igUser}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true" }, token);
+  try {
+    await rupload(`ig-api-upload/${VERSION}/${container.id}`, bytes, token);
+  } catch (error) {
+    if (!videoUrl) throw error;
+    console.log(`instagram: direct upload refused (${error.message}); asking Instagram to fetch the video from GitHub.`);
+    container = await graph("POST", `${igUser}/media`, { media_type: "REELS", video_url: videoUrl, caption, share_to_feed: "true" }, token);
+  }
 
   const deadline = Date.now() + POLL_LIMIT_MS;
   for (;;) {
