@@ -16,6 +16,8 @@ export interface LoginPageContentProps {
   next: string;
   /** Set by a sibling product (typingtest.vedicneev.com, ...) that links here for its own WhatsApp OTP sign-in — see apps/typingtest/app/login/page.tsx. Those candidates have no K-12 student profile and never should be routed through this app's own onboarding wizard. */
   isExternalProductIntent: boolean;
+  /** `next` is a /buy/<productId> checkout the visitor was sent here from (StoreCheckoutDialog's sign-in step). They go straight back to pay, skipping the K-12 onboarding wizard, and see a line saying so. */
+  isCheckoutReturn?: boolean;
 }
 
 /**
@@ -25,7 +27,7 @@ export interface LoginPageContentProps {
  * "already signed in, bounce away" effect. See that file's own comment for
  * why the old client-side version of that check was the actual bug.
  */
-export function LoginPageContent({ next, isExternalProductIntent }: LoginPageContentProps) {
+export function LoginPageContent({ next, isExternalProductIntent, isCheckoutReturn = false }: LoginPageContentProps) {
   const router = useRouter();
   const t = useT();
   const origin = typeof window !== "undefined" ? window.location.origin : "https://vedicneev.com";
@@ -76,7 +78,10 @@ export function LoginPageContent({ next, isExternalProductIntent }: LoginPageCon
     // capturing its own onboarding intent (e.g. typingtest's dashboard
     // prompts for a target exam once the visitor lands there).
     const account = selectActiveAccount(useAuthStore.getState());
-    const needsK12Onboarding = !isExternalProductIntent && (!account || account.students.length === 0);
+    // A buyer mid-checkout also skips it: they came to pay, and onboarding
+    // would stand between them and the payment they were sent back for.
+    const needsK12Onboarding =
+      !isExternalProductIntent && !isCheckoutReturn && (!account || account.students.length === 0);
 
     if (needsK12Onboarding) {
       router.push(`/onboarding?next=${encodeURIComponent(next)}`);
@@ -102,6 +107,13 @@ export function LoginPageContent({ next, isExternalProductIntent }: LoginPageCon
             : t("loginOtpSubheading").replace("{phone}", pendingOtpPhone ?? "")}
         </p>
       </div>
+
+      {isCheckoutReturn ? (
+        <p className="rounded-lg border border-primary/40 bg-primary/5 p-3 text-center text-sm">
+          <span className="block font-medium text-foreground">साइन इन के बाद आप सीधे भुगतान पर लौटेंगे।</span>
+          <span className="block text-muted-foreground">After you sign in, you&apos;ll go straight back to payment.</span>
+        </p>
+      ) : null}
 
       {step === "phone" ? (
         <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm">
