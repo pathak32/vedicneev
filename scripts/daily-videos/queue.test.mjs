@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { captionProblem, isQueueVideoPath, linkedinProblem, nextDue } from "./queue.mjs";
+import { captionProblem, coverProblem, isQueueVideoPath, linkedinProblem, nextDue, postProblem } from "./queue.mjs";
 
 const base = { video: "daily-videos/x.mp4", captions: { linkedin: "hi" }, postAfter: "2026-12-27T03:30:00Z" };
 const now = new Date("2026-12-27T04:00:00Z");
@@ -93,4 +93,38 @@ test("the rotation moves each video Facebook, then Instagram, then YouTube", asy
     instagram: "2026-12-29T07:00:00.000Z",
     youtube: "2026-12-29T14:00:00.000Z",
   });
+});
+
+test("accepts a .jpg cover under daily-videos/ and nothing else", () => {
+  assert.equal(coverProblem({}), null);
+  assert.equal(coverProblem({ cover: "daily-videos/2026-12-28/w03-97x96-cover.jpg" }), null);
+  assert.match(coverProblem({ cover: "daily-videos/../secrets.jpg" }), /cover/);
+  assert.match(coverProblem({ cover: "daily-videos/x.png" }), /cover/);
+  assert.match(coverProblem({ cover: "https://example.com/x.jpg" }), /cover/);
+});
+
+const slides = ["daily-videos/d/slide_01.jpg", "daily-videos/d/slide_02.jpg"];
+
+test("a carousel goes only to Instagram and Facebook, with 2 to 10 .jpg slides", () => {
+  const carousel = { type: "carousel", images: slides, captions: { instagram: "hi", facebook: "hi", linkedin: "hi" } };
+  assert.equal(postProblem(carousel, "instagram"), null);
+  assert.equal(postProblem(carousel, "facebook"), null);
+  assert.match(postProblem(carousel, "linkedin"), /can't go to linkedin/);
+  assert.match(postProblem({ ...carousel, images: [slides[0]] }, "instagram"), /2 to 10/);
+  assert.match(postProblem({ ...carousel, images: [slides[0], "daily-videos/d/x.png"] }, "instagram"), /\.jpg/);
+  assert.match(postProblem({ ...carousel, images: [slides[0], "../secrets.jpg"] }, "facebook"), /\.jpg/);
+});
+
+test("a text post goes only to Facebook and LinkedIn, with LinkedIn's link rules", () => {
+  const text = { type: "text", captions: { facebook: "hi", ...good.captions }, firstComment: good.firstComment };
+  assert.equal(postProblem(text, "facebook"), null);
+  assert.equal(postProblem(text, "linkedin"), null);
+  assert.match(postProblem(text, "instagram"), /can't go to instagram/);
+  assert.match(postProblem({ ...text, firstComment: {} }, "linkedin"), /firstComment/);
+});
+
+test("a video entry keeps the old checks, and an unknown type is refused", () => {
+  assert.match(postProblem({ video: "x.mp4", captions: { facebook: "hi" } }, "facebook"), /\.mp4/);
+  assert.equal(postProblem({ video: "daily-videos/x.mp4", captions: { facebook: "hi" } }, "facebook"), null);
+  assert.match(postProblem({ type: "story", captions: { facebook: "hi" } }, "facebook"), /type must be/);
 });

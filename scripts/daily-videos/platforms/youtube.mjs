@@ -9,6 +9,8 @@
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status";
 const EDUCATION_CATEGORY = "27";
+const THUMBNAIL_URL = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set";
+const THUMBNAIL_MAX_BYTES = 2 * 1024 * 1024;
 
 export const youtubeSecrets = ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"];
 
@@ -30,8 +32,30 @@ export async function youtubeAccessToken(env) {
   return data.access_token;
 }
 
-/** Posts the video; returns { id, url }. Throws on any failure. */
-export async function postToYouTube({ bytes, caption }, env = process.env) {
+/**
+ * Sets a custom thumbnail. YouTube allows this only on channels it has
+ * verified (and for Shorts, so far only some channels), so a refusal is
+ * returned as text, never thrown: the Short is already up, and its first half
+ * second is the cover anyway (add-cover.mjs).
+ */
+async function setThumbnail(token, videoId, cover) {
+  if (cover.byteLength > THUMBNAIL_MAX_BYTES) return "cover is larger than YouTube's 2 MB limit";
+  try {
+    const response = await fetch(`${THUMBNAIL_URL}?videoId=${encodeURIComponent(videoId)}&uploadType=media`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "image/jpeg" },
+      body: cover,
+    });
+    if (response.ok) return null;
+    const data = await response.json().catch(() => ({}));
+    return data.error?.message ?? `HTTP ${response.status}`;
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
+}
+
+/** Posts the video; returns { id, url }. Throws on any failure of the upload itself. */
+export async function postToYouTube({ bytes, caption, cover }, env = process.env) {
   const token = await youtubeAccessToken(env);
   const start = await fetch(UPLOAD_URL, {
     method: "POST",
@@ -56,5 +80,12 @@ export async function postToYouTube({ bytes, caption }, env = process.env) {
   const upload = await fetch(location, { method: "PUT", headers: { "Content-Type": "video/mp4" }, body: bytes });
   const video = await upload.json().catch(() => ({}));
   if (!upload.ok || !video.id) throw new Error(`YouTube upload failed: ${video.error?.message ?? upload.status}`);
-  return { id: video.id, url: `https://youtube.com/shorts/${video.id}`, privacy: video.status?.privacyStatus, channel: video.snippet?.channelTitle };
+  const thumbnailError = cover ? await setThumbnail(token, video.id, cover) : null;
+  return {
+    id: video.id,
+    url: `https://youtube.com/shorts/${video.id}`,
+    privacy: video.status?.privacyStatus,
+    channel: video.snippet?.channelTitle,
+    ...(cover ? { thumbnail: thumbnailError ? `not set: ${thumbnailError}` : "set" } : {}),
+  };
 }
