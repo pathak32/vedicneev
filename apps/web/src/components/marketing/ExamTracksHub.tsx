@@ -10,7 +10,7 @@ import { BOARD_DATA, type BoardType, type ClassType } from '@/lib/marketing/exam
 
 export function ExamTracksHub() {
   const t = useT();
-  const [selectedBoard, setSelectedBoard] = useState<BoardType>('jnvst');
+  const [selectedBoard, setSelectedBoard] = useState<BoardType>('aissee');
   const [selectedClass, setSelectedClass] = useState<ClassType>('6');
 
   const currentBoardInfo = BOARD_DATA[selectedBoard];

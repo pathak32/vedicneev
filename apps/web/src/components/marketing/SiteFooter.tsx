@@ -37,7 +37,7 @@ export function SiteFooter() {
             <h4 className="text-xs font-extrabold text-white uppercase tracking-wider">{t("footerExamBoards")}</h4>
             <ul className="space-y-2 text-xs sm:text-sm">
               <li><Link href="/#exam-boards" className="hover:text-amber-400 transition-colors">JNVST Class 6 & 9</Link></li>
-              <li><Link href="/#exam-boards" className="hover:text-amber-400 transition-colors">AISSEE Sainik School</Link></li>
+              <li><Link href="/sainik-school-2027" className="hover:text-amber-400 transition-colors">AISSEE Sainik School 2027</Link></li>
               <li><Link href="/#exam-boards" className="hover:text-amber-400 transition-colors">RMS Military Schools</Link></li>
               <li><Link href="/practice" className="hover:text-amber-400 transition-colors">{t("navFreePractice")}</Link></li>
             </ul>

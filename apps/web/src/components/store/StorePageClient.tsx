@@ -60,12 +60,21 @@ function FilterPill({ active, onClick, children }: { active: boolean; onClick: (
  * absent parentPhone just means StoreCheckoutDialog runs its guest-checkout
  * path (see that component and POST /api/checkout) instead of blocking.
  */
-export function StorePageClient({ products }: { products: StoreProduct[] }) {
+export function StorePageClient({
+  products,
+  initialExam,
+  initialClass,
+}: {
+  products: StoreProduct[];
+  /** Pre-selects the exam filter, e.g. from /store?exam=AISSEE links on the Sainik page and blogs. */
+  initialExam?: ExamFilter;
+  initialClass?: ClassFilter;
+}) {
   const parent = useAuthStore(selectActiveParent);
   const [previewProduct, setPreviewProduct] = useState<StoreProduct | null>(null);
   const [checkoutProduct, setCheckoutProduct] = useState<StoreProduct | null>(null);
-  const [examFilter, setExamFilter] = useState<ExamFilter | "ALL">("ALL");
-  const [classFilter, setClassFilter] = useState<ClassFilter | "ALL">("ALL");
+  const [examFilter, setExamFilter] = useState<ExamFilter | "ALL">(initialExam ?? "ALL");
+  const [classFilter, setClassFilter] = useState<ClassFilter | "ALL">(initialClass ?? "ALL");
   const [typeFilter, setTypeFilter] = useState<StoreProductType | "ALL">("ALL");
   const [languageFilter, setLanguageFilter] = useState<LanguageFilter | "ALL">("ALL");
 

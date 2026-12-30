@@ -260,7 +260,7 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
                   type="text"
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value)}
-                  placeholder="e.g. GAURAV199"
+                  placeholder="Promo code, if you have one"
                   className="h-10 flex-1 rounded-md border border-input bg-background px-3 text-sm uppercase"
                 />
                 <Button type="button" variant="outline" size="sm" onClick={() => handleApplyPromo()} disabled={validatingPromo || !promoInput.trim()}>
