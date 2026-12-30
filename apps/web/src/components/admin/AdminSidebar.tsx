@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button, Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, cn } from "@vedicneev/ui";
-import { BookOpenCheck, Building2, ClipboardCheck, Dumbbell, FileSearch, Film, GraduationCap, LayoutDashboard, Menu, MessageSquareQuote, Newspaper, Package, Send, Settings, Share2, Sparkles, Trophy, Zap } from "lucide-react";
+import { BookOpenCheck, Building2, IndianRupee, ClipboardCheck, Dumbbell, FileSearch, Film, GraduationCap, LayoutDashboard, Menu, MessageSquareQuote, Newspaper, Package, Send, Settings, Share2, Sparkles, Trophy, Zap } from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
@@ -21,6 +21,7 @@ const NAV_ITEMS = [
   { href: "/admin/speed-challenge", label: "Speed Challenge", icon: Zap },
   { href: "/admin/media", label: "Media Library", icon: Film },
   { href: "/admin/store", label: "Digital Knowledge Hub", icon: Package },
+  { href: "/admin/payments", label: "UPI Payments", icon: IndianRupee },
   { href: "/admin/settings", label: "System Settings", icon: Settings },
   { href: "/gym-ops/dashboard", label: "GymOps Engine", icon: Dumbbell },
 ] as const;

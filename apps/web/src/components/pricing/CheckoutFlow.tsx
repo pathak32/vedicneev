@@ -15,6 +15,7 @@ import { AlertTriangle, Loader2, ShieldCheck } from "lucide-react";
 import { loadRazorpayCheckoutScript } from "@/lib/payments/loadRazorpayCheckout";
 import type { CreateOrderResponse, RazorpayPaymentPayload, VerifyPaymentResponse } from "@/lib/payments/types";
 import { useSubscriptionStore, type StoredSubscription } from "@/lib/payments/useSubscriptionStore";
+import { paymentsDemoAllowedOnClient } from "@/lib/payments/demoMode";
 
 type CheckoutStep = "creating-order" | "awaiting-payment" | "verifying" | "error";
 
@@ -167,7 +168,24 @@ export function CheckoutFlow({ planId, targetExam, parentId, parentPhone, onSucc
           </div>
         ) : null}
 
-        {step === "awaiting-payment" && order?.mock ? (
+        {step === "awaiting-payment" && order?.mock && !paymentsDemoAllowedOnClient() ? (
+          <div className="flex flex-col gap-3">
+            <div className="rounded-lg border border-border bg-muted/30 p-3 text-sm">
+              <p className="font-semibold text-foreground">Online payment opens soon</p>
+              <p className="text-muted-foreground">
+                Plan payments aren&apos;t switched on yet. You can buy any mock pack or booklet from the store by UPI.
+              </p>
+            </div>
+            <Button asChild size="lg">
+              <a href="/store">Go to the store</a>
+            </Button>
+            <Button type="button" variant="outline" onClick={onCancel}>
+              Close
+            </Button>
+          </div>
+        ) : null}
+
+        {step === "awaiting-payment" && order?.mock && paymentsDemoAllowedOnClient() ? (
           <div className="flex flex-col gap-3">
             <div className="rounded-lg border border-dashed border-primary/50 bg-primary/5 p-3 text-sm">
               <p className="font-semibold text-foreground">Demo checkout</p>
