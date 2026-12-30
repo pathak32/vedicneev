@@ -8,6 +8,7 @@ import { BookOpenCheck, Building2, IndianRupee, ClipboardCheck, Dumbbell, FileSe
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/payments", label: "UPI Payments", icon: IndianRupee },
   { href: "/admin/institutes", label: "Institutes (OMR)", icon: Building2 },
   { href: "/admin/leads", label: "Coaching Leads", icon: Send },
   { href: "/admin/case-studies", label: "Case Studies", icon: MessageSquareQuote },
@@ -21,7 +22,6 @@ const NAV_ITEMS = [
   { href: "/admin/speed-challenge", label: "Speed Challenge", icon: Zap },
   { href: "/admin/media", label: "Media Library", icon: Film },
   { href: "/admin/store", label: "Digital Knowledge Hub", icon: Package },
-  { href: "/admin/payments", label: "UPI Payments", icon: IndianRupee },
   { href: "/admin/settings", label: "System Settings", icon: Settings },
   { href: "/gym-ops/dashboard", label: "GymOps Engine", icon: Dumbbell },
 ] as const;
@@ -76,7 +76,7 @@ export function AdminSidebar() {
               <Menu className="h-4 w-4" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-64">
+          <SheetContent side="left" className="w-64 overflow-y-auto">
             <SheetHeader>
               <SheetTitle className="flex items-center gap-2 text-left">
                 <Sparkles className="h-5 w-5 text-primary" />
