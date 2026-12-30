@@ -90,3 +90,14 @@ export function captionProblem(entry, platform) {
 export function isQueueVideoPath(path) {
   return typeof path === "string" && /^daily-videos\/[A-Za-z0-9_\-/]+\.mp4$/.test(path) && !path.includes("..");
 }
+
+/** A .jpg cover committed under daily-videos/, with no way to step outside it. */
+export function isQueueCoverPath(path) {
+  return typeof path === "string" && /^daily-videos\/[A-Za-z0-9_\-/]+\.jpe?g$/.test(path) && !path.includes("..");
+}
+
+/** Why an entry's optional cover can't be used, or null if it is fine or absent. */
+export function coverProblem(entry) {
+  if (entry.cover === undefined) return null;
+  return isQueueCoverPath(entry.cover) ? null : "cover must be a .jpg under daily-videos/";
+}

@@ -44,16 +44,19 @@ async function rupload(path, bytes, token) {
 // failed" for every try on Dec 28, 2026), Instagram fetches the same video
 // from its public GitHub address instead. A container whose upload failed is
 // never published, so nothing posts twice.
-export async function postToInstagram({ bytes, caption, videoUrl }, env = process.env) {
+// coverUrl, when given, is the public address of the cover JPEG; Instagram
+// shows it as the Reel's cover (its centre square in the profile grid).
+export async function postToInstagram({ bytes, caption, videoUrl, coverUrl }, env = process.env) {
   const token = env.META_PAGE_ACCESS_TOKEN;
   const igUser = env.INSTAGRAM_USER_ID;
-  let container = await graph("POST", `${igUser}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true" }, token);
+  const cover = coverUrl ? { cover_url: coverUrl } : {};
+  let container = await graph("POST", `${igUser}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true", ...cover }, token);
   try {
     await rupload(`ig-api-upload/${VERSION}/${container.id}`, bytes, token);
   } catch (error) {
     if (!videoUrl) throw error;
     console.log(`instagram: direct upload refused (${error.message}); asking Instagram to fetch the video from GitHub.`);
-    container = await graph("POST", `${igUser}/media`, { media_type: "REELS", video_url: videoUrl, caption, share_to_feed: "true" }, token);
+    container = await graph("POST", `${igUser}/media`, { media_type: "REELS", video_url: videoUrl, caption, share_to_feed: "true", ...cover }, token);
   }
 
   const deadline = Date.now() + POLL_LIMIT_MS;
@@ -69,6 +72,8 @@ export async function postToInstagram({ bytes, caption, videoUrl }, env = proces
 }
 
 /** Facebook Page Reel; returns { id }. Throws on any failure. */
+// Facebook's Reels API takes no cover, so the cover is the video's own first
+// half second (add-cover.mjs).
 export async function postToFacebook({ bytes, caption }, env = process.env) {
   const token = env.META_PAGE_ACCESS_TOKEN;
   const page = env.FACEBOOK_PAGE_ID;

@@ -17,6 +17,8 @@ The daily status videos and their captions, posted by the
   - `instagram`: text up to 2,200 characters and 30 hashtags. Links in
     Instagram captions aren't clickable, so point to the link in the bio.
   - `facebook`: text up to 5,000 characters.
+- `cover` (optional): a `.jpg` under `daily-videos/`, the video's thumbnail
+  (see "Covers" below).
 - After each attempt the workflow writes the result under `posted`. An attempt
   is never retried automatically; to retry a failed one, delete its `posted`
   entry by hand after checking LinkedIn that it did not go out.
@@ -41,6 +43,28 @@ long, or if the first comment is missing.
 LinkedIn puts the poster's name over the top of a video and the caption over
 the bottom, so keep headings and key text out of the top 20% and the bottom
 15% of the frame.
+
+## Covers (thumbnails)
+
+Every video gets a cover that hides the answer, so people watch to find it.
+Hitesh approved three styles on Dec 30, 2026; they rotate A, B, C from video 3
+(W03 = A, W04 = B, W05 = C, W06 = A, ...).
+
+1. Make the cover: `python3 scripts/daily-videos/covers/make_cover.py spec.json cover.jpg`
+   (the spec format is at the top of `make_cover.py`).
+2. Put it in as the video's first half second, after the voice is added:
+   `node scripts/daily-videos/add-cover.mjs <video.mp4> <cover.jpg> <out.mp4>`
+3. Commit the cover next to the video and set `"cover"` on the queue entry.
+
+What each platform shows:
+
+- **Instagram:** the cover as the Reel cover (`cover_url`), centre square in the grid.
+- **YouTube:** the bot asks YouTube to set the cover as the thumbnail. YouTube
+  refuses this on channels it hasn't verified, and for Shorts on most channels;
+  the refusal is written under `posted.youtube.thumbnail` and the post still
+  counts. The first half second of the Short is the cover either way.
+- **Facebook and LinkedIn:** their APIs used here take no cover, so they show
+  the first half second, which is the cover.
 
 ## One-time setup for YouTube, Instagram and Facebook
 
