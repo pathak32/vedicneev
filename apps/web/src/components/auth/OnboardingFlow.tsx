@@ -8,6 +8,7 @@ import { useAuthStore } from "@/lib/auth/useAuthStore";
 import type { Locality, NewStudentInput, QuotaCategory, TargetClass, TargetExam } from "@/lib/auth/types";
 import { SUPPORTED_LANGUAGES } from "@/lib/hooks/useLanguageStore";
 import type { LanguageCode } from "@/lib/exam/types";
+import { isExamPaused } from "@/lib/marketing/examFocus";
 
 const TARGET_CLASSES: TargetClass[] = [5, 6, 8, 9];
 const TARGET_EXAMS: { value: TargetExam; label: string }[] = [
@@ -221,7 +222,7 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
                 Target exam{targetExams.length > 1 ? "s" : ""}
                 <span className="ml-1 font-normal text-muted-foreground">(pick as many as apply)</span>
               </p>
-              <MultiOptionGrid options={TARGET_EXAMS} values={targetExams} onToggle={toggleExam} columns={1} />
+              <MultiOptionGrid options={TARGET_EXAMS.filter((o) => !isExamPaused(o.value))} values={targetExams} onToggle={toggleExam} columns={1} />
             </div>
             <div className="flex flex-col gap-2">
               <p className="text-sm font-medium text-foreground">Primary language</p>

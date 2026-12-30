@@ -10,6 +10,7 @@ import { useSprintIdentityStore } from "@/lib/sprints/useSprintIdentityStore";
 import type { SprintExamType, SprintListItem } from "@/lib/sprints/types";
 import { CountdownTimer } from "./CountdownTimer";
 import { SprintRegisterDialog } from "./SprintRegisterDialog";
+import { isExamPaused } from "@/lib/marketing/examFocus";
 
 type ExamFilter = "ALL" | SprintExamType;
 type ClassFilter = "ALL" | 6 | 9;
@@ -98,6 +99,7 @@ export function SprintCatalogClient({ sprints }: { sprints: SprintListItem[] }) 
     () =>
       sprints.filter(
         (sprint) =>
+          !isExamPaused(sprint.examType) &&
           (examFilter === "ALL" || sprint.examType === examFilter) &&
           (classFilter === "ALL" || sprint.classLevel === classFilter)
       ),
@@ -116,7 +118,7 @@ export function SprintCatalogClient({ sprints }: { sprints: SprintListItem[] }) 
     <>
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex flex-wrap gap-2">
-          {EXAM_FILTER_OPTIONS.map((option) => (
+          {EXAM_FILTER_OPTIONS.filter((o) => !isExamPaused(o.value)).map((option) => (
             <FilterPill key={option.value} active={examFilter === option.value} onClick={() => setExamFilter(option.value)}>
               {option.label}
             </FilterPill>

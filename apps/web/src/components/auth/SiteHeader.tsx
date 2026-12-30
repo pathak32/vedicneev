@@ -25,6 +25,7 @@ import { ExamDropdown } from "./ExamDropdown";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { PhoneAuthModal } from "./PhoneAuthModal";
 import { StudentSwitcherDropdown } from "./StudentSwitcherDropdown";
+import { isBoardPaused } from "@/lib/marketing/examFocus";
 
 /** Single "Active Exam Boards" dropdown replacing the three unclickable board pills — each item routes to that board's dedicated pattern/eligibility/marking-scheme page. */
 function ExamBoardsMenu() {
@@ -40,13 +41,13 @@ function ExamBoardsMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-56">
         <DropdownMenuLabel>{t("navActiveExamBoards")}</DropdownMenuLabel>
-        {(Object.keys(BOARD_DATA) as BoardType[]).map((boardKey) => (
+        {(Object.keys(BOARD_DATA) as BoardType[]).filter((boardKey) => !isBoardPaused(boardKey)).map((boardKey) => (
           <DropdownMenuItem key={boardKey} asChild>
             <Link href={`/exam-boards/${boardKey}`}>{t(BOARD_DATA[boardKey].nameKey)}</Link>
           </DropdownMenuItem>
         ))}
         <DropdownMenuLabel>Syllabus · Coming Soon</DropdownMenuLabel>
-        {(Object.keys(COMING_SOON_BOARD_DATA) as ComingSoonBoardType[]).map((boardKey) => (
+        {(Object.keys(COMING_SOON_BOARD_DATA) as ComingSoonBoardType[]).filter((boardKey) => !isBoardPaused(boardKey)).map((boardKey) => (
           <DropdownMenuItem key={boardKey} asChild>
             <Link href={`/exam-boards/${boardKey}`}>{COMING_SOON_BOARD_DATA[boardKey].name}</Link>
           </DropdownMenuItem>

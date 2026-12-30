@@ -1,6 +1,8 @@
 import { Badge } from "@vedicneev/ui";
+import { isExamPaused } from "@/lib/marketing/examFocus";
 
-const EXAMS = ["JNVST", "AISSEE (Sainik School)", "RMS", "DPS & Elite Private Schools"];
+const ALL_EXAMS = ["JNVST", "AISSEE (Sainik School)", "RMS", "DPS & Elite Private Schools"];
+const EXAMS = ALL_EXAMS.filter((exam) => !isExamPaused(exam.split(" ")[0]));
 
 export function TrustBadges() {
   return (

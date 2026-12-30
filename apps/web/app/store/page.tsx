@@ -5,6 +5,7 @@ import type { Multilingual } from "@/lib/exam/types";
 import { StorePageClient } from "@/components/store/StorePageClient";
 import { localizePreviewSampleQuestions } from "@/lib/store/previewContent";
 import type { StoreProduct } from "@/lib/store/types";
+import { isExamPaused } from "@/lib/marketing/examFocus";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +18,9 @@ export const dynamic = "force-dynamic";
 export default async function StorePage() {
   const products = await prisma.product.findMany({ where: { isActive: true }, orderBy: { createdAt: "asc" } });
 
-  const storeProducts: StoreProduct[] = products.map((product) => ({
+  // AISSEE focus month: JNVST/RMS/UPSS-only products stay in the database
+  // (and in buyers' My Library) but aren't listed. See examFocus.ts.
+  const storeProducts: StoreProduct[] = products.filter((product) => !isExamPaused(product.targetExam)).map((product) => ({
     id: product.id,
     title: localize(product.title as Multilingual, "en"),
     description: localize(product.description as Multilingual, "en"),

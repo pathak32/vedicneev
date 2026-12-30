@@ -7,6 +7,7 @@ import { ShieldCheck, MapPin } from 'lucide-react';
 import { vedicMindAiUrl } from '@/lib/ecosystem/vedicMindAi';
 import { useT } from '@/lib/i18n/useT';
 import { institutePartnerUrl } from '@/lib/institute/instituteUrl';
+import { isExamPaused } from "@/lib/marketing/examFocus";
 
 export function SiteFooter() {
   const t = useT();
@@ -36,9 +37,9 @@ export function SiteFooter() {
           <div className="space-y-3">
             <h4 className="text-xs font-extrabold text-white uppercase tracking-wider">{t("footerExamBoards")}</h4>
             <ul className="space-y-2 text-xs sm:text-sm">
-              <li><Link href="/#exam-boards" className="hover:text-amber-400 transition-colors">JNVST Class 6 & 9</Link></li>
+              {!isExamPaused("JNVST") ? <li><Link href="/#exam-boards" className="hover:text-amber-400 transition-colors">JNVST Class 6 & 9</Link></li> : null}
               <li><Link href="/#exam-boards" className="hover:text-amber-400 transition-colors">AISSEE Sainik School</Link></li>
-              <li><Link href="/#exam-boards" className="hover:text-amber-400 transition-colors">RMS Military Schools</Link></li>
+              {!isExamPaused("RMS") ? <li><Link href="/#exam-boards" className="hover:text-amber-400 transition-colors">RMS Military Schools</Link></li> : null}
               <li><Link href="/practice" className="hover:text-amber-400 transition-colors">{t("navFreePractice")}</Link></li>
             </ul>
           </div>

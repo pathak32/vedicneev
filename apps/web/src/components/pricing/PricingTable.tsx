@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle, cn } from "@vedicneev/ui";
 import { PLAN_CONFIG, type EntitlementExamType, type PaidPlanId, type SubscriptionPlanId } from "@vedicneev/engine";
 import { Check, Sparkles } from "lucide-react";
+import { AISSEE_FOCUS_ON, isExamPaused } from "@/lib/marketing/examFocus";
 
 const EXAM_OPTIONS: { value: EntitlementExamType; label: string }[] = [
   { value: "JNVST", label: "JNVST" },
@@ -18,7 +19,7 @@ export interface PricingTableProps {
   onSelectPlan: (planId: PaidPlanId, targetExam: EntitlementExamType | null) => void;
 }
 
-export function PricingTable({ currentPlan, defaultExam = "JNVST", onSelectPlan }: PricingTableProps) {
+export function PricingTable({ currentPlan, defaultExam = AISSEE_FOCUS_ON ? "AISSEE" : "JNVST", onSelectPlan }: PricingTableProps) {
   const [examForPass, setExamForPass] = useState<EntitlementExamType>(defaultExam);
 
   return (
@@ -76,7 +77,7 @@ export function PricingTable({ currentPlan, defaultExam = "JNVST", onSelectPlan 
             onChange={(e) => setExamForPass(e.target.value as EntitlementExamType)}
             aria-label="Exam for Exam Pass"
           >
-            {EXAM_OPTIONS.map((opt) => (
+            {EXAM_OPTIONS.filter((opt) => !isExamPaused(opt.value)).map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>

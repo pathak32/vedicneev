@@ -8,6 +8,7 @@ import { useActiveStudent } from "@/lib/auth/ActiveStudentContext";
 import { localize } from "@/lib/exam/localize";
 import type { PracticeTopicSummary } from "@/lib/exam/topicPracticeService";
 import { useLanguageStore } from "@/lib/hooks/useLanguageStore";
+import { isExamPaused } from "@/lib/marketing/examFocus";
 
 type TrackFilter = "ALL" | "JNVST" | "AISSEE" | "RMS";
 const TRACK_FILTERS: { value: TrackFilter; label: string }[] = [
@@ -91,7 +92,9 @@ export default function PracticeCatalogPage() {
   // topic list — a pill for a track the student isn't on never fetches or
   // reveals anything new, it just narrows what's already safe to show them.
   const filteredTopics =
-    trackFilter === "ALL" ? state.topics : state.topics.filter((t) => t.targetExam === trackFilter);
+    (trackFilter === "ALL" ? state.topics : state.topics.filter((t) => t.targetExam === trackFilter)).filter(
+      (t) => !isExamPaused(t.targetExam)
+    );
 
   const bySection = new Map<string, { name: string; topics: PracticeTopicSummary[] }>();
   for (const topic of filteredTopics) {
@@ -112,7 +115,7 @@ export default function PracticeCatalogPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {TRACK_FILTERS.map((pill) => (
+          {TRACK_FILTERS.filter((pill) => !isExamPaused(pill.value)).map((pill) => (
             <button
               key={pill.value}
               type="button"

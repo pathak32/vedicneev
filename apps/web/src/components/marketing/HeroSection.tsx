@@ -7,6 +7,7 @@ import { cn } from "@vedicneev/ui";
 import type { LanguageCode } from "@/lib/exam/types";
 import { SUPPORTED_LANGUAGES, useLanguageStore } from "@/lib/hooks/useLanguageStore";
 import { SpeedChallengeWidget } from "@/components/marketing/SpeedChallengeWidget";
+import { AISSEE_FOCUS_ON } from "@/lib/marketing/examFocus";
 
 const ROTATE_INTERVAL_MS = 4000;
 
@@ -91,7 +92,7 @@ export function HeroSection() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75 motion-reduce:hidden" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />
             </span>
-            <span>{HERO_BADGES[activeLanguage]} • JNVST | RMS | AISSEE 2026</span>
+            <span>{HERO_BADGES[activeLanguage]} • {AISSEE_FOCUS_ON ? "AISSEE 2027 Sainik School · 31 Jan" : "JNVST | RMS | AISSEE 2026"}</span>
           </div>
 
           {/* Kinetic headline — a min-height (not fixed) so Indic scripts'
