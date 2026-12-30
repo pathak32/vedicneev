@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BlogArticle } from "@/components/blog/BlogArticle";
-import { getPublishedHindiPostByEnglishSlug, hasPublishedEnglishPost } from "@/lib/blog/queries";
+import { getPublishedHindiPostByEnglishSlug, getPublishedRegionalLanguages, hasPublishedEnglishPost } from "@/lib/blog/queries";
+import { articleLanguages, otherVersionLinks } from "@/lib/blog/sainik/hreflang";
 import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 
 export const revalidate = 3600;
@@ -11,14 +12,16 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const post = await getPublishedHindiPostByEnglishSlug(params.slug);
   if (!post) return {};
-  const english = await hasPublishedEnglishPost(params.slug);
+  const [english, regional] = await Promise.all([hasPublishedEnglishPost(params.slug), getPublishedRegionalLanguages(params.slug)]);
 
   return {
     title: post.title,
     description: post.excerpt,
     alternates: {
       canonical: `/hi/blog/${params.slug}`,
-      ...(english ? { languages: { en: `/blog/${params.slug}`, hi: `/hi/blog/${params.slug}` } } : {}),
+      ...(english || regional.length > 0
+        ? { languages: articleLanguages(params.slug, { english, hindi: true, regional }) }
+        : {}),
     },
     openGraph: {
       type: "article",
@@ -35,7 +38,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 export default async function HindiBlogPostPage({ params }: { params: { slug: string } }) {
   const post = await getPublishedHindiPostByEnglishSlug(params.slug);
   if (!post) notFound();
-  const english = await hasPublishedEnglishPost(params.slug);
+  const [english, regional] = await Promise.all([hasPublishedEnglishPost(params.slug), getPublishedRegionalLanguages(params.slug)]);
+  const moreLanguages = otherVersionLinks(params.slug, "hi", { english: false, hindi: true, regional });
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -58,6 +62,7 @@ export default async function HindiBlogPostPage({ params }: { params: { slug: st
         post={post}
         lang="hi"
         otherLanguage={english ? { href: `/blog/${params.slug}`, label: "Read this article in English" } : undefined}
+        moreLanguages={moreLanguages}
       />
     </>
   );
