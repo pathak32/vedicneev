@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 
 import { BlogArticle } from "@/components/blog/BlogArticle";
+import { vedicMindCrossLinkFor } from "@/lib/blog/sainik/crossLinks";
 import { getPublishedHindiPostByEnglishSlug, getPublishedPostBySlug, getPublishedRegionalLanguages } from "@/lib/blog/queries";
 import { englishSlugFor, isHindiSlug } from "@/lib/blog/sainik/constants";
 import { articleLanguages, otherVersionLinks } from "@/lib/blog/sainik/hreflang";
@@ -72,6 +73,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         post={post}
         otherLanguage={hindi ? { href: `/hi/blog/${post.slug}`, label: "यह लेख हिंदी में पढ़ें" } : undefined}
         moreLanguages={moreLanguages}
+        moreOnThis={vedicMindCrossLinkFor(params.slug, "en") ?? undefined}
       />
     </>
   );
