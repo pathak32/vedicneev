@@ -15,7 +15,16 @@ import { StoreCheckoutDialog } from "./StoreCheckoutDialog";
  * Stays as a plain product summary with its own "Buy Now" if they close
  * the dialog, instead of being a blank page with nothing to do next.
  */
-export function BuyPageClient({ product, initialPromoCode }: { product: StoreProduct; initialPromoCode?: string }) {
+export function BuyPageClient({
+  product,
+  initialPromoCode,
+  signInRequired,
+}: {
+  product: StoreProduct;
+  initialPromoCode?: string;
+  /** Set by app/buy/[productId]/page.tsx from the real session cookie: the visitor must sign in before checkout can create an order. */
+  signInRequired?: boolean;
+}) {
   const [checkoutOpen, setCheckoutOpen] = useState(true);
   const discountPercent = Math.round((1 - product.sellingPrice / product.displayPrice) * 100);
 
@@ -52,6 +61,7 @@ export function BuyPageClient({ product, initialPromoCode }: { product: StorePro
         <StoreCheckoutDialog
           primaryProduct={product}
           initialPromoCode={initialPromoCode}
+          signInRequired={signInRequired}
           onCancel={() => setCheckoutOpen(false)}
           onSuccess={() => {}}
         />

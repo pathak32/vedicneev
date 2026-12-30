@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from "@vedicneev/ui";
 import { applyPromoDiscount, type PromoDiscountType } from "@vedicneev/engine";
-import { AlertTriangle, CheckCircle2, Loader2, ShieldCheck, Tag } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Loader2, Phone, ShieldCheck, Tag } from "lucide-react";
 
 import { loadRazorpayCheckoutScript } from "@/lib/payments/loadRazorpayCheckout";
 import type { StoreProduct } from "@/lib/store/types";
@@ -36,12 +36,15 @@ export interface StoreCheckoutDialogProps {
   parentPhone?: string;
   /** Pre-fills and auto-validates the promo field on mount — used by /buy/[productId]'s `?promo=` deep link so a video-specific code applies without the viewer typing anything. Invalid/expired codes just surface the same promoError a manual entry would, never block checkout. */
   initialPromoCode?: string;
+  /** True when this site requires a signed-in buyer (Supabase auth on) and the visitor isn't signed in. Pay then sends them to /login with a return path to this page instead of calling /api/checkout, which would only answer 401 "Not authenticated." */
+  signInRequired?: boolean;
   onCancel: () => void;
   onSuccess: () => void;
 }
 
-export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, initialPromoCode, onCancel, onSuccess }: StoreCheckoutDialogProps) {
+export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, initialPromoCode, signInRequired, onCancel, onSuccess }: StoreCheckoutDialogProps) {
   const [step, setStep] = useState<Step>("form");
+  const [redirectingToSignIn, setRedirectingToSignIn] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [includeBump, setIncludeBump] = useState(false);
   const [promoInput, setPromoInput] = useState(initialPromoCode ?? "");
@@ -149,10 +152,25 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
     void pollRef.current?.(ids);
   }
 
+  // Sends a signed-out buyer to the existing phone/OTP sign-in, with this
+  // exact page (and any applied promo code) as the return path, so they
+  // come straight back to this checkout. /login validates `next` itself
+  // (resolveSafeNext) and skips onboarding for a /buy/ return.
+  function goToSignIn() {
+    setRedirectingToSignIn(true);
+    const here = new URL(window.location.href);
+    if (appliedPromo) here.searchParams.set("promo", appliedPromo.code);
+    window.location.assign(`/login?next=${encodeURIComponent(here.pathname + here.search)}`);
+  }
+
   // "razorpay" opens the gateway (or the demo screen in development);
   // "upi" goes straight to the QR backup. With no live Razorpay keys on the
   // live site, the gateway choice also falls back to the QR.
   async function handlePay(method: "razorpay" | "upi" = "razorpay") {
+    if (signInRequired) {
+      goToSignIn();
+      return;
+    }
     setStep("creating-order");
     setError(null);
     try {
@@ -163,6 +181,13 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
         body: JSON.stringify({ productIds, promoCode: appliedPromo?.code, phone: parentPhone }),
       });
       const data = await res.json();
+      // The session can expire between page load and this press — treat a
+      // 401 the same as a signed-out visitor rather than showing the raw
+      // "Not authenticated." error.
+      if (res.status === 401) {
+        goToSignIn();
+        return;
+      }
       if (!res.ok) throw new Error(data.error ?? "Could not start checkout.");
 
       setOrder(data);
@@ -281,19 +306,43 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
               <span className="text-lg font-bold text-foreground">₹{totalPrice.toLocaleString("en-IN")}</span>
             </div>
 
-            <Button type="button" size="lg" onClick={() => handlePay("razorpay")}>
-              Pay ₹{totalPrice.toLocaleString("en-IN")} by UPI, card or net banking
-            </Button>
-            <Button type="button" variant="ghost" size="sm" onClick={() => handlePay("upi")}>
-              Payment not working? Scan a UPI QR instead
-            </Button>
+            {signInRequired ? (
+              <>
+                <div className="flex items-start gap-2 rounded-lg border border-primary/40 bg-primary/5 p-3 text-sm">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  <span>
+                    <span className="block font-medium text-foreground">ख़रीदने के लिए अपने फ़ोन नंबर से साइन इन करें।</span>
+                    <span className="block text-muted-foreground">
+                      Sign in with your phone number to buy. You&apos;ll come straight back here to pay.
+                    </span>
+                  </span>
+                </div>
+                <Button type="button" size="lg" onClick={goToSignIn} disabled={redirectingToSignIn}>
+                  {redirectingToSignIn ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                  साइन इन करें · Sign in to pay ₹{totalPrice.toLocaleString("en-IN")}
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button type="button" size="lg" onClick={() => handlePay("razorpay")}>
+                  Pay ₹{totalPrice.toLocaleString("en-IN")} by UPI, card or net banking
+                </Button>
+                <Button type="button" variant="ghost" size="sm" onClick={() => handlePay("upi")}>
+                  Payment not working? Scan a UPI QR instead
+                </Button>
+              </>
+            )}
           </div>
         ) : null}
 
         {step === "creating-order" || step === "polling" ? (
           <div className="flex flex-col items-center gap-3 py-6 text-sm text-muted-foreground">
             <Loader2 className="h-6 w-6 animate-spin text-primary" />
-            {step === "creating-order" ? "Setting up checkout…" : "Confirming your payment…"}
+            {step === "creating-order"
+              ? redirectingToSignIn
+                ? "साइन इन पर ले जा रहे हैं… Taking you to sign in…"
+                : "Setting up checkout…"
+              : "Confirming your payment…"}
           </div>
         ) : null}
 
