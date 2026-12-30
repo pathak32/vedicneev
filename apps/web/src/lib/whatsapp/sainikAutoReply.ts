@@ -8,6 +8,7 @@ import {
   SAINIK_PACK_PRODUCT_ID,
   SAINIK_PAGE_PATH,
   daysUntilAissee,
+  sainikShareMessage,
 } from "@/lib/marketing/sainikCampaign";
 
 const GRAPH_API_VERSION = process.env.WHATSAPP_API_VERSION || "v20.0";
@@ -30,7 +31,11 @@ export function sainikAutoReplyEnabled(): boolean {
   return process.env.WHATSAPP_SAINIK_AUTOREPLY !== "off";
 }
 
-/** The two messages sent back: the free Paper 1 PDF, then one text with the next steps. */
+/**
+ * The three messages sent back: the free Paper 1 PDF, one text with the next
+ * steps and a request to share, then the share message on its own so the
+ * parent can forward it as is.
+ */
 export function buildSainikReplies(toDigits: string, cls: "6" | "9") {
   const paperUrl = `${SITE_URL}${cls === "9" ? FREE_PAPER_1.class9 : FREE_PAPER_1.class6}`;
   const pageUrl = `${SITE_URL}${SAINIK_PAGE_PATH}?utm_source=whatsapp&utm_medium=autoreply`;
@@ -68,11 +73,21 @@ export function buildSainikReplies(toDigits: string, cls: "6" | "9") {
         nextStep,
         "",
         `आख़िरी महीने की 7 ज़रूरी बातें और पूरा प्लान: ${pageUrl}`,
+        "",
+        "🙏 क्या आप और सैनिक स्कूल अभिभावकों को जानते हैं? अगला संदेश अपने WhatsApp ग्रुप या स्टेटस पर फ़ॉरवर्ड करें, ताकि उनके बच्चे भी पेपर 1 कर सकें।",
+        "Know other Sainik parents? Please forward the next message to your WhatsApp groups or status.",
       ].join("\n"),
     },
   };
 
-  return [document, text];
+  const share = {
+    messaging_product: "whatsapp",
+    to: toDigits,
+    type: "text",
+    text: { preview_url: true, body: sainikShareMessage(SITE_URL) },
+  };
+
+  return [document, text, share];
 }
 
 /** Sends a free-form message. Allowed without a template because the parent wrote first (Meta's 24-hour window). */

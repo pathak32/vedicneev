@@ -11,8 +11,11 @@ import {
   SAINIK_PACK_PRICE,
   SAINIK_PACK_PRODUCT_ID,
   SAINIK_PAGE_PATH,
+  sainikShareMessage,
+  sainikShareUrl,
 } from "@/lib/marketing/sainikCampaign";
 import { AisseeCountdown } from "@/components/sainik/AisseeCountdown";
+import { SharePaperBox } from "@/components/sainik/SharePaperBox";
 
 // Re-checks every 5 minutes whether the ₹99 pack is on sale yet, without a database call per visit.
 export const revalidate = 300;
@@ -158,6 +161,7 @@ export default async function SainikSchool2027Page() {
               <MessageCircle className="h-4 w-4" /> Or get it on WhatsApp: send the word SAINIK
             </a>
           ) : null}
+          <SharePaperBox message={sainikShareMessage(SITE_URL)} shareUrl={sainikShareUrl(SITE_URL)} />
         </div>
       </section>
 
@@ -289,6 +293,7 @@ export default async function SainikSchool2027Page() {
           <a href={FREE_PAPER_1.class6} className="rounded-xl bg-amber-500 px-6 py-3 font-bold text-slate-950 hover:bg-amber-400">Free Paper 1, Class 6</a>
           <a href={FREE_PAPER_1.class9} className="rounded-xl border border-amber-400/60 px-6 py-3 font-bold text-amber-300 hover:bg-slate-900">Free Paper 1, Class 9</a>
         </div>
+        <SharePaperBox message={sainikShareMessage(SITE_URL)} shareUrl={sainikShareUrl(SITE_URL)} />
         <p className="mt-6 text-sm text-slate-400">
           Daily 10-minute maths practice for younger children:{" "}
           <a href="https://www.vedicmindai.in" className="font-semibold text-amber-400 hover:underline">VedicMindAI</a>

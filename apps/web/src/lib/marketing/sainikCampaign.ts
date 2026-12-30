@@ -29,3 +29,24 @@ export function daysUntilAissee(now: Date = new Date()): number {
   const ms = new Date(AISSEE_EXAM_AT).getTime() - now.getTime();
   return Math.max(0, Math.ceil(ms / 86_400_000));
 }
+
+/**
+ * The share ask: parents who got the free Paper 1 are asked to pass it on
+ * to other Sainik parents (WhatsApp groups, Facebook or Instagram status).
+ * Nothing is promised in return, because a share can't be checked.
+ */
+export function sainikShareUrl(siteUrl: string): string {
+  return `${siteUrl}${SAINIK_PAGE_PATH}?utm_source=share&utm_medium=parent`;
+}
+
+/** The ready-to-forward message, Hindi first, then English. */
+export function sainikShareMessage(siteUrl: string): string {
+  const url = sainikShareUrl(siteUrl);
+  return [
+    `सैनिक स्कूल (AISSEE 2027) की तैयारी कर रहे बच्चों के लिए मुफ़्त मॉक पेपर 1, उत्तर कुंजी के साथ। कक्षा 6 और 9। परीक्षा 31 जनवरी 2027 को है, उससे पहले एक बार ज़रूर करवाएँ:`,
+    url,
+    "",
+    `Free Sainik School (AISSEE 2027) mock Paper 1 with answer key, for Class 6 and 9. The exam is on ${AISSEE_EXAM_LABEL}, so it's worth a try before then:`,
+    url,
+  ].join("\n");
+}
