@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { captionProblem, coverProblem, isQueueVideoPath, linkedinProblem, nextDue, postProblem } from "./queue.mjs";
+import { captionProblem, checkLinksProblem, coverProblem, isQueueVideoPath, linkedinProblem, nextDue, postProblem } from "./queue.mjs";
 
 const base = { video: "daily-videos/x.mp4", captions: { linkedin: "hi" }, postAfter: "2026-12-27T03:30:00Z" };
 const now = new Date("2026-12-27T04:00:00Z");
@@ -127,4 +127,43 @@ test("a video entry keeps the old checks, and an unknown type is refused", () =>
   assert.match(postProblem({ video: "x.mp4", captions: { facebook: "hi" } }, "facebook"), /\.mp4/);
   assert.equal(postProblem({ video: "daily-videos/x.mp4", captions: { facebook: "hi" } }, "facebook"), null);
   assert.match(postProblem({ type: "story", captions: { facebook: "hi" } }, "facebook"), /type must be/);
+});
+
+const photo = (over = {}) => ({
+  id: "p",
+  type: "photo",
+  approved: true,
+  postAfter: "2027-01-01T03:00:00Z",
+  image: "daily-videos/2027-01-01/blog-tip-001-hi.jpg",
+  checkLinks: ["https://www.vedicneev.com/hi/blog/x-hi", "https://www.vedicneev.com/go/sainik-99"],
+  captions: {
+    instagram: "आधा पेपर Maths का है",
+    facebook: "आधा पेपर Maths का है https://www.vedicneev.com/hi/blog/x-hi",
+    linkedin: "सैनिक स्कूल 2027: आधा पेपर Maths का है · https://www.vedicneev.com/hi/blog/x-hi\nmore",
+  },
+  firstComment: { linkedin: "₹99 Mock Pack: https://www.vedicneev.com/go/sainik-99" },
+  ...over,
+});
+
+test("a photo post goes to Instagram, Facebook and LinkedIn, not YouTube", () => {
+  for (const platform of ["instagram", "facebook", "linkedin"]) assert.equal(postProblem(photo(), platform), null);
+  assert.match(postProblem(photo(), "youtube"), /can't go to youtube/);
+});
+
+test("a photo post needs one .jpg under daily-videos/", () => {
+  assert.match(postProblem(photo({ image: "apps/x.jpg" }), "facebook"), /image must be/);
+  assert.match(postProblem(photo({ image: undefined }), "facebook"), /image must be/);
+});
+
+test("checkLinks only takes https links on the two sites", () => {
+  assert.equal(checkLinksProblem(photo()), null);
+  assert.match(checkLinksProblem(photo({ checkLinks: ["http://www.vedicneev.com/a"] })), /https/);
+  assert.match(checkLinksProblem(photo({ checkLinks: ["https://evil.example/a"] })), /vedicneev/);
+  assert.match(checkLinksProblem(photo({ checkLinks: "https://www.vedicneev.com/" })), /at most 5/);
+});
+
+test("a photo post's LinkedIn first line carries the blog link", () => {
+  assert.equal(linkedinProblem(photo()), null);
+  assert.match(linkedinProblem(photo({ captions: { linkedin: "no link here\nhttps://www.vedicneev.com/a" } })), /first line/);
+  assert.match(linkedinProblem(photo({ captions: { linkedin: "x".repeat(170) + " https://www.vedicneev.com/a" } })), /keep it to/);
 });

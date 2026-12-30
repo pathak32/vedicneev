@@ -19,12 +19,21 @@ The daily status videos and their captions, posted by the
   - `facebook`: text up to 5,000 characters.
 - `cover` (optional): a `.jpg` under `daily-videos/`, the video's thumbnail
   (see "Covers" below).
-- `type` (optional): leave it out for a video. Two other kinds of post:
+- `type` (optional): leave it out for a video. Other kinds of post:
   - `"carousel"`: `images` lists 2 to 10 `.jpg` slides under `daily-videos/`
     (Instagram takes 4:5 to 1.91:1, e.g. 1080x1350). Posts to Instagram and
     Facebook only; both fetch the slides from their public GitHub address.
   - `"text"`: a text-only post to Facebook and LinkedIn only. LinkedIn keeps
     its caption format and first comment (below).
+  - `"photo"`: one `.jpg` in `image` (a blog tip card, 1080x1350), posted to
+    Instagram, Facebook and LinkedIn. `checkLinks` lists up to 5 https links on
+    vedicneev.com or vedicmindai.in (the blog and the ₹99 pack); each must open
+    just before each post. If one doesn't, the post waits for the next run (for
+    up to 3 hours after it fell due, since blogs publish from 7 AM), then that
+    platform's post is recorded as `held` and the run goes red. LinkedIn's first line carries the blog's https link (up
+    to 160 characters); `altText` describes the card. `"linkedinAs": "text"`
+    posts LinkedIn's caption without the picture, for while the website's
+    image route isn't deployed yet.
 - After each attempt the workflow writes the result under `posted`. An attempt
   is never retried automatically; to retry a failed one, delete its `posted`
   entry by hand after checking LinkedIn that it did not go out.
