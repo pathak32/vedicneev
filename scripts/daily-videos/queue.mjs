@@ -101,3 +101,29 @@ export function coverProblem(entry) {
   if (entry.cover === undefined) return null;
   return isQueueCoverPath(entry.cover) ? null : "cover must be a .jpg under daily-videos/";
 }
+
+// Besides videos, the queue can hold two other kinds of post (entry.type):
+//   "carousel": 2 to 10 .jpg slides in `images`, posted to Instagram and Facebook.
+//   "text": a text-only post, posted to Facebook and LinkedIn.
+// An entry with no type is a video.
+export const POST_TYPES = { video: PLATFORMS, carousel: ["instagram", "facebook"], text: ["facebook", "linkedin"] };
+export const CAROUSEL_MIN = 2;
+export const CAROUSEL_MAX = 10; // Instagram's limit.
+
+/** Why an entry can't be posted on a platform (its media or its caption), or null if it is fine. */
+export function postProblem(entry, platform) {
+  const type = entry.type ?? "video";
+  const platforms = POST_TYPES[type];
+  if (!platforms) return `type must be one of ${Object.keys(POST_TYPES).join(", ")}`;
+  if (!platforms.includes(platform)) return `a ${type} post can't go to ${platform}`;
+  if (type === "video") {
+    if (!isQueueVideoPath(entry.video)) return "video must be an .mp4 under daily-videos/";
+    return coverProblem(entry) ?? captionProblem(entry, platform);
+  }
+  if (type === "carousel") {
+    const { images } = entry;
+    if (!Array.isArray(images) || images.length < CAROUSEL_MIN || images.length > CAROUSEL_MAX) return `images must list ${CAROUSEL_MIN} to ${CAROUSEL_MAX} slides`;
+    if (!images.every(isQueueCoverPath)) return "every carousel slide must be a .jpg under daily-videos/";
+  }
+  return captionProblem(entry, platform);
+}

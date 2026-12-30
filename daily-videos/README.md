@@ -19,6 +19,12 @@ The daily status videos and their captions, posted by the
   - `facebook`: text up to 5,000 characters.
 - `cover` (optional): a `.jpg` under `daily-videos/`, the video's thumbnail
   (see "Covers" below).
+- `type` (optional): leave it out for a video. Two other kinds of post:
+  - `"carousel"`: `images` lists 2 to 10 `.jpg` slides under `daily-videos/`
+    (Instagram takes 4:5 to 1.91:1, e.g. 1080x1350). Posts to Instagram and
+    Facebook only; both fetch the slides from their public GitHub address.
+  - `"text"`: a text-only post to Facebook and LinkedIn only. LinkedIn keeps
+    its caption format and first comment (below).
 - After each attempt the workflow writes the result under `posted`. An attempt
   is never retried automatically; to retry a failed one, delete its `posted`
   entry by hand after checking LinkedIn that it did not go out.

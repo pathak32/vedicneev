@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { isValidCommit, isValidVideoPath } from "@/lib/linkedin/dailyVideo";
-import { addLinkedInComment, publishLinkedInVideoPost } from "@/lib/linkedin/linkedinService";
+import { addLinkedInComment, publishLinkedInPost, publishLinkedInVideoPost } from "@/lib/linkedin/linkedinService";
 
 /**
  * Posts one daily status video to LinkedIn. Called only by the
@@ -11,6 +11,7 @@ import { addLinkedInComment, publishLinkedInVideoPost } from "@/lib/linkedin/lin
  *
  * The video is read from this public repository at an exact commit, so the
  * route can only ever post a file that was committed under daily-videos/.
+ * With kind "text" it posts the caption alone, with no video.
  */
 export const dynamic = "force-dynamic";
 // Upload plus LinkedIn's processing wait can take most of a minute.
@@ -31,16 +32,19 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json().catch(() => null);
-  const { videoPath, commit, caption, title, firstComment } = (body ?? {}) as Record<string, unknown>;
+  const { kind, videoPath, commit, caption, title, firstComment } = (body ?? {}) as Record<string, unknown>;
+  const textOnly = kind === "text";
 
-  if (!isValidVideoPath(videoPath)) return NextResponse.json({ error: "videoPath must be an .mp4 under daily-videos/." }, { status: 400 });
-  if (!isValidCommit(commit)) return NextResponse.json({ error: "commit must be a full commit SHA." }, { status: 400 });
+  if (!textOnly && !isValidVideoPath(videoPath)) return NextResponse.json({ error: "videoPath must be an .mp4 under daily-videos/." }, { status: 400 });
+  if (!textOnly && !isValidCommit(commit)) return NextResponse.json({ error: "commit must be a full commit SHA." }, { status: 400 });
   if (typeof caption !== "string" || caption.trim() === "" || caption.length > MAX_CAPTION_CHARS) {
     return NextResponse.json({ error: `caption must be 1 to ${MAX_CAPTION_CHARS} characters.` }, { status: 400 });
   }
   if (firstComment !== undefined && (typeof firstComment !== "string" || firstComment.trim() === "" || firstComment.length > MAX_COMMENT_CHARS)) {
     return NextResponse.json({ error: `firstComment must be 1 to ${MAX_COMMENT_CHARS} characters.` }, { status: 400 });
   }
+  if (textOnly) return finish(await publishLinkedInPost(caption), firstComment);
+
   const videoTitle = typeof title === "string" && title.trim() !== "" ? title.slice(0, 200) : "VedicMindAI";
 
   const videoResponse = await fetch(`${REPO_RAW_BASE}/${commit}/${videoPath}`, { cache: "no-store" });
@@ -52,7 +56,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "The video is empty or larger than 100 MB." }, { status: 400 });
   }
 
-  const result = await publishLinkedInVideoPost(caption, { bytes, title: videoTitle });
+  return finish(await publishLinkedInVideoPost(caption, { bytes, title: videoTitle }), firstComment);
+}
+
+async function finish(result: Awaited<ReturnType<typeof publishLinkedInPost>>, firstComment: unknown) {
   if (!result.success) {
     return NextResponse.json(
       {

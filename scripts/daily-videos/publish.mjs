@@ -4,9 +4,9 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
-import { postToFacebook, postToInstagram, facebookSecrets, instagramSecrets } from "./platforms/meta.mjs";
+import { postCarouselToFacebook, postCarouselToInstagram, postTextToFacebook, postToFacebook, postToInstagram, facebookSecrets, instagramSecrets } from "./platforms/meta.mjs";
 import { postToYouTube, youtubeSecrets } from "./platforms/youtube.mjs";
-import { PLATFORMS, captionProblem, coverProblem, isQueueVideoPath, nextDue } from "./queue.mjs";
+import { PLATFORMS, nextDue, postProblem } from "./queue.mjs";
 
 const QUEUE_PATH = "daily-videos/queue.json";
 const LINKEDIN_ENDPOINT = "https://www.vedicneev.com/api/cron/publish-daily-video";
@@ -38,7 +38,11 @@ async function postLinkedIn(entry, commit) {
   const response = await fetch(LINKEDIN_ENDPOINT, {
     method: "POST",
     headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ videoPath: entry.video, commit, caption: entry.captions.linkedin, title: entry.title, firstComment: entry.firstComment?.linkedin }),
+    body: JSON.stringify(
+      entry.type === "text"
+        ? { kind: "text", caption: entry.captions.linkedin, firstComment: entry.firstComment?.linkedin }
+        : { videoPath: entry.video, commit, caption: entry.captions.linkedin, title: entry.title, firstComment: entry.firstComment?.linkedin }
+    ),
     signal: AbortSignal.timeout(90_000),
   });
   const data = await response.json().catch(() => ({}));
@@ -62,7 +66,7 @@ for (const platform of PLATFORMS) {
 
   // A bad caption or video path is stopped before anything is recorded, so it
   // can be fixed in queue.json and picked up by the next run.
-  const problem = isQueueVideoPath(entry.video) ? coverProblem(entry) ?? captionProblem(entry, platform) : "video must be an .mp4 under daily-videos/";
+  const problem = postProblem(entry, platform);
   if (problem) {
     console.error(`${platform}: ${entry.id} not sent: ${problem}.`);
     failed = true;
@@ -78,6 +82,19 @@ for (const platform of PLATFORMS) {
   try {
     if (platform === "linkedin") {
       result = await postLinkedIn(entry, commit);
+    } else if (entry.type === "carousel" || entry.type === "text") {
+      // Instagram and Facebook fetch the slides from their public GitHub address at this commit.
+      const repo = process.env.GITHUB_REPOSITORY;
+      if (entry.type === "carousel" && !repo) throw new Error("GITHUB_REPOSITORY is not set, so the slides have no public address.");
+      const imageUrls = (entry.images ?? []).map((path) => `https://raw.githubusercontent.com/${repo}/${commit}/${path}`);
+      const caption = entry.captions[platform];
+      const posted =
+        entry.type === "text"
+          ? await postTextToFacebook({ caption })
+          : platform === "instagram"
+            ? await postCarouselToInstagram({ imageUrls, caption })
+            : await postCarouselToFacebook({ imageUrls, caption });
+      result = { status: "posted", id: posted.id, ...(posted.url ? { url: posted.url } : {}) };
     } else {
       const bytes = readFileSync(entry.video);
       // The repo is public, so the video at this commit has a public address
