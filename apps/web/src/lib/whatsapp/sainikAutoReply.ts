@@ -65,7 +65,8 @@ export function buildSainikReplies(toDigits: string, cls: "6" | "9") {
     text: {
       preview_url: true,
       body: [
-        `🎯 सैनिक स्कूल परीक्षा: ${AISSEE_EXAM_LABEL}${days > 0 ? ` (${days} दिन बाकी)` : ""}`,
+        `🎯 लक्ष्य: सैनिक स्कूल परीक्षा (AISSEE) ${AISSEE_EXAM_LABEL}${days > 0 ? `, सिर्फ़ ${days} दिन बाकी` : ""}।`,
+        "समय कम है, इसलिए VedicMindAI और Vedic Neev आपके लिए लाए हैं:",
         "",
         `पेपर 1 ऊपर है। आज 2 बजे बैठकर पूरा पेपर ${cls === "9" ? 180 : 150} मिनट में करें, फिर उत्तर कुंजी से जाँचें।`,
         "",

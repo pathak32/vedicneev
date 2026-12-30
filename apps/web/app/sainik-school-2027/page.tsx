@@ -129,12 +129,15 @@ export default async function SainikSchool2027Page() {
         <div className="pointer-events-none absolute -right-24 bottom-0 h-[380px] w-[520px] rounded-full bg-emerald-500/10 blur-[120px]" />
         <div className="relative mx-auto max-w-3xl space-y-6">
           <p className="inline-block rounded-full border border-amber-400/40 bg-slate-900 px-4 py-1.5 text-xs font-semibold text-amber-400">
-            New Year 2027 · AISSEE exam on {AISSEE_EXAM_LABEL}
+            Target: AISSEE 2027 on {AISSEE_EXAM_LABEL} · limited time
           </p>
           <h1 className="text-[clamp(1.9rem,5vw,3.4rem)] font-black leading-tight">
             Sainik School 2027: the key points that turn your dream into reality
           </h1>
-          <p className="text-lg text-slate-300">सैनिक स्कूल का सपना, आख़िरी महीने की सही तैयारी से सच होता है।</p>
+          <p className="text-lg text-slate-300">
+            Only a few weeks are left to crack it. VedicMindAI and Vedic Neev bring you the papers, the plan and the practice for this last stretch.
+          </p>
+          <p className="text-base text-slate-400">समय कम है। सैनिक स्कूल का सपना आख़िरी हफ़्तों की सही तैयारी से सच होता है।</p>
           <AisseeCountdown />
           <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
             <a
@@ -280,7 +283,7 @@ export default async function SainikSchool2027Page() {
 
       {/* Final CTA */}
       <section className="bg-slate-950 px-4 py-14 text-center text-white">
-        <h2 className="text-2xl font-bold sm:text-3xl">Start with Paper 1 today</h2>
+        <h2 className="text-2xl font-bold sm:text-3xl">Time is short. Start with Paper 1 today.</h2>
         <p className="mt-2 text-slate-300">आज पेपर 1 से शुरुआत करें। हर दिन मायने रखता है।</p>
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href={FREE_PAPER_1.class6} className="rounded-xl bg-amber-500 px-6 py-3 font-bold text-slate-950 hover:bg-amber-400">Free Paper 1, Class 6</a>
