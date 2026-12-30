@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@vedicneev/db";
 import { checkPracticeAccess, type ParentSubscription } from "@vedicneev/engine";
 
+import { authDemoAllowed } from "@/lib/auth/demoMode";
 import { createSupabaseServerClient, isSupabaseAuthConfigured, toAppPhone } from "@vedicneev/auth";
 
 import { generateTopicPracticeSession, getTopicSampleQuestions } from "@/lib/exam/topicPracticeService";
@@ -28,7 +29,7 @@ async function resolveSubscriptionForRequest(phone: string | null): Promise<Pare
       const dbUser = await prisma.user.findUnique({ where: { phone: toAppPhone(authUser.phone) }, select: { id: true } });
       parentId = dbUser?.id ?? null;
     }
-  } else if (phone) {
+  } else if (phone && authDemoAllowed()) {
     const dbUser = await prisma.user.findUnique({ where: { phone }, select: { id: true } });
     parentId = dbUser?.id ?? null;
   }

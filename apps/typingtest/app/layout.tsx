@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   },
   description:
     "Official-format typing speed tests for RRB NTPC, High Court, UPSSSC, AIIMS and other government exams — English & Hindi (Inscript/Remington), Gross/Net Speed and Accuracy scoring, plus the Typing Speed & Logic dual-mode challenge.",
+  // Kept out of search on purpose: this is a test product, separate from
+  // Vedic Neev's exam prep. It still works for anyone with the link.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

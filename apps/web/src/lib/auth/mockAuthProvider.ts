@@ -7,6 +7,8 @@
  * so that's a contained change.
  */
 
+import { authDemoAllowedOnClient, SIGN_IN_NOT_READY_MESSAGE } from "./demoMode";
+
 export const DEV_FALLBACK_OTP = "123456";
 
 const INDIAN_MOBILE_PATTERN = /^[6-9]\d{9}$/;
@@ -22,6 +24,11 @@ export interface SendOtpResult {
 
 export async function sendOtp(phone: string): Promise<SendOtpResult> {
   await delay(400);
+  // The fixed code must never work on the live site: anyone could sign in
+  // as anyone. Off unless in local dev or NEXT_PUBLIC_AUTH_DEMO_MODE=true.
+  if (!authDemoAllowedOnClient()) {
+    return { success: false, error: SIGN_IN_NOT_READY_MESSAGE };
+  }
   if (!INDIAN_MOBILE_PATTERN.test(phone)) {
     return { success: false, error: "Enter a valid 10-digit Indian mobile number." };
   }
@@ -37,6 +44,9 @@ export interface VerifyOtpResult {
 
 export async function verifyOtp(code: string): Promise<VerifyOtpResult> {
   await delay(300);
+  if (!authDemoAllowedOnClient()) {
+    return { success: false, error: SIGN_IN_NOT_READY_MESSAGE };
+  }
   if (code !== DEV_FALLBACK_OTP) {
     return { success: false, error: `Incorrect OTP. Use ${DEV_FALLBACK_OTP} in this demo.` };
   }

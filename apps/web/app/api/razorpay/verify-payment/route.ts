@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma, type Subscription } from "@vedicneev/db";
 import { PLAN_CONFIG, SUBSCRIPTION_VALIDITY_MS, type EntitlementExamType, type PaidPlanId } from "@vedicneev/engine";
 
+import { authDemoAllowed, SIGN_IN_NOT_READY_MESSAGE } from "@/lib/auth/demoMode";
 import { createSupabaseServerClient, isSupabaseAuthConfigured, resolveDbUser, toAppPhone } from "@vedicneev/auth";
 
 import { verifyRazorpayPayment } from "@/lib/payments/razorpayServer";
@@ -99,6 +100,12 @@ export async function POST(request: Request) {
       }
       dbUser = await resolveDbUser({ id: authUser.id, phone: toAppPhone(authUser.phone) });
     } else {
+      if (!authDemoAllowed()) {
+        return NextResponse.json<VerifyPaymentResponse>(
+          { verified: false, mock: result.mock, error: SIGN_IN_NOT_READY_MESSAGE },
+          { status: 503 }
+        );
+      }
       if (!phone) {
         return NextResponse.json<VerifyPaymentResponse>(
           { verified: false, mock: result.mock, error: "phone is required to attach the subscription to a user." },

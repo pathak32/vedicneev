@@ -1,4 +1,5 @@
 import { prisma } from "@vedicneev/db";
+import { authDemoAllowed, SIGN_IN_NOT_READY_MESSAGE } from "@/lib/auth/demoMode";
 import { createSupabaseServerClient, isSupabaseAuthConfigured, resolveDbUser, toAppPhone } from "@vedicneev/auth";
 
 export type ResolveUserResult = { ok: true; user: { id: string } } | { ok: false; status: number; error: string };
@@ -31,6 +32,12 @@ export async function resolveCheckoutUser(phone: string | undefined, createIfMis
     }
     const dbUser = await resolveDbUser({ id: authUser.id, phone: toAppPhone(authUser.phone) });
     return { ok: true, user: { id: dbUser.id } };
+  }
+
+  // Trusting a phone number typed into the browser is demo-only: on the
+  // live site it would let anyone act as any account.
+  if (!authDemoAllowed()) {
+    return { ok: false, status: 503, error: SIGN_IN_NOT_READY_MESSAGE };
   }
 
   if (!phone) {

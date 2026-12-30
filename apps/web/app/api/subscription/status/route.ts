@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma, type Subscription } from "@vedicneev/db";
 import type { EntitlementExamType, PaidPlanId } from "@vedicneev/engine";
 
+import { authDemoAllowed } from "@/lib/auth/demoMode";
 import { createSupabaseServerClient, isSupabaseAuthConfigured, resolveDbUser, toAppPhone } from "@vedicneev/auth";
 
 import type { SubscriptionStatusResponse } from "@/lib/payments/types";
@@ -34,7 +35,7 @@ export async function GET(request: Request) {
     if (authUser?.phone) {
       dbUser = await resolveDbUser({ id: authUser.id, phone: toAppPhone(authUser.phone) });
     }
-  } else {
+  } else if (authDemoAllowed()) {
     const phone = new URL(request.url).searchParams.get("phone");
     if (phone) {
       // Read-only lookup, unlike verify-payment's upsert — a user who has

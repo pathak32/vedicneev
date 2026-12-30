@@ -46,7 +46,7 @@ function buildConfigRows(): ConfigRow[] {
       note: hasSupabaseAuth
         ? "Live — sign-in delivers real OTPs over WhatsApp and mints real Supabase sessions."
         : !hasSupabasePublicConfig && !hasServiceRoleKey
-          ? "Not set — sign-in uses the mock OTP provider (always 123456)."
+          ? "Not set — sign-in is switched off on the live site until these keys are added (local dev uses a test code)."
           : hasSupabasePublicConfig
             ? "NEXT_PUBLIC_SUPABASE_* set, but SUPABASE_SERVICE_ROLE_KEY is missing — still running mock sign-in."
             : "SUPABASE_SERVICE_ROLE_KEY set, but NEXT_PUBLIC_SUPABASE_* is missing — still running mock sign-in.",

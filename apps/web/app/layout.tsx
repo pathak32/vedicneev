@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import "./globals.css";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { SiteHeader } from "@/components/auth/SiteHeader";
 import { EcosystemReferralListener } from "@/components/ecosystem/EcosystemReferralListener";
 import { GlobalAudioPlayer } from "@/components/media/GlobalAudioPlayer";
@@ -114,6 +115,7 @@ export default function RootLayout({
           <SiteFooter />
           <GlobalAudioPlayer />
         </ActiveStudentProvider>
+        <GoogleAnalytics />
       </body>
     </html>
   );

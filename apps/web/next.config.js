@@ -7,6 +7,13 @@ const nextConfig = {
   // apps/web by default.
   output: "standalone",
   transpilePackages: ["@vedicneev/ui", "@vedicneev/engine", "@vedicneev/db", "@vedicneev/auth"],
+  experimental: {
+    // Paid booklet PDFs sit outside public/ (see src/lib/store/bookletFiles.ts);
+    // ship them with the one route that checks a purchase before sending them.
+    outputFileTracingIncludes: {
+      "/api/library/download/[productId]": ["./private/booklets/**/*"],
+    },
+  },
 };
 
 module.exports = nextConfig;
