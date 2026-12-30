@@ -113,6 +113,15 @@ export async function sendWhatsAppOtp(phone: string): Promise<NextResponse> {
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
 
   if (!accessToken || !phoneNumberId) {
+    // On the live site, saying "sent" when nothing was sent would strand
+    // people, so fail clearly instead (AUTH_DEMO_MODE=true keeps the old
+    // log-only behaviour for testing).
+    if (process.env.NODE_ENV === "production" && process.env.AUTH_DEMO_MODE !== "true") {
+      return NextResponse.json(
+        { success: false, error: "WhatsApp sign-in is being set up and will open soon." },
+        { status: 503 }
+      );
+    }
     // eslint-disable-next-line no-console
     console.info(`[mock WhatsApp OTP] Code for +91${phone}: ${code} (no WhatsApp credentials configured)`);
     return NextResponse.json({ success: true, mock: true });

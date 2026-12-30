@@ -168,6 +168,11 @@ export default function PrivacyPolicyPage() {
           refresh doesn&apos;t lose your work. This data stays on your device and is not shared with third-party
           advertisers.
         </p>
+        <p>
+          We also use Google Analytics to count visits, see which pages are read and learn how visitors find us.
+          It sets its own cookies and collects usage data such as pages viewed, approximate location, device and the
+          site you came from. We use it only to improve the site, not for advertising.
+        </p>
 
         <h2>7. Data Retention</h2>
         <p>

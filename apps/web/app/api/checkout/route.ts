@@ -4,6 +4,7 @@ import { applyPromoDiscount } from "@vedicneev/engine";
 
 import { isSupabaseAuthConfigured } from "@vedicneev/auth";
 
+import { authDemoAllowed } from "@/lib/auth/demoMode";
 import { resolveCheckoutUser } from "@/lib/auth/resolveCheckoutUser";
 import { createRazorpayOrder } from "@/lib/payments/razorpayServer";
 
@@ -64,7 +65,10 @@ export async function POST(request: Request) {
   // even with no phone, since a Supabase session carries its own identity
   // via cookies, not this body — see resolveCheckoutUser.
   let userId: string | null = null;
-  if (isSupabaseAuthConfigured() || body.phone) {
+  // Without real sign-in on the live site, a phone in the body can't be
+  // trusted, so the order goes ahead as a guest (the UPI claim or the
+  // guest-contact step links it to a phone later).
+  if (isSupabaseAuthConfigured() || (body.phone && authDemoAllowed())) {
     const userResult = await resolveCheckoutUser(body.phone, true);
     if (!userResult.ok) {
       return NextResponse.json({ error: userResult.error }, { status: userResult.status });

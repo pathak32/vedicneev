@@ -1,12 +1,15 @@
 import { createHmac, randomBytes, timingSafeEqual } from "crypto";
 
+import { paymentsDemoAllowed } from "./demoMode";
+
 /**
  * Server-side Razorpay helpers, used by every API route under app/api/
  * that takes a payment (subscriptions under app/api/razorpay/, one-time
  * product purchases under app/api/checkout and app/api/webhook/payment).
- * No real RAZORPAY_KEY_ID/RAZORPAY_KEY_SECRET are configured in this
- * project — every call here runs the mock branch, which is clearly tagged
- * `mock: true` end to end. The real-credentials branches implement
+ * With no RAZORPAY_KEY_ID/RAZORPAY_KEY_SECRET set, order creation runs the
+ * mock branch (tagged `mock: true`); a mock order can only be "paid" in
+ * local development or with PAYMENTS_DEMO_MODE=true (see demoMode.ts), and
+ * on the live site it can only be settled by an approved UPI claim. The real-credentials branches implement
  * Razorpay's actual documented order-creation and HMAC-SHA256
  * signature-verification scheme, so wiring up real keys later is a
  * drop-in change (set the env vars — no code changes needed).
@@ -90,6 +93,10 @@ export function verifyRazorpayPayment(input: VerifyPaymentInput): VerifyPaymentR
   // flow produces, so this branch can't be tricked into "verifying" an
   // arbitrary client-supplied payload.
   if (input.orderId.startsWith("order_mock_")) {
+    // On the live site the demo payload must never unlock anything.
+    if (!paymentsDemoAllowed()) {
+      return { verified: false, mock: true, error: "Demo payments are switched off on this site." };
+    }
     const isValidMockPayload =
       input.paymentId.startsWith("pay_mock_") && input.signature === "mock_signature";
     return isValidMockPayload
@@ -138,6 +145,12 @@ export function verifyRazorpayWebhookSignature(rawBody: string, signatureHeader:
   const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
 
   if (!webhookSecret) {
+    // No secret on the live site means nobody can prove a delivery came
+    // from Razorpay, so accept none (an unsigned POST used to mark
+    // purchases PAID).
+    if (!paymentsDemoAllowed()) {
+      return { verified: false, mock: true, error: "RAZORPAY_WEBHOOK_SECRET is not set." };
+    }
     return signatureHeader
       ? { verified: false, mock: true, error: "No webhook secret configured, but a signature was supplied." }
       : { verified: true, mock: true };

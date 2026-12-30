@@ -3,6 +3,7 @@ import { prisma } from "@vedicneev/db";
 
 import { getAuthenticatedAdmin } from "@/lib/admin/user";
 import { resolveCheckoutUser } from "@/lib/auth/resolveCheckoutUser";
+import { buyerFileUrl } from "@/lib/store/bookletFiles";
 import { localize } from "@/lib/exam/localize";
 import type { Multilingual } from "@/lib/exam/types";
 
@@ -44,7 +45,7 @@ export async function POST(request: Request) {
           targetExam: product.targetExam,
           targetClass: product.targetClass,
           language: product.language,
-          fileUrl: product.fileUrl,
+          fileUrl: buyerFileUrl(product.id, product.fileUrl),
         },
       })),
     });
@@ -80,7 +81,8 @@ export async function POST(request: Request) {
         productType: p.product.productType,
         targetExam: p.product.targetExam,
         targetClass: p.product.targetClass,
-        fileUrl: p.product.fileUrl,
+        // The download route itself refuses anyone without a PAID row.
+        fileUrl: buyerFileUrl(p.product.id, p.product.fileUrl),
       },
     })),
   });

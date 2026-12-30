@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma, type ExamType } from "@vedicneev/db";
+import { createSupabaseServerClient, isSupabaseAuthConfigured, toAppPhone } from "@vedicneev/auth";
+
+import { authDemoAllowed, SIGN_IN_NOT_READY_MESSAGE } from "@/lib/auth/demoMode";
 
 export async function POST(req: Request) {
   try {
@@ -7,6 +10,22 @@ export async function POST(req: Request) {
 
     if (!phone) {
       return NextResponse.json({ error: "Phone number required" }, { status: 400 });
+    }
+
+    // This route writes to the account for whatever phone it's sent, so it
+    // must never trust the browser on the live site. With real sign-in it
+    // only touches the signed-in person's own account; without it, it's
+    // demo-only.
+    if (isSupabaseAuthConfigured()) {
+      const supabase = createSupabaseServerClient();
+      const {
+        data: { user: authUser },
+      } = supabase ? await supabase.auth.getUser() : { data: { user: null } };
+      if (!authUser?.phone || toAppPhone(authUser.phone) !== phone) {
+        return NextResponse.json({ error: "Not authenticated." }, { status: 401 });
+      }
+    } else if (!authDemoAllowed()) {
+      return NextResponse.json({ error: SIGN_IN_NOT_READY_MESSAGE }, { status: 503 });
     }
 
     // targetExam is optional and, when present, always the currently-active

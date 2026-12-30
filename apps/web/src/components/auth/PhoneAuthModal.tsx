@@ -92,7 +92,7 @@ export function PhoneAuthModal({ open, onOpenChange, onAuthenticated }: PhoneAut
               ? "We'll text a one-time code to verify it's you."
               : isSupabaseAuthConfigured()
                 ? `Sent to +91 ${pendingOtpPhone} on WhatsApp.`
-                : `Sent to +91 ${pendingOtpPhone}. In this demo, the code is always ${"123456"}.`}
+                : `Sent to +91 ${pendingOtpPhone}.`}
           </DialogDescription>
         </DialogHeader>
 

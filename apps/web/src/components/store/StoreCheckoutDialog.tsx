@@ -15,9 +15,11 @@ import { AlertTriangle, CheckCircle2, Loader2, ShieldCheck, Tag } from "lucide-r
 
 import { loadRazorpayCheckoutScript } from "@/lib/payments/loadRazorpayCheckout";
 import type { StoreProduct } from "@/lib/store/types";
+import { paymentsDemoAllowedOnClient } from "@/lib/payments/demoMode";
 import { GuestContactForm } from "./GuestContactForm";
+import { UpiPaymentPanel } from "./UpiPaymentPanel";
 
-type Step = "form" | "creating-order" | "awaiting-payment" | "polling" | "success" | "error";
+type Step = "form" | "creating-order" | "awaiting-payment" | "upi" | "polling" | "success" | "error";
 
 interface AppliedPromo {
   code: string;
@@ -147,7 +149,10 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
     void pollRef.current?.(ids);
   }
 
-  async function handlePay() {
+  // "razorpay" opens the gateway (or the demo screen in development);
+  // "upi" goes straight to the QR backup. With no live Razorpay keys on the
+  // live site, the gateway choice also falls back to the QR.
+  async function handlePay(method: "razorpay" | "upi" = "razorpay") {
     setStep("creating-order");
     setError(null);
     try {
@@ -162,6 +167,10 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
 
       setOrder(data);
       setPurchaseIds(data.purchaseIds);
+      if (method === "upi" || (data.mock && !paymentsDemoAllowedOnClient())) {
+        setStep("upi");
+        return;
+      }
       setStep("awaiting-payment");
 
       if (!data.mock) {
@@ -273,8 +282,11 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
               <span className="text-lg font-bold text-foreground">₹{totalPrice.toLocaleString("en-IN")}</span>
             </div>
 
-            <Button type="button" size="lg" onClick={handlePay}>
+            <Button type="button" size="lg" onClick={() => handlePay("razorpay")}>
               Pay ₹{totalPrice.toLocaleString("en-IN")}
+            </Button>
+            <Button type="button" variant="outline" onClick={() => handlePay("upi")}>
+              Pay by UPI QR instead
             </Button>
           </div>
         ) : null}
@@ -302,6 +314,16 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
               Back
             </Button>
           </div>
+        ) : null}
+
+        {step === "upi" && order ? (
+          <UpiPaymentPanel
+            amountInr={order.amount / 100}
+            purchaseIds={purchaseIds}
+            productTitle={primaryProduct.title}
+            defaultPhone={parentPhone}
+            onBack={() => setStep("form")}
+          />
         ) : null}
 
         {step === "awaiting-payment" && order && !order.mock ? (

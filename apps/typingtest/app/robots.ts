@@ -1,7 +1,5 @@
 import type { MetadataRoute } from "next";
 
-import { SITE_URL } from "@/lib/siteConfig";
-
 /**
  * Mirrors apps/web/app/robots.ts's reasoning: /dashboard, /leaderboard,
  * /results, /exams/[slug]/test, and /exams/[slug]/logic are all
@@ -12,6 +10,9 @@ import { SITE_URL } from "@/lib/siteConfig";
  * same as apps/omrtest — disallowing them here is what actually keeps
  * them out of search results, not a redundant belt-and-suspenders layer
  * over an existing noindex tag.
+ *
+ * The whole site is now noindex (see layout.tsx) because it's a test
+ * product kept apart from Vedic Neev, so no sitemap is offered.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -22,6 +23,5 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/dashboard/", "/leaderboard/", "/results/", "/practice/", "/login/", "/api/"],
       },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

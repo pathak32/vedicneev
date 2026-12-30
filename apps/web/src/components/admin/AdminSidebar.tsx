@@ -4,10 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button, Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, cn } from "@vedicneev/ui";
-import { BookOpenCheck, Building2, ClipboardCheck, Dumbbell, FileSearch, Film, GraduationCap, LayoutDashboard, Menu, MessageSquareQuote, Newspaper, Package, Send, Settings, Share2, Sparkles, Trophy, Zap } from "lucide-react";
+import { BookOpenCheck, Building2, IndianRupee, ClipboardCheck, Dumbbell, FileSearch, Film, GraduationCap, LayoutDashboard, Menu, MessageSquareQuote, Newspaper, Package, Send, Settings, Share2, Sparkles, Trophy, Zap } from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/payments", label: "UPI Payments", icon: IndianRupee },
   { href: "/admin/institutes", label: "Institutes (OMR)", icon: Building2 },
   { href: "/admin/leads", label: "Coaching Leads", icon: Send },
   { href: "/admin/case-studies", label: "Case Studies", icon: MessageSquareQuote },
@@ -75,7 +76,7 @@ export function AdminSidebar() {
               <Menu className="h-4 w-4" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-64">
+          <SheetContent side="left" className="w-64 overflow-y-auto">
             <SheetHeader>
               <SheetTitle className="flex items-center gap-2 text-left">
                 <Sparkles className="h-5 w-5 text-primary" />
