@@ -92,7 +92,7 @@ export function HeroSection() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75 motion-reduce:hidden" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />
             </span>
-            <span>{HERO_BADGES[activeLanguage]} • {AISSEE_FOCUS_ON ? "AISSEE 2027 Sainik School · 31 Jan" : "JNVST | RMS | AISSEE 2026"}</span>
+            <span>{HERO_BADGES[activeLanguage]} • {AISSEE_FOCUS_ON ? "AISSEE (Sainik School) 31 Jan 2027" : "AISSEE (Sainik School) 31 Jan 2027 | JNVST | RMS"}</span>
           </div>
 
           {/* Kinetic headline — a min-height (not fixed) so Indic scripts'

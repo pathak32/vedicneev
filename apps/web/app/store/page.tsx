@@ -15,7 +15,20 @@ export const dynamic = "force-dynamic";
  * /pricing's recurring Subscription plans. See schema.prisma's Product/
  * PromoCode/Purchase models.
  */
-export default async function StorePage() {
+const STORE_EXAMS = ["JNVST", "AISSEE", "RMS", "DPS", "NDA", "CDS", "UPSS", "OTHER"] as const;
+type StoreExam = (typeof STORE_EXAMS)[number];
+
+/** Reads ?exam=AISSEE&class=6 so outside links (Sainik page, blogs, WhatsApp) open the store already filtered. */
+function readFilters(searchParams: { exam?: string; class?: string }) {
+  const exam = searchParams.exam?.toUpperCase();
+  const initialExam = STORE_EXAMS.includes(exam as StoreExam) ? (exam as StoreExam) : undefined;
+  const cls = searchParams.class?.replace(/\D/g, "");
+  const initialClass = cls === "6" ? ("CLASS_6" as const) : cls === "9" ? ("CLASS_9" as const) : undefined;
+  return { initialExam, initialClass };
+}
+
+export default async function StorePage({ searchParams }: { searchParams: { exam?: string; class?: string } }) {
+  const { initialExam, initialClass } = readFilters(searchParams ?? {});
   const products = await prisma.product.findMany({ where: { isActive: true }, orderBy: { createdAt: "asc" } });
 
   // AISSEE focus month: JNVST/RMS/UPSS-only products stay in the database
@@ -39,13 +52,13 @@ export default async function StorePage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
-      <h1 className="text-2xl font-bold text-foreground">Digital Knowledge Hub</h1>
+      <h1 className="text-2xl font-bold text-foreground">Mock Papers, Booklets & Practice Packs</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         One-time practice packs and bundles — buy once, keep access in your dashboard library forever.
       </p>
 
       <div className="mt-8">
-        <StorePageClient products={storeProducts} />
+        <StorePageClient products={storeProducts} initialExam={initialExam} initialClass={initialClass} />
       </div>
 
       {storeProducts.length === 0 ? (

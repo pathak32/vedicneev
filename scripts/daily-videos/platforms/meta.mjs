@@ -82,3 +82,46 @@ export async function postToFacebook({ bytes, caption }, env = process.env) {
   await graph("POST", `${page}/video_reels`, { upload_phase: "finish", video_id: videoId, video_state: "PUBLISHED", description: caption }, token);
   return { id: videoId, url: `https://www.facebook.com/reel/${videoId}` };
 }
+
+/** Instagram carousel from public JPEG addresses; returns { id }. Throws on any failure. */
+export async function postCarouselToInstagram({ imageUrls, caption }, env = process.env) {
+  const token = env.META_PAGE_ACCESS_TOKEN;
+  const igUser = env.INSTAGRAM_USER_ID;
+  const children = [];
+  for (const imageUrl of imageUrls) {
+    const child = await graph("POST", `${igUser}/media`, { image_url: imageUrl, is_carousel_item: "true" }, token);
+    children.push(child.id);
+  }
+  const container = await graph("POST", `${igUser}/media`, { media_type: "CAROUSEL", children: children.join(","), caption }, token);
+  const deadline = Date.now() + POLL_LIMIT_MS;
+  for (;;) {
+    const { status_code: status } = await graph("GET", container.id, { fields: "status_code" }, token);
+    if (status === "FINISHED") break;
+    if (status !== "IN_PROGRESS") throw new Error(`Instagram could not process the carousel (${status}).`);
+    if (Date.now() > deadline) throw new Error("Instagram was still processing the carousel after 5 minutes.");
+    await sleep(POLL_MS);
+  }
+  const published = await graph("POST", `${igUser}/media_publish`, { creation_id: container.id }, token);
+  return { id: published.id };
+}
+
+/** Facebook Page post with several photos (a carousel); returns { id, url }. Throws on any failure. */
+// Each photo is uploaded unpublished first, then all are attached to one post,
+// so nothing shows on the Page until the whole post is made.
+export async function postCarouselToFacebook({ imageUrls, caption }, env = process.env) {
+  const token = env.META_PAGE_ACCESS_TOKEN;
+  const page = env.FACEBOOK_PAGE_ID;
+  const attached = {};
+  for (const [index, imageUrl] of imageUrls.entries()) {
+    const photo = await graph("POST", `${page}/photos`, { url: imageUrl, published: "false" }, token);
+    attached[`attached_media[${index}]`] = JSON.stringify({ media_fbid: photo.id });
+  }
+  const post = await graph("POST", `${page}/feed`, { message: caption, ...attached }, token);
+  return { id: post.id, url: `https://www.facebook.com/${post.id}` };
+}
+
+/** Facebook Page text post; returns { id, url }. Throws on any failure. */
+export async function postTextToFacebook({ caption }, env = process.env) {
+  const post = await graph("POST", `${env.FACEBOOK_PAGE_ID}/feed`, { message: caption }, env.META_PAGE_ACCESS_TOKEN);
+  return { id: post.id, url: `https://www.facebook.com/${post.id}` };
+}

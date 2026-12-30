@@ -187,10 +187,9 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
           order_id: data.orderId,
           name: "Vedic Neev",
           description: primaryProduct.title,
-          // Nudges Razorpay's checkout modal to surface UPI/QR as a payment
-          // method up front — no bespoke QR infrastructure, Razorpay's own
-          // modal already renders the scannable code once this is set.
-          method: { upi: true },
+          // No `method` option: Razorpay shows every method activated on the
+          // account (UPI, cards, net banking, wallets). Passing only
+          // { upi: true } here limited the modal to UPI.
           handler: (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) =>
             void handlePaymentSuccess(response, data.purchaseIds),
           modal: { ondismiss: () => setStep("form") },
@@ -260,7 +259,7 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
                   type="text"
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value)}
-                  placeholder="e.g. GAURAV199"
+                  placeholder="Promo code, if you have one"
                   className="h-10 flex-1 rounded-md border border-input bg-background px-3 text-sm uppercase"
                 />
                 <Button type="button" variant="outline" size="sm" onClick={() => handleApplyPromo()} disabled={validatingPromo || !promoInput.trim()}>
@@ -283,10 +282,10 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
             </div>
 
             <Button type="button" size="lg" onClick={() => handlePay("razorpay")}>
-              Pay ₹{totalPrice.toLocaleString("en-IN")}
+              Pay ₹{totalPrice.toLocaleString("en-IN")} by UPI, card or net banking
             </Button>
-            <Button type="button" variant="outline" onClick={() => handlePay("upi")}>
-              Pay by UPI QR instead
+            <Button type="button" variant="ghost" size="sm" onClick={() => handlePay("upi")}>
+              Payment not working? Scan a UPI QR instead
             </Button>
           </div>
         ) : null}

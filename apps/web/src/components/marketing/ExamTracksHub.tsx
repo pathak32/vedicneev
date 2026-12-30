@@ -11,7 +11,7 @@ import { AISSEE_FOCUS_ON, isBoardPaused } from "@/lib/marketing/examFocus";
 
 export function ExamTracksHub() {
   const t = useT();
-  const [selectedBoard, setSelectedBoard] = useState<BoardType>(AISSEE_FOCUS_ON ? 'aissee' : 'jnvst');
+  const [selectedBoard, setSelectedBoard] = useState<BoardType>('aissee');
   const [selectedClass, setSelectedClass] = useState<ClassType>('6');
 
   const currentBoardInfo = BOARD_DATA[selectedBoard];

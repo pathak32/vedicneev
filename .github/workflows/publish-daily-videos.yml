@@ -6,7 +6,9 @@ name: Publish daily videos
 # platform. Each attempt is committed back to the queue, so nothing posts twice.
 #
 # Posts at 7:00 AM, 12:30 PM and 7:30 PM India time (01:30, 07:00 and 14:00
-# UTC); Hitesh said yes to 12:30 and 7:30 on Dec 27 and asked for 7:00 on Dec 30, 2026. GitHub often drops scheduled runs
+# UTC); Hitesh said yes to 12:30 and 7:30 on Dec 27 and asked for 7:00 on Dec 30, 2026.
+# 10:00 AM (carousels) and 6:00 PM (text posts) were added on Dec 30, 2026, when
+# he said yes to posting the Sainik School carousel and text post. GitHub often drops scheduled runs
 # (on Dec 28 it started none of them), so each slot gets a two-hour window
 # with a try every 10 minutes, off the top of the hour when GitHub is busiest.
 # Extra tries are harmless: a run posts only approved, due videos that were
@@ -19,7 +21,13 @@ on:
     # slot on Dec 30, 2026, for the Sainik School series.
     - cron: "34-59/10 1 * * *"
     - cron: "4-59/10 2,3 * * *"
+    # 10:00 AM India time (04:30 UTC): carousels.
+    - cron: "34-59/10 4 * * *"
+    - cron: "4-59/10 5,6 * * *"
     - cron: "4-59/10 7,8 * * *"
+    # 6:00 PM India time (12:30 UTC): text posts.
+    - cron: "34-59/10 12 * * *"
+    - cron: "4-59/10 13 * * *"
     - cron: "4-59/10 14,15 * * *"
   workflow_dispatch:
     inputs:
