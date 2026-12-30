@@ -43,7 +43,7 @@ export function sainikShareUrl(siteUrl: string): string {
 export function sainikShareMessage(siteUrl: string): string {
   const url = sainikShareUrl(siteUrl);
   return [
-    `सैनिक स्कूल (AISSEE 2027) की तैयारी कर रहे बच्चों के लिए मुफ़्त मॉक पेपर 1, उत्तर कुंजी के साथ। कक्षा 6 और 9। परीक्षा ${AISSEE_EXAM_LABEL} को है, उससे पहले एक बार ज़रूर करवाएँ:`,
+    `सैनिक स्कूल (AISSEE 2027) की तैयारी कर रहे बच्चों के लिए मुफ़्त मॉक पेपर 1, उत्तर कुंजी के साथ। कक्षा 6 और 9। परीक्षा 31 जनवरी 2027 को है, उससे पहले एक बार ज़रूर करवाएँ:`,
     url,
     "",
     `Free Sainik School (AISSEE 2027) mock Paper 1 with answer key, for Class 6 and 9. The exam is on ${AISSEE_EXAM_LABEL}, so it's worth a try before then:`,
