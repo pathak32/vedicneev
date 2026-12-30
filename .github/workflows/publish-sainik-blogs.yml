@@ -1,0 +1,24 @@
+name: Publish Sainik School blogs (daily autopilot)
+
+# 5 English + Hindi Sainik School 2027 posts a day, from 7 AM IST. Vercel's
+# Hobby plan only allows one cron run a day, and GitHub's scheduler can start
+# a run late, so this calls the endpoint hourly: the endpoint counts what went
+# out today and only tops up to 5, so extra runs publish nothing. Every post
+# goes through the pre-publish check; a failing post is held, not published,
+# and listed under "held" in the run log.
+on:
+  schedule:
+    - cron: "40 * * * *"
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call publish-sainik-blogs cron endpoint
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body -sS --max-time 90 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "https://www.vedicneev.com/api/cron/publish-sainik-blogs"

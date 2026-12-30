@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
 
-import { getPublishedPosts } from "@/lib/blog/queries";
+import { getPublishedHindiPosts, getPublishedPosts } from "@/lib/blog/queries";
+import { englishSlugFor } from "@/lib/blog/sainik/constants";
 import { BOARD_DATA, type BoardType } from "@/lib/marketing/examBoards";
 import { PYQ_CLASS9_EXAMS, PYQ_CLASS9_YEARS } from "@/lib/exam/pyqClass9";
 import { SITE_URL } from "@/lib/siteConfig";
 
 /**
  * The static public pages (English + their /hi/* twins — faq/privacy/
- * terms/disclaimer only; the blog and other static pages have no Hindi
- * route yet), the exam-board / PYQ landing pages, and every PUBLISHED blog
+ * terms/disclaimer, plus /hi/blog and each published Hindi post), the exam-board / PYQ landing pages, and every PUBLISHED blog
  * post. Everything else (dashboard, parent, onboarding, /exam/live/*,
  * /practice/*, results, OMR tools, /admin) is account-, session-, or
  * admin-specific and marked `robots: { index: false }` in its own layout —
@@ -24,7 +24,8 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
-  const posts = await getPublishedPosts();
+  const [posts, hindiPosts] = await Promise.all([getPublishedPosts(), getPublishedHindiPosts()]);
+  const hindiTwins = new Set(hindiPosts.map((p) => englishSlugFor(p.slug)));
 
   return [
     { url: `${SITE_URL}/`, lastModified, changeFrequency: "weekly", priority: 1 },
@@ -34,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/sprints`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/learn`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/blog`, lastModified, changeFrequency: "daily", priority: 0.8 },
+    { url: `${SITE_URL}/hi/blog`, lastModified, changeFrequency: "daily", priority: 0.7 },
     { url: `${SITE_URL}/exam-strategy`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/podcasts`, lastModified, changeFrequency: "weekly", priority: 0.6 },
     { url: `${SITE_URL}/pyq/class-9`, lastModified, changeFrequency: "monthly", priority: 0.7 },
@@ -65,6 +67,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: post.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.6,
+      ...(hindiTwins.has(post.slug)
+        ? { alternates: { languages: { en: `${SITE_URL}/blog/${post.slug}`, hi: `${SITE_URL}/hi/blog/${post.slug}` } } }
+        : {}),
     })),
+    ...hindiPosts.map((post) => {
+      const slug = englishSlugFor(post.slug);
+      return {
+        url: `${SITE_URL}/hi/blog/${slug}`,
+        lastModified: post.updatedAt,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+        alternates: { languages: { en: `${SITE_URL}/blog/${slug}`, hi: `${SITE_URL}/hi/blog/${slug}` } },
+      };
+    }),
   ];
 }
