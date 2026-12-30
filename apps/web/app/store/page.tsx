@@ -43,7 +43,6 @@ export default async function StorePage({ searchParams }: { searchParams: { exam
     language: product.language,
     displayPrice: product.displayPrice,
     sellingPrice: product.sellingPrice,
-    fileUrl: product.fileUrl,
     previewOutline: (product.previewOutline as string[] | null) ?? null,
     previewSampleQuestions: localizePreviewSampleQuestions(product.previewSampleQuestions, "en"),
     previewOmrImageUrl: product.previewOmrImageUrl,
