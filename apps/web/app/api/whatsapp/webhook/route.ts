@@ -1,5 +1,13 @@
 import { NextResponse } from "next/server";
 
+import {
+  buildSainikReplies,
+  isSignedByMeta,
+  sainikAutoReplyEnabled,
+  sainikClassFromText,
+  sendWhatsAppMessage,
+} from "@/lib/whatsapp/sainikAutoReply";
+
 /**
  * Meta WhatsApp Cloud API webhook — GET handles the one-time subscription
  * handshake (Meta calls this when you save the webhook URL in the App
@@ -113,7 +121,7 @@ function matchedKeyword(body: string): string | null {
   return null;
 }
 
-function handleIncomingMessage(message: IncomingMessage, waId: string | undefined) {
+async function handleIncomingMessage(message: IncomingMessage, waId: string | undefined, signed: boolean) {
   if (message.type !== "text" || !message.text) {
     // eslint-disable-next-line no-console
     console.info(`[WhatsApp webhook] Non-text message from ${message.from} (type: ${message.type}).`);
@@ -128,10 +136,26 @@ function handleIncomingMessage(message: IncomingMessage, waId: string | undefine
     }`
   );
 
-  // Extension point: route `keyword` to auto-reply logic (e.g. dispatch a
-  // sample-paper template via sendWhatsAppTemplateMessage in
-  // src/lib/whatsapp/whatsappService.ts) once the corresponding templates
-  // are approved in Meta Business Manager.
+  // Sainik campaign: "SAINIK" gets the free Paper 1 PDF and the next step
+  // (the ₹99 pack for Class 6). Only on calls Meta signed, so a forged POST
+  // can never make the site message anyone. RMS/SAMPLE still only log.
+  if (keyword !== "SAINIK") return;
+  if (!signed) {
+    // eslint-disable-next-line no-console
+    console.warn("[WhatsApp webhook] SAINIK auto-reply skipped: call not signed by Meta (is WHATSAPP_APP_SECRET set?).");
+    return;
+  }
+  if (!sainikAutoReplyEnabled()) return;
+
+  const to = (waId ?? message.from).replace(/\D/g, "");
+  for (const payload of buildSainikReplies(to, sainikClassFromText(message.text.body))) {
+    const result = await sendWhatsAppMessage(payload);
+    if (!result.success) {
+      // eslint-disable-next-line no-console
+      console.error(`[WhatsApp webhook] SAINIK auto-reply to ${to} failed: ${result.error}`);
+      return;
+    }
+  }
 }
 
 function handleStatusUpdate(status: MessageStatus) {
@@ -140,9 +164,12 @@ function handleStatusUpdate(status: MessageStatus) {
 }
 
 export async function POST(request: Request) {
+  const rawBody = await request.text();
+  const signed = isSignedByMeta(rawBody, request.headers.get("x-hub-signature-256"));
+
   let payload: WhatsAppWebhookPayload;
   try {
-    payload = await request.json();
+    payload = JSON.parse(rawBody);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
@@ -159,7 +186,7 @@ export async function POST(request: Request) {
       const waId = value.contacts?.[0]?.wa_id;
 
       for (const message of value.messages ?? []) {
-        handleIncomingMessage(message, waId);
+        await handleIncomingMessage(message, waId, signed);
       }
       for (const status of value.statuses ?? []) {
         handleStatusUpdate(status);

@@ -28,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: `${SITE_URL}/`, lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/sainik-school-2027`, lastModified, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/store`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/pricing`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/sprints`, lastModified, changeFrequency: "weekly", priority: 0.8 },

@@ -10,6 +10,7 @@ import { FaqSection } from "@/components/marketing/FaqSection";
 import { FeatureGrid } from "@/components/marketing/FeatureGrid";
 import { FinalCta } from "@/components/marketing/FinalCta";
 import { HeroSection } from "@/components/marketing/HeroSection";
+import { SainikCampaignBanner } from "@/components/sainik/SainikCampaignBanner";
 import { PricingTeaser } from "@/components/marketing/PricingTeaser";
 import { Reveal } from "@/components/marketing/Reveal";
 import { TestimonialCarousel } from "@/components/marketing/TestimonialCarousel";
@@ -25,6 +26,7 @@ export default function HomePage() {
 
   return (
     <main className="flex flex-col">
+      <SainikCampaignBanner />
       <HeroSection />
 
       <section className="flex flex-col items-center gap-8 px-4 pb-20 pt-12 text-center md:px-8">
