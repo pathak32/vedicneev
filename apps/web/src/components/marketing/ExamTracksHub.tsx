@@ -7,6 +7,7 @@ import { Button, Card, CardContent, CardHeader, CardTitle, CardDescription, Badg
 
 import { useT } from '@/lib/i18n/useT';
 import { BOARD_DATA, type BoardType, type ClassType } from '@/lib/marketing/examBoards';
+import { AISSEE_FOCUS_ON, isBoardPaused } from "@/lib/marketing/examFocus";
 
 export function ExamTracksHub() {
   const t = useT();
@@ -33,7 +34,7 @@ export function ExamTracksHub() {
 
         {/* Board Selection Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-3">
-          {(Object.keys(BOARD_DATA) as BoardType[]).map((boardKey) => (
+          {(Object.keys(BOARD_DATA) as BoardType[]).filter((boardKey) => !isBoardPaused(boardKey)).map((boardKey) => (
             <button
               key={boardKey}
               onClick={() => setSelectedBoard(boardKey)}

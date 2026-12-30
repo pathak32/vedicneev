@@ -5,6 +5,7 @@ import { Button } from "@vedicneev/ui";
 import { LIVE_MOCK_TEMPLATE_SLUGS, listPublishedPapers } from "@/lib/exam/jnvstMockService";
 import { localize } from "@/lib/exam/localize";
 import type { ExamType, Multilingual } from "@/lib/exam/types";
+import { isExamPaused } from "@/lib/marketing/examFocus";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +41,7 @@ export default async function ExamLiveCatalogPage() {
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {templates.map((template) => {
+        {templates.filter((template) => !isExamPaused(template.examType)).map((template) => {
           const papers = papersByTemplateId.get(template.id) ?? [];
           return (
             <div key={template.id} className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-sm">

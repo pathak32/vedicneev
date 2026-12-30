@@ -16,6 +16,7 @@ import {
 import { Check, Landmark, Shield, ShieldCheck, Swords } from "lucide-react";
 
 import type { TargetExam } from "@/lib/auth/types";
+import { isExamPaused } from "@/lib/marketing/examFocus";
 
 export interface ExamSelectorModalProps {
   open: boolean;
@@ -81,7 +82,7 @@ export function ExamSelectorModal({ open, onOpenChange, currentExam, onSelect }:
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-3 sm:grid-cols-2">
-          {EXAM_TRACKS.map((track) => {
+          {EXAM_TRACKS.filter((track) => !isExamPaused(track.value)).map((track) => {
             const Icon = track.icon;
             const isActive = currentExam === track.value;
             return (

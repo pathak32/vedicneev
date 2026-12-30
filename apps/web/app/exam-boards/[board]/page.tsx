@@ -5,6 +5,8 @@ import { BOARD_DATA, type BoardType } from "@/lib/marketing/examBoards";
 import { COMING_SOON_BOARD_DATA, type ComingSoonBoardType } from "@/lib/marketing/comingSoonBoards";
 import { ExamBoardDetail } from "@/components/marketing/ExamBoardDetail";
 import { ComingSoonBoardDetail } from "@/components/marketing/ComingSoonBoardDetail";
+import { AisseeFocusNotice } from "@/components/marketing/AisseeFocusNotice";
+import { isBoardPaused } from "@/lib/marketing/examFocus";
 
 const BOARD_TITLES: Record<BoardType, string> = {
   jnvst: "JNVST",
@@ -40,6 +42,10 @@ export async function generateMetadata({ params }: { params: { board: string } }
 
 export default function ExamBoardPage({ params }: { params: { board: string } }) {
   const board = params.board;
+  if (isBoardPaused(board)) {
+    const name = board in BOARD_DATA ? BOARD_TITLES[board as BoardType] : COMING_SOON_BOARD_DATA[board as ComingSoonBoardType]?.name ?? board;
+    return <AisseeFocusNotice examName={name} />;
+  }
   if (board in BOARD_DATA) return <ExamBoardDetail board={board as BoardType} />;
   if (board in COMING_SOON_BOARD_DATA) return <ComingSoonBoardDetail board={board as ComingSoonBoardType} />;
   notFound();

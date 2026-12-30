@@ -16,6 +16,7 @@ import { useActiveStudent } from "@/lib/auth/ActiveStudentContext";
 import { useAuthStore } from "@/lib/auth/useAuthStore";
 import type { TargetExam } from "@/lib/auth/types";
 import { ExamSelectorModal } from "./ExamSelectorModal";
+import { isExamPaused } from "@/lib/marketing/examFocus";
 
 const SWITCHABLE_EXAMS: Extract<TargetExam, "JNVST" | "AISSEE" | "RMS" | "UPSS">[] = ["JNVST", "AISSEE", "RMS", "UPSS"];
 
@@ -51,7 +52,7 @@ export function ExamDropdown() {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-56">
           <DropdownMenuLabel>Target exam track</DropdownMenuLabel>
-          {SWITCHABLE_EXAMS.map((exam) => (
+          {SWITCHABLE_EXAMS.filter((exam) => !isExamPaused(exam)).map((exam) => (
             <DropdownMenuItem key={exam} onSelect={() => selectExam(exam)} className="justify-between">
               {exam}
               {exam === activeStudent.targetExam ? <Check className="h-4 w-4 text-primary" /> : null}
