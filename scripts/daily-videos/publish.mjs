@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 import { postToFacebook, postToInstagram, facebookSecrets, instagramSecrets } from "./platforms/meta.mjs";
 import { postToYouTube, youtubeSecrets } from "./platforms/youtube.mjs";
-import { PLATFORMS, captionProblem, isQueueVideoPath, nextDue } from "./queue.mjs";
+import { PLATFORMS, captionProblem, coverProblem, isQueueVideoPath, nextDue } from "./queue.mjs";
 
 const QUEUE_PATH = "daily-videos/queue.json";
 const LINKEDIN_ENDPOINT = "https://www.vedicneev.com/api/cron/publish-daily-video";
@@ -62,7 +62,7 @@ for (const platform of PLATFORMS) {
 
   // A bad caption or video path is stopped before anything is recorded, so it
   // can be fixed in queue.json and picked up by the next run.
-  const problem = isQueueVideoPath(entry.video) ? captionProblem(entry, platform) : "video must be an .mp4 under daily-videos/";
+  const problem = isQueueVideoPath(entry.video) ? coverProblem(entry) ?? captionProblem(entry, platform) : "video must be an .mp4 under daily-videos/";
   if (problem) {
     console.error(`${platform}: ${entry.id} not sent: ${problem}.`);
     failed = true;
@@ -84,8 +84,12 @@ for (const platform of PLATFORMS) {
       // that Instagram can fetch if Meta's direct upload refuses the file.
       const repo = process.env.GITHUB_REPOSITORY;
       const videoUrl = repo ? `https://raw.githubusercontent.com/${repo}/${commit}/${entry.video}` : undefined;
-      const posted = await DIRECT[platform].post({ bytes, caption: entry.captions[platform], videoUrl });
-      result = { status: "posted", id: posted.id, ...(posted.url ? { url: posted.url } : {}), ...(posted.privacy ? { privacy: posted.privacy } : {}), ...(posted.channel ? { channel: posted.channel } : {}) };
+      // The cover JPEG: Instagram fetches it by address, YouTube gets the bytes.
+      // Facebook and LinkedIn show the video's first half second, which is the cover.
+      const coverUrl = entry.cover && repo ? `https://raw.githubusercontent.com/${repo}/${commit}/${entry.cover}` : undefined;
+      const cover = entry.cover ? readFileSync(entry.cover) : undefined;
+      const posted = await DIRECT[platform].post({ bytes, caption: entry.captions[platform], videoUrl, coverUrl, cover });
+      result = { status: "posted", id: posted.id, ...(posted.url ? { url: posted.url } : {}), ...(posted.privacy ? { privacy: posted.privacy } : {}), ...(posted.channel ? { channel: posted.channel } : {}), ...(posted.thumbnail ? { thumbnail: posted.thumbnail } : {}) };
     }
   } catch (error) {
     // A timeout may still have posted, so this is recorded as failed and never retried automatically.

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { captionProblem, isQueueVideoPath, linkedinProblem, nextDue } from "./queue.mjs";
+import { captionProblem, coverProblem, isQueueVideoPath, linkedinProblem, nextDue } from "./queue.mjs";
 
 const base = { video: "daily-videos/x.mp4", captions: { linkedin: "hi" }, postAfter: "2026-12-27T03:30:00Z" };
 const now = new Date("2026-12-27T04:00:00Z");
@@ -93,4 +93,12 @@ test("the rotation moves each video Facebook, then Instagram, then YouTube", asy
     instagram: "2026-12-29T07:00:00.000Z",
     youtube: "2026-12-29T14:00:00.000Z",
   });
+});
+
+test("accepts a .jpg cover under daily-videos/ and nothing else", () => {
+  assert.equal(coverProblem({}), null);
+  assert.equal(coverProblem({ cover: "daily-videos/2026-12-28/w03-97x96-cover.jpg" }), null);
+  assert.match(coverProblem({ cover: "daily-videos/../secrets.jpg" }), /cover/);
+  assert.match(coverProblem({ cover: "daily-videos/x.png" }), /cover/);
+  assert.match(coverProblem({ cover: "https://example.com/x.jpg" }), /cover/);
 });
