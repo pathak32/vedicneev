@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     description: post.excerpt,
     alternates: {
       canonical: `/hi/blog/${params.slug}`,
-      ...(english ? { languages: { en: `/blog/${params.slug}`, hi: `/hi/blog/${params.slug}`, "x-default": `/blog/${params.slug}` } } : {}),
+      ...(english ? { languages: { en: `/blog/${params.slug}`, hi: `/hi/blog/${params.slug}` } } : {}),
     },
     openGraph: {
       type: "article",

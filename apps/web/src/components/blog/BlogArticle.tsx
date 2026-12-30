@@ -35,7 +35,7 @@ export function BlogArticle({ post, lang = "en", otherLanguage }: BlogArticlePro
   // Sainik page banner and shows a live "days left" line, so every post
   // carries the 31 January 2027 deadline even weeks after it was written.
   const isSainik = post.category === SAINIK_BLOG_CATEGORY_EN || post.category === SAINIK_BLOG_CATEGORY_HI;
-  const Cta = isSainik ? () => <SainikBlogBanner lang={lang} /> : BlogCtaBanner;
+  const cta = isSainik ? <SainikBlogBanner lang={lang} /> : <BlogCtaBanner />;
   const dateLocale = lang === "hi" ? "hi-IN" : "en-IN";
 
   return (
@@ -78,7 +78,7 @@ export function BlogArticle({ post, lang = "en", otherLanguage }: BlogArticlePro
         dangerouslySetInnerHTML={{ __html: beforeHtml }}
       />
 
-      <Cta />
+      {cta}
 
       {afterHtml ? (
         <div
@@ -87,7 +87,7 @@ export function BlogArticle({ post, lang = "en", otherLanguage }: BlogArticlePro
         />
       ) : null}
 
-      <Cta />
+      {cta}
     </article>
   );
 }

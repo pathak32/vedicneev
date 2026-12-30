@@ -36,9 +36,9 @@ const ROMANIZED_HINDI =
 const WRONG_FACTS: RegExp[] = [
   /negative marking (is|will be) (applied|there)/i,
   /\bthere is negative marking/i,
-  /\b(30|29|1) January 2027.{0,20}(exam|paper)/is,
+  /\b(30|29|1) January 2027[\s\S]{0,20}(exam|paper)/i,
   /AISSEE 2026/i,
-  /2 ?: ?00 to 5 ?: ?00 pm.{0,40}Class 6/is,
+  /2 ?: ?00 to 5 ?: ?00 pm[\s\S]{0,40}Class 6/i,
 ];
 
 export interface CheckResult {

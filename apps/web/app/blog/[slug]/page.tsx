@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       canonical: `/blog/${post.slug}`,
       // Only posts with a published Hindi twin get hreflang, so it never
       // points at a page that 404s.
-      ...(hindi ? { languages: { en: `/blog/${post.slug}`, hi: `/hi/blog/${post.slug}`, "x-default": `/blog/${post.slug}` } } : {}),
+      ...(hindi ? { languages: { en: `/blog/${post.slug}`, hi: `/hi/blog/${post.slug}` } } : {}),
     },
     openGraph: {
       type: "article",

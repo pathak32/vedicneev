@@ -14,7 +14,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/hi/blog", languages: { en: "/blog", hi: "/hi/blog", "x-default": "/blog" } },
+  alternates: { canonical: "/hi/blog", languages: { en: "/blog", hi: "/hi/blog" } },
   openGraph: { title, description, url: "/hi/blog", locale: "hi_IN" },
 };
 
