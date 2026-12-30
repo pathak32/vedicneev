@@ -30,11 +30,6 @@ export function sainikAutoReplyEnabled(): boolean {
   return process.env.WHATSAPP_SAINIK_AUTOREPLY !== "off";
 }
 
-/** Class 9 if the parent mentions it ("SAINIK 9", "class 9", "IX"); Class 6 otherwise. */
-export function sainikClassFromText(body: string): "6" | "9" {
-  return /\b(9|ix|nine|class\s*9|कक्षा\s*9|९)\b/i.test(body) ? "9" : "6";
-}
-
 /** The two messages sent back: the free Paper 1 PDF, then one text with the next steps. */
 export function buildSainikReplies(toDigits: string, cls: "6" | "9") {
   const paperUrl = `${SITE_URL}${cls === "9" ? FREE_PAPER_1.class9 : FREE_PAPER_1.class6}`;
