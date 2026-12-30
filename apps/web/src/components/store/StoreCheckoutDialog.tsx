@@ -282,17 +282,10 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
             </div>
 
             <Button type="button" size="lg" onClick={() => handlePay("razorpay")}>
-<<<<<<< HEAD
-              Pay ₹{totalPrice.toLocaleString("en-IN")}
-=======
               Pay ₹{totalPrice.toLocaleString("en-IN")} by UPI, card or net banking
             </Button>
             <Button type="button" variant="ghost" size="sm" onClick={() => handlePay("upi")}>
               Payment not working? Scan a UPI QR instead
->>>>>>> origin/main
-            </Button>
-            <Button type="button" variant="outline" onClick={() => handlePay("upi")}>
-              Pay by UPI QR instead
             </Button>
           </div>
         ) : null}
