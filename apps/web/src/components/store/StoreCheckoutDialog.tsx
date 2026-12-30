@@ -187,10 +187,9 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
           order_id: data.orderId,
           name: "Vedic Neev",
           description: primaryProduct.title,
-          // Nudges Razorpay's checkout modal to surface UPI/QR as a payment
-          // method up front — no bespoke QR infrastructure, Razorpay's own
-          // modal already renders the scannable code once this is set.
-          method: { upi: true },
+          // No `method` option: Razorpay shows every method activated on the
+          // account (UPI, cards, net banking, wallets). Passing only
+          // { upi: true } here limited the modal to UPI.
           handler: (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) =>
             void handlePaymentSuccess(response, data.purchaseIds),
           modal: { ondismiss: () => setStep("form") },
