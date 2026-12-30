@@ -78,7 +78,7 @@ export function StoreCheckoutDialog({ primaryProduct, bumpProduct, parentPhone, 
       const res = await fetch("/api/promo/validate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code, productId: primaryProduct.id }),
+        body: JSON.stringify({ code }),
       });
       const data = await res.json();
       if (!res.ok || !data.valid) throw new Error(data.error ?? "This promo code isn't valid.");
