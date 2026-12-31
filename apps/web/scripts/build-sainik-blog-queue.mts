@@ -39,6 +39,7 @@ const items = fs
       slug: en.fm.slug,
       en: { title: en.fm.title, excerpt: en.fm.excerpt, content: en.body },
       hi: { title: hi.fm.title, excerpt: hi.fm.excerpt, content: hi.body },
+      ...(en.fm.publishFrom ? { publishFrom: en.fm.publishFrom } : {}),
     };
   });
 

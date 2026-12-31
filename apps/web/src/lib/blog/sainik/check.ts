@@ -1,5 +1,6 @@
 import { HINDI_SLUG_SUFFIX, SAINIK_BLOG_CATEGORY_EN, SAINIK_BLOG_CATEGORY_HI } from "./constants";
 import { crossLinkProblems } from "./crossLinks";
+import { PUBLISHED_BEFORE_SEARCH_RULE, searchTermProblems } from "./searchTerms";
 import type { SainikLang, SainikPostVersion } from "./types";
 
 /**
@@ -15,6 +16,8 @@ import type { SainikLang, SainikPostVersion } from "./types";
  * - Hindi posts are written in Devanagari, with no Romanized Hindi words
  * - no stray characters that break the Markdown, sane length
  * - the post has its "more on this" link to a VedicMindAI page (crossLinks.ts)
+ * - the title, excerpt and a "Questions parents ask" section use the words
+ *   parents search for (searchTerms.ts)
  */
 
 export const ALLOWED_LINKS = [
@@ -57,6 +60,7 @@ export function prePublishCheck(post: SainikPostVersion & { slug: string; catego
   if (!/^[a-z0-9]+(-[a-z0-9]+)+$/.test(post.slug)) problems.push("bad slug");
   const englishSlug = lang === "hi" && post.slug.endsWith(HINDI_SLUG_SUFFIX) ? post.slug.slice(0, -HINDI_SLUG_SUFFIX.length) : post.slug;
   problems.push(...crossLinkProblems(englishSlug));
+  if (!PUBLISHED_BEFORE_SEARCH_RULE.has(englishSlug)) problems.push(...searchTermProblems(post, lang));
   const wantCategory = lang === "en" ? SAINIK_BLOG_CATEGORY_EN : SAINIK_BLOG_CATEGORY_HI;
   if (post.category !== wantCategory) problems.push("wrong category");
   if (post.excerpt.length < 120 || post.excerpt.length > 170) problems.push(`excerpt length ${post.excerpt.length}`);

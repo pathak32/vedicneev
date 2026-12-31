@@ -216,6 +216,22 @@ assign("/life-skills", [
   "sainik-preparation-without-coaching-home-plan",
 ]);
 
+// Search-led posts added Dec 31 (cut-off, free mock, schools, seats, age, after the exam).
+assign("/tools/speed-math-test", [
+  "sainik-school-cut-off-marks-for-selection",
+  "aissee-2027-answer-key-how-to-challenge",
+]);
+assign("/games/brain-skills-check", [
+  "aissee-2027-free-mock-test-class-6-class-9",
+  "aissee-2027-age-limit-birth-date-table",
+]);
+assign("/life-skills", [
+  "sainik-school-list-by-state-how-to-choose",
+  "sainik-school-seats-reservation-home-state-quota",
+  "aissee-2027-result-e-counselling-choice-filling",
+  "sainik-school-medical-test-documents-after-allotment",
+]);
+
 /** The page a post points to, or null when the slug is not in the series map. */
 export function vedicMindPathFor(englishSlug: string): VedicMindCrossLinkPath | null {
   return BY_SLUG[englishSlug] ?? null;

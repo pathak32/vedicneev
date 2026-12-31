@@ -52,4 +52,19 @@ describe("Sainik blog autopilot", () => {
     expect(result.published.map((p) => p.order)).toEqual([1, 4, 5, 6, 7]);
     expect(result.held.map((h) => h.order).sort((a, b) => a - b)).toEqual([2, 3]);
   });
+
+  it("keeps a post with publishFrom waiting until that India day", async () => {
+    const queue = structuredClone(SAINIK_QUEUE).slice(0, 7);
+    queue[0]!.publishFrom = "2027-01-31";
+    const rows: Row[] = [];
+    const db = fakeDb(rows);
+    const early = await publishSainikBatch(db, queue, new Date("2026-12-31T03:00:00Z"));
+    expect(early.published.map((p) => p.order)).toEqual([2, 3, 4, 5, 6]);
+    expect(early.remainingInQueue).toBe(2);
+    const nextDay = await publishSainikBatch(db, queue, new Date("2027-01-01T03:00:00Z"));
+    expect(nextDay.published.map((p) => p.order)).toEqual([7]);
+    expect((await publishSainikBatch(db, queue, new Date("2027-01-02T03:00:00Z"))).skipped).toBe("nothing-due-yet");
+    const onTheDay = await publishSainikBatch(db, queue, new Date("2027-01-31T02:00:00Z"));
+    expect(onTheDay.published.map((p) => p.order)).toEqual([1]);
+  });
 });

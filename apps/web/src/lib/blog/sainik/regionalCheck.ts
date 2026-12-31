@@ -1,5 +1,6 @@
 import { ALLOWED_LINKS } from "./check";
 import { crossLinkProblems } from "./crossLinks";
+import { withoutFaq } from "./searchTerms";
 import { REGIONAL_SAINIK_CATEGORIES, type RegionalLang } from "./languages";
 
 /**
@@ -47,7 +48,8 @@ function count(body: string, pattern: RegExp): number {
   return (body.match(pattern) ?? []).length;
 }
 
-export function regionalPrePublishCheck(post: RegionalCheckInput, lang: RegionalLang, englishContent: string): CheckResult {
+export function regionalPrePublishCheck(post: RegionalCheckInput, lang: RegionalLang, englishWithFaq: string): CheckResult {
+  const englishContent = withoutFaq(englishWithFaq);
   const problems: string[] = [];
   const body = post.content;
   const raw = `${post.title}\n${post.excerpt}\n${body}`;
