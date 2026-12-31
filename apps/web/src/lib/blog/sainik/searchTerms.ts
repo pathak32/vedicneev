@@ -1,7 +1,8 @@
 /**
  * The words parents type into Google about Sainik School and AISSEE, from the
  * 31 Dec 2026 research ("Sainik School: what parents search online"). Every
- * Sainik School 2027 post queued after that research must use them, and the
+ * Sainik School 2027 post must use them (the five that went live before the
+ * research were updated with the owner's yes, see refresh.ts), and the
  * pre-publish check holds a post that doesn't:
  *
  * - the title names the exam (Sainik School or AISSEE) AND one search phrase
@@ -147,16 +148,3 @@ export function searchTermProblems(post: { title: string; excerpt: string; conte
   }
   return problems;
 }
-
-/**
- * Posts that went live before the search-word rule (31 Dec 2026). The rule
- * is not applied to them: the autopilot never republishes a live post, and
- * changing a live page waits for the owner's yes.
- */
-export const PUBLISHED_BEFORE_SEARCH_RULE = new Set([
-  "aissee-2027-class-6-30-day-new-year-plan",
-  "aissee-2027-class-9-30-day-new-year-plan",
-  "aissee-2027-class-6-paper-on-one-page",
-  "aissee-2027-class-9-paper-on-one-page",
-  "aissee-25-percent-rule-section-pass-mark",
-]);

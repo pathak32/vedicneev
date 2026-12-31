@@ -4,6 +4,7 @@ import { prisma } from "@vedicneev/db";
 
 import { publishSainikBatch, type PublisherDb } from "@/lib/blog/sainik/publisher";
 import { SAINIK_QUEUE } from "@/lib/blog/sainik/queue";
+import { refreshSainikLivePosts, type RefreshDb } from "@/lib/blog/sainik/refresh";
 import { publishRegionalBatch, type RegionalPublisherDb } from "@/lib/blog/sainik/regionalPublisher";
 import { SAINIK_REGIONAL_QUEUE } from "@/lib/blog/sainik/regionalQueue";
 
@@ -14,6 +15,9 @@ import { SAINIK_REGIONAL_QUEUE } from "@/lib/blog/sainik/regionalQueue";
  * The priority posts' versions in the other AISSEE paper languages follow:
  * each goes live once its English original is published and it passes
  * regionalPrePublishCheck (failures are listed under `regional.held`).
+ * Before that, the few live posts listed in refresh.ts are brought up to
+ * their new queue version once (the owner's yes of 31 Dec 2026), keeping
+ * their publish date; see `refresh` in the response.
  * Driven hourly by .github/workflows/publish-sainik-blogs.yml (Vercel's
  * Hobby plan allows one cron a day); extra calls are harmless because
  * publishSainikBatch tops up to the daily number and no further.
@@ -44,6 +48,24 @@ export async function GET(request: Request) {
       create: (args) => prisma.blogPost.create(args),
     },
   };
+
+  const refreshDb: RefreshDb = {
+    blogPost: {
+      findMany: (args) => prisma.blogPost.findMany(args),
+      update: (args) => prisma.blogPost.update(args),
+    },
+  };
+  const refresh = await refreshSainikLivePosts(refreshDb, SAINIK_QUEUE);
+  if (refresh.updated.length > 0) {
+    revalidatePath("/blog");
+    revalidatePath("/hi/blog");
+    for (const slug of refresh.updated) {
+      const englishSlug = slug.endsWith("-hi") ? slug.slice(0, -3) : slug;
+      revalidatePath(`/blog/${englishSlug}`);
+      revalidatePath(`/hi/blog/${englishSlug}`);
+    }
+  }
+  if (refresh.skipped.length > 0) console.warn("[sainik-blogs] refresh skipped:", JSON.stringify(refresh.skipped));
 
   const result = await publishSainikBatch(db, SAINIK_QUEUE);
 
@@ -76,5 +98,5 @@ export async function GET(request: Request) {
   if (result.held.length > 0) console.warn("[sainik-blogs] held:", JSON.stringify(result.held));
   if (regional.held.length > 0) console.warn("[sainik-blogs] regional held:", JSON.stringify(regional.held));
 
-  return NextResponse.json({ success: true, ...result, regional });
+  return NextResponse.json({ success: true, ...result, regional, refresh });
 }

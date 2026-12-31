@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { SAINIK_QUEUE } from "./queue";
-import { PUBLISHED_BEFORE_SEARCH_RULE, faqFromMarkdown, searchTermProblems, withoutFaq } from "./searchTerms";
+import { faqFromMarkdown, searchTermProblems, withoutFaq } from "./searchTerms";
 
 const FAQ_EN = [
   "## Questions parents ask",
@@ -52,8 +52,8 @@ describe("Sainik search words", () => {
     expect(problems.join(" ")).toMatch(/no "Questions parents ask" section/);
   });
 
-  it("covers every unpublished queued post in English and Hindi", () => {
-    const failures = SAINIK_QUEUE.filter((item) => !PUBLISHED_BEFORE_SEARCH_RULE.has(item.slug)).flatMap((item) => [
+  it("covers every queued post in English and Hindi", () => {
+    const failures = SAINIK_QUEUE.flatMap((item) => [
       ...searchTermProblems(item.en, "en").map((p) => `${item.order} en: ${p}`),
       ...searchTermProblems(item.hi, "hi").map((p) => `${item.order} hi: ${p}`),
     ]);
