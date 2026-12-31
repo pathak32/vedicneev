@@ -20,7 +20,6 @@ export interface StoreProduct {
   language: "EN" | "HI" | "MR" | "BN" | "TA" | "GU" | null;
   displayPrice: number;
   sellingPrice: number;
-  fileUrl: string | null;
   /** Table of contents shown in the preview modal before purchase — see Product.previewOutline. Null for products seeded before this field existed. */
   previewOutline: string[] | null;
   /** 2-3 worked examples shown in the preview modal for MOCK_SERIES/QUESTION_BOOKLET products — see Product.previewSampleQuestions. */
