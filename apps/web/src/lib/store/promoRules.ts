@@ -21,9 +21,10 @@ export interface PromoRule {
 
 export const PROMO_RULES: Record<string, PromoRule> = {
   // New Year offer agreed with Hitesh on Dec 31, 2026: Sainik mock pack
-  // ₹99 -> ₹79 (FIXED ₹20 off) until the end of 2 January 2027, IST.
+  // ₹99 -> ₹79 (FIXED ₹20 off). On Jan 1, 2027 he extended it to Sunday,
+  // so it now runs until the end of 3 January 2027, IST.
   NEWYEAR: {
-    endsAt: "2027-01-02T23:59:59+05:30",
+    endsAt: "2027-01-03T23:59:59+05:30",
     productIds: ["sainik-mock-pack-class6"],
   },
 };
