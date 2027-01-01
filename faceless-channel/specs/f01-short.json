@@ -1,0 +1,185 @@
+{
+ "id": "vmv-f01-short",
+ "type": "story",
+ "slot": "fable",
+ "series": "fable",
+ "day": 1,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "A Panchatantra story + maths",
+ "music": "04-lofi-chalk.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Monkey",
+   "color": "orange",
+   "animal": "monkey"
+  },
+  "B": {
+   "name": "Crocodile",
+   "color": "green",
+   "animal": "crocodile"
+  },
+  "N": {
+   "name": "Storyteller",
+   "color": "pink",
+   "narrator": true
+  }
+ },
+ "hook": {
+  "big": "35 × 35 = ?",
+  "line": "A monkey did it in 2 seconds!",
+  "say": "A Panchatantra story with a maths trick."
+ },
+ "thumb": {
+  "top": "MORAL OF THE STORY",
+  "big": "A quick mind wins",
+  "line": "The Monkey and the Crocodile + 35 × 35"
+ },
+ "lines": [
+  {
+   "who": "N",
+   "say": "A clever monkey lived in a jamun tree by a river. A crocodile was his friend."
+  },
+  {
+   "who": "B",
+   "say": "I ate 35 of your jamuns a day for 35 days. How many is that?",
+   "board": [
+    {
+     "text": "35 × 35 = ?",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 110,
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Easy! 3 times the next number, 4, is 12.",
+   "board": [
+    {
+     "text": "3 × 4 = 12",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 100,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Put 25 at the end: 1,225 jamuns!",
+   "clear": true,
+   "board": [
+    {
+     "text": "12 | 25",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 110,
+     "color": "white"
+    },
+    {
+     "text": "= 1225 ✓",
+     "x": 0.5,
+     "y": 0.65,
+     "size": 120,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "N",
+   "say": "But the crocodile's wife wanted the monkey's heart. So the crocodile said:",
+   "clear": true,
+   "board": [
+    {
+     "text": "Danger!",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 120,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Ride on my back to my home for a feast!",
+   "clear": true,
+   "board": [
+    {
+     "text": "A trick?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 120,
+     "color": "orange"
+    }
+   ]
+  },
+  {
+   "who": "N",
+   "say": "Halfway, the crocodile told the monkey the truth.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Think fast!",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 120,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Oh no! My heart is back in the tree. Let's go and get it.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Quick thinking",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 110,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "who": "N",
+   "say": "At the tree, he jumped to safety. His quick mind saved him.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Safe! ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 130,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Your turn: 45 × 45? Comment your answer!",
+   "clear": true,
+   "board": [
+    {
+     "text": "45 × 45 = ?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 120,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "moral": {
+  "text": "A quick mind is stronger than big teeth",
+  "cta": "More tricks like this: link in the description"
+ },
+ "captions": {
+  "title": "The Monkey and the Crocodile: 35 × 35 in 2 Seconds (Panchatantra + Maths) #shorts",
+  "madeForKids": false,
+  "description": "A Panchatantra story with a Vedic maths trick. To square a number ending in 5, multiply the first digit by the next number, then put 25 at the end: 35 × 35 = (3 × 4) and 25 = 1,225.\n\nMoral of the story: a quick mind is stronger than big teeth.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new story, trick or puzzle every day: {SUBSCRIBE}\n\n#panchatantra #moralstories #vedicmaths #mathtricks #mentalmath #shorts"
+ }
+}

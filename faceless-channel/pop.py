@@ -150,7 +150,7 @@ def card_layer(text):
     """The subtitle card: solid white, dark bold text, easy to read on a phone."""
     x0, y0, x1, y1 = CARD
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    f = font("Bold", 54)
+    f = font("Bold", 62)   # was 54: too small on a phone
     rows = wrap(d, text, f, x1 - x0 - 70)
     while len(rows) > 3:
         f = font("Bold", f.size - 4); rows = wrap(d, text, f, x1 - x0 - 70)
@@ -318,6 +318,8 @@ def face(who, size=120):
     """A simple shaded cartoon face (no real person): skin, hair, eyes, smile, shirt colour."""
     S = size * 4
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if who.get("animal"):
+        return _ring(animal_face(who["animal"], S), S, size)
     skin = tuple(who.get("skin", (241, 194, 150))); hair = tuple(who.get("hair", (40, 30, 30)))
     col = COL[who.get("color", "blue")]
     d.ellipse((S * .05, S * .62, S * .95, S * 1.3), fill=col + (255,))                       # shirt
@@ -340,6 +342,40 @@ def face(who, size=120):
     hl = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     ImageDraw.Draw(hl).ellipse((S * .28, S * .18, S * .5, S * .34), fill=(255, 255, 255, 70))
     im.alpha_composite(hl.filter(ImageFilter.GaussianBlur(S * .03)))
+    return _ring(im, S, size)
+
+
+def animal_face(kind, S):
+    """Simple cartoon animals for the fable stories: monkey, crocodile, hare, lion."""
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    eye = lambda x, y, r: (d.ellipse((S * (x - r), S * (y - r), S * (x + r), S * (y + r)), fill=(30, 30, 40, 255)),
+                           d.ellipse((S * (x - r * .35), S * (y - r * .6), S * (x + r * .15), S * (y - r * .1)), fill=(255, 255, 255, 255)))
+    if kind == "monkey":
+        br, tan = (140, 86, 48, 255), (245, 210, 160, 255)
+        for x in (.14, .86):
+            d.ellipse((S * (x - .13), S * .3, S * (x + .13), S * .56), fill=br); d.ellipse((S * (x - .08), S * .35, S * (x + .08), S * .51), fill=tan)
+        d.ellipse((S * .2, S * .12, S * .8, S * .82), fill=br)
+        d.ellipse((S * .28, S * .28, S * .5, S * .52), fill=tan); d.ellipse((S * .5, S * .28, S * .72, S * .52), fill=tan)
+        d.ellipse((S * .3, S * .42, S * .7, S * .76), fill=tan)
+        eye(.4, .41, .045); eye(.6, .41, .045)
+        d.ellipse((S * .46, S * .54, S * .48, S * .56), fill=(60, 30, 20, 255)); d.ellipse((S * .52, S * .54, S * .54, S * .56), fill=(60, 30, 20, 255))
+        d.arc((S * .39, S * .55, S * .61, S * .7), 20, 160, fill=(120, 40, 30, 255), width=int(S * .022))
+    elif kind == "crocodile":
+        g, dg = (70, 160, 80, 255), (40, 110, 55, 255)
+        d.rounded_rectangle((S * .2, S * .4, S * .8, S * .9), int(S * .16), fill=g)
+        d.ellipse((S * .18, S * .15, S * .82, S * .62), fill=g)
+        for x in (.36, .64):
+            d.ellipse((S * (x - .1), S * .1, S * (x + .1), S * .3), fill=g); d.ellipse((S * (x - .065), S * .13, S * (x + .065), S * .27), fill=(255, 250, 220, 255))
+        eye(.36, .2, .035); eye(.64, .2, .035)
+        d.ellipse((S * .41, S * .5, S * .45, S * .54), fill=dg); d.ellipse((S * .55, S * .5, S * .59, S * .54), fill=dg)
+        d.arc((S * .25, S * .5, S * .75, S * .8), 15, 165, fill=dg, width=int(S * .025))
+        for k in range(6):
+            x = .32 + k * .07
+            d.polygon([(S * x, S * .73), (S * (x + .035), S * .79), (S * (x + .07), S * .73)], fill=(255, 255, 255, 255))
+    return im
+
+
+def _ring(im, S, size):
     ring = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     ImageDraw.Draw(ring).ellipse((0, 0, S - 1, S - 1), fill=(255, 255, 255, 255))
     circ = Image.new("RGBA", (S, S), (0, 0, 0, 0)); circ.paste(im, (0, 0), ring)
@@ -360,32 +396,58 @@ def render_story(spec, out, voice=None):
     hook = default_hook(spec)
     people = spec["people"]
     lines, end = timed(spec["lines"], HOOK)
-    total = end + 1.5
+    moral = spec.get("moral")          # fable stories end on the moral, big, with one line pointing to the description
+    total = end + (5.0 if moral else 1.5)
     tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    fb = font("Bold", 46); fn = font("Black", 32); fa = font("Black", 50)
+    moral_sprites = []
+    if moral:
+        moral_sprites.append(text_sprite("MORAL OF THE STORY", 64, COL["yellow"]))
+        ms = 104
+        while True:
+            rows = wrap(tmp, moral["text"], font("Black", ms), BOARD[2] - BOARD[0] - 80)
+            if len(rows) <= 3 or ms <= 64:
+                break
+            ms -= 6
+        moral_sprites += [text_sprite(r, ms, COL["white"]) for r in rows]
+    # One speaker at a time, in big type: small stacked chat bubbles were hard to read on a phone.
+    fn = font("Black", 50)
     bubbles = []
     for ln in lines:
-        who = people[ln["who"]]; left = ln["who"] == "A"
-        rows = wrap(tmp, ln["say"], fb, 650)
-        bw = int(max(tmp.textlength(r, font=fb) for r in rows)) + 70; bh = len(rows) * 60 + 100
-        im = Image.new("RGBA", (W - 80, bh + 20), (0, 0, 0, 0)); g = ImageDraw.Draw(im)
+        who = people[ln["who"]]; left = ln["who"] == "A"; narr = who.get("narrator")
+        size = 74
+        while True:
+            fb = font("Bold", size); rows = wrap(tmp, ln["say"], fb, W - 80 - 110)
+            if len(rows) <= 4 or size <= 56:
+                break
+            size -= 4
+        lh = int(size * 1.25)
+        bh = len(rows) * lh + 70
+        im = Image.new("RGBA", (W - 80, bh + 230), (0, 0, 0, 0)); g = ImageDraw.Draw(im)
         col = COL[who.get("color", "blue")]
-        ax = 52 if left else W - 80 - 52
-        im.alpha_composite(face(who), (int(ax - 60), int(bh - 120)))
-        x0 = 118 if left else W - 80 - 118 - bw
+        if narr:
+            g.text(((W - 80) // 2, 150), who["name"], font=fn, fill=col + (255,), anchor="mm")
+        else:
+            fx = 40 if left else W - 80 - 40 - 190
+            im.alpha_composite(face(who, 190), (fx, 0))
+            nx = fx + 215 if left else fx - 25
+            g.text((nx, 95), who["name"], font=fn, fill=col + (255,), anchor="lm" if left else "rm")
+        y0 = 210
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-        ImageDraw.Draw(sh).rounded_rectangle((x0 + 6, 50, x0 + bw + 6, bh + 10), 32, fill=(0, 0, 0, 90))
-        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
-        g.rounded_rectangle((x0, 42, x0 + bw, bh), 32, fill=(255, 255, 255, 250) if left else (255, 240, 190, 250))
-        g.text((x0 + (28 if left else bw - 28), 18), who["name"], font=fn, fill=col + (255,), anchor="lm" if left else "rm")
+        ImageDraw.Draw(sh).rounded_rectangle((8, y0 + 10, W - 80 - 2, y0 + bh + 10), 40, fill=(0, 0, 0, 90))
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+        g.rounded_rectangle((0, y0, W - 80 - 10, y0 + bh), 40, fill=(236, 226, 255, 252) if narr else (255, 255, 255, 252) if left else (255, 240, 190, 252),
+                            outline=col + (255,), width=6)
         for k, r in enumerate(rows):
-            g.text((x0 + 35, 66 + k * 60), r, font=fb, fill=DARK + (255,))
+            g.text((55, y0 + 35 + k * lh), r, font=fb, fill=DARK + (255,))
         bubbles.append(im)
     sprites = {}
 
     def sprite(b):
         if id(b) not in sprites:
-            sprites[id(b)] = text_sprite(b["text"], b.get("size", 90), COL[b.get("color", "ink")], b.get("w", "Black"))
+            size = max(b.get("size", 90), 68)   # board lines at least 68 px, shrunk only to fit the board's width
+            while tmp.textlength(b["text"], font=font(b.get("w", "Black"), size)) > (BD[2] - BD[0]) - 60 and size > 44:
+                size -= 2
+            sprites[id(b)] = text_sprite(b["text"], size, COL[b.get("color", "ink")], b.get("w", "Black"))
         return sprites[id(b)]
 
     def frame(t):
@@ -395,23 +457,23 @@ def render_story(spec, out, voice=None):
             frame.g = getattr(frame, "g", None) or glass(BOARD)
             draw_hook(im, t, hook)
             im.alpha_composite(cards.get(hook.get("say", "Watch this.")))
+        elif moral and t >= end:
+            im.alpha_composite(frame.g if hasattr(frame, "g") else glass(BOARD))
+            n = len(moral_sprites); rh = int(moral_sprites[1].height * 0.62)
+            top = (BOARD[1] + BOARD[3]) // 2 - ((n - 1) * rh + 150) // 2
+            ys = [top] + [top + 150 + (k + 0.5) * rh for k in range(n - 1)]
+            for k, (sp, y) in enumerate(zip(moral_sprites, ys)):
+                fly(im, sp, W // 2, y, (t - end - 0.2 * k) / 0.45)
+            im.alpha_composite(cards.get(moral.get("cta", "More like this: link in the description")))
         else:
             im.alpha_composite(panel)
-            shown = [(k, ln) for k, ln in enumerate(lines) if ln["t0"] <= t]
-            chat = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            y = CH[3]
-            for k, ln in reversed(shown):
-                b = bubbles[k]; p = min(1, (t - ln["t0"]) / 0.3)
-                y -= b.height + 10
-                if y < CH[1] - 200:
-                    break
+            cur = [k for k, ln in enumerate(lines) if ln["t0"] <= t]
+            if cur:
+                k = cur[-1]; b = bubbles[k]; p = min(1, (t - lines[k]["t0"]) / 0.25)
                 if p < 1:
                     b = b.copy(); b.putalpha(b.getchannel("A").point(lambda a: int(a * p)))
-                chat.paste(b, (40, int(y + (1 - p) * 50)), b)
-            # Only the chat area shows bubbles; older ones scroll out under the heading.
-            mask = Image.new("L", (W, H), 0); ImageDraw.Draw(mask).rectangle((0, HEAD_H + 10, W, CH[3] + 20), fill=255)
-            chat.putalpha(Image.composite(chat.getchannel("A"), Image.new("L", (W, H), 0), mask))
-            im.alpha_composite(chat)
+                y = CH[1] + ((CH[3] - CH[1]) - b.height) // 2
+                im.paste(b, (40, int(y + (1 - p) * 40)), b)
             cb = max([ln["t0"] for ln in lines if ln.get("clear") and ln["t0"] <= t], default=-1)
             for ln in lines:
                 for k, b in enumerate(ln.get("board", [])):
