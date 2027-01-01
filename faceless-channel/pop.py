@@ -97,6 +97,16 @@ def header_layer(title):
     lay = Image.new("RGBA", (W, HEAD_H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     d.rectangle((0, 0, W, HEAD_H), fill=DARK + (215,))
     d.rectangle((0, HEAD_H - 8, W, HEAD_H), fill=COL["yellow"] + (255,))
+    if W > H:   # wide long video: channel name on the left, the headline on the right
+        f = font("Black", 64); y = (HEAD_H - 8) // 2
+        d.text((64, y + 4), BRAND, font=f, fill=(0, 0, 0, 160), anchor="lm")
+        d.text((60, y), BRAND, font=f, fill=COL["yellow"] + (255,), anchor="lm")
+        room = W - 120 - d.textlength(BRAND, font=f) - 80
+        size = 60
+        while d.textlength(title, font=font("Black", size)) > room and size > 32:
+            size -= 2
+        d.text((W - 60, y), title, font=font("Black", size), fill=(255, 255, 255, 255), anchor="rm")
+        return lay
     f = font("Black", 78)
     d.text((W // 2 + 4, 82 + 5), BRAND, font=f, fill=(0, 0, 0, 160), anchor="mm")
     d.text((W // 2, 82), BRAND, font=f, fill=COL["yellow"] + (255,), anchor="mm")
@@ -150,9 +160,9 @@ def card_layer(text):
     """The subtitle card: solid white, dark bold text, easy to read on a phone."""
     x0, y0, x1, y1 = CARD
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    f = font("Bold", 62)   # was 54: too small on a phone
+    f = font("Bold", CARD_FONT)   # 62 on a Short (54 was too small on a phone)
     rows = wrap(d, text, f, x1 - x0 - 70)
-    while len(rows) > 3:
+    while len(rows) > CARD_ROWS and f.size > 40:
         f = font("Bold", f.size - 4); rows = wrap(d, text, f, x1 - x0 - 70)
     lh = int(f.size * 1.22); hh = len(rows) * lh + 60
     yc = (y0 + y1) // 2
@@ -176,7 +186,7 @@ def draw_hook(im, t, hook):
     """First seconds: the problem slams in big, then the surprising answer or the challenge flashes."""
     big = hook.get("big", ""); line = hook.get("line", "")
     if not hasattr(draw_hook, "_c") or draw_hook._c[0] != (big, line):
-        size = 230
+        size = 230 if H > W else 200
         tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
         while tmp.textlength(big, font=font("Black", size)) > W - 120 and size > 80:
             size -= 10
@@ -187,10 +197,10 @@ def draw_hook(im, t, hook):
     _, sb, sl = draw_hook._c
     cy = (BOARD[1] + BOARD[3]) // 2
     shake = 10 * math.sin(t * 60) * max(0, 1 - t / 0.5)
-    fly(im, sb, W // 2 + shake, cy - 110, t / 0.35)
+    fly(im, sb, W // 2 + shake, cy - HOOK_DY[0], t / 0.35)
     if t > 0.9:
         blink = 1 if t > 1.5 or int(t * 10) % 2 == 0 else 0.6
-        fly(im, sl, W // 2, cy + 150, (t - 0.9) / 0.3 * blink)
+        fly(im, sl, W // 2, cy + HOOK_DY[1], (t - 0.9) / 0.3 * blink)
 
 
 def encode(spec, out, total, frame):
@@ -267,11 +277,31 @@ def draw_race(im, t, race):
     d.text((mid, y1 - 110), race["show"], font=font("Black", 96), fill=(255, 255, 255, 255), anchor="mm")
 
 
+LAYOUTS = {   # Shorts are 1080x1920; long videos are wide 1920x1080 with the same look
+    "short": dict(W=1080, H=1920, HEAD_H=280, BOARD=(50, 310, 1030, 1250), CARD=(50, 1290, 930, 1560), CARD_FONT=62, BOARD_SCALE=1.22, BOARD_YSPREAD=1.0, CARD_ROWS=3, HOOK_DY=(110, 150)),
+    "long": dict(W=1920, H=1080, HEAD_H=130, BOARD=(70, 165, 1850, 835), CARD=(170, 858, 1750, 1052), CARD_FONT=54, BOARD_SCALE=1.0, BOARD_YSPREAD=1.25, CARD_ROWS=2, HOOK_DY=(70, 140)),
+}
+CARD_FONT, BOARD_SCALE, CARD_ROWS, HOOK_DY, BOARD_YSPREAD = 62, 1.22, 3, (110, 150), 1.0
+
+
+def use_layout(fmt):
+    """Sets the frame size and the boxes for a Short or a wide long video."""
+    globals().update(LAYOUTS["long" if fmt == "long" else "short"])
+    Cards.shared = None
+
+
 def render_concept(spec, out, voice=None):
-    if spec.get("format") != "short":
-        raise SystemExit("the pop look is for Shorts; long videos keep the concept look for now")
+    use_layout(spec.get("format"))
+    try:
+        return _render_concept(spec, out, voice)
+    finally:
+        use_layout("short")
+
+
+def _render_concept(spec, out, voice=None):
     bg = Background(seed=hash(spec["id"]) % 1000)
-    head = header_layer(spec.get("header", "")); panel = glass(BOARD); cards = Cards()
+    title = spec.get("header") or (spec.get("captions") or {}).get("title", "").split(" |")[0].split(" (")[0]
+    head = header_layer(title); panel = glass(BOARD); cards = Cards()
     hook = default_hook(spec)
     race = spec.get("race")            # Vedic maths vs calculator: a race before the explanation
     RACE = race["dur"] if race else 0.0
@@ -286,7 +316,7 @@ def render_concept(spec, out, voice=None):
 
     def sprite(b):
         if id(b) not in sprites:
-            sprites[id(b)] = text_sprite(b["text"], b.get("size", 90) * 1.22, COL[b.get("color", "ink")], b.get("w", "Black"))
+            sprites[id(b)] = text_sprite(b["text"], b.get("size", 90) * BOARD_SCALE, COL[b.get("color", "ink")], b.get("w", "Black"))
         return sprites[id(b)]
 
     def frame(t):
@@ -303,7 +333,8 @@ def render_concept(spec, out, voice=None):
             for b, t0, ln in items:
                 if cb <= ln["t0"] and t0 <= t:
                     x0, y0, x1, y1 = BOARD
-                    fly(im, sprite(b), x0 + (x1 - x0) * b["x"], y0 + (y1 - y0) * b["y"], (t - t0) / 0.45)
+                    yy = b["y"] + (b["y"] - 0.47) * (BOARD_YSPREAD - 1)  # wide board: steps spread out more (Shorts unchanged)
+                    fly(im, sprite(b), x0 + (x1 - x0) * b["x"], y0 + (y1 - y0) * yy, (t - t0) / 0.45)
             cur = [ln for ln in lines if ln["t0"] <= t < ln["t1"]]
             if cur:
                 im.alpha_composite(cards.get(cur[0]["say"]))

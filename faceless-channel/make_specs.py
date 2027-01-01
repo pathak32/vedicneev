@@ -278,7 +278,7 @@ def main():
         turn = f"Your turn: {q_say} Right or wrong?" if fam == "digitsum" else f"Your turn: {q_say}."
         lines.append({"say": f"{turn} Pause the video, write your answer in the comments, and subscribe for a new shortcut every day.",
                       "clear": True, "board": [B(q_board, .5, .45, 140, "orange")]})
-        spec = {"id": f"vmv-w{week}-long", "type": "concept", "slot": "long", "day": week * 7, "format": "long", "tag": BRAND,
+        spec = {"id": f"vmv-w{week}-long", "type": "concept", "style": "pop", "slot": "long", "day": week * 7, "format": "long", "tag": BRAND,
                 "thumb": {"big": big, "line": line}, "music": MUSIC[(week + 1) % len(MUSIC)], "musicvol": 0.7,
                 "lines": lines, "captions": captions(title.replace(" (", " | 3 Examples (", 1), explain, False, fam)}
         json.dump(spec, open(os.path.join(out, f"w{week}-long.json"), "w"), ensure_ascii=False, indent=1)
