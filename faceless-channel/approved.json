@@ -29,7 +29,6 @@
     "vmv-r05-short",
     "vmv-r06-short",
     "vmv-r07-short",
-    "vmv-w1-long",
     "vmv-p08-short",
     "vmv-p09-short",
     "vmv-p10-short",
@@ -115,6 +114,7 @@
     "vmv-a28-short"
   ],
   "to_check": [
+    "vmv-w1-long",
     "vmv-w2-long",
     "vmv-w3-long",
     "vmv-w4-long"
