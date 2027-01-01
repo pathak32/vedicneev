@@ -155,7 +155,7 @@ def reasoning_spec(day, p):
             "header": "Reasoning Puzzle", "music": MUSIC[(day + 2) % 5], "musicvol": 0.8, "question": q, "show": show,
             "options": opts, "answer": pos, "think": 5,
             "thumb": {"top": "REASONING PUZZLE", "big": show, "line": "5 seconds. Can you?"},
-            "hook": {"big": show, "line": hookline, "say": "Most people need more time. Can you get it?"},
+            "hook": ({"big": show.split(",  ")[0], "line": show.split(",  ")[1]} if len(show) > 24 and ",  " in show else {"big": show, "line": hookline}) | {"say": "Most people need more time. Can you get it?"},  # a long show overflows the hook card
             "explain": [{"say": s, "board": [{"text": b, "row": i, "size": 70, "color": ["blue", "green"][i]}]} for i, (s, b) in enumerate(ex)],
             "outro": (f"Yesterday's challenge answer: {challenges()[day - 2][1]}. " if day > 1 else "")
                      + f"Today's challenge: {challenges()[day - 1][0].replace(', ?', ', what comes next?')} Comment your answer. I'll show it tomorrow!",
@@ -277,7 +277,7 @@ def t_ratio(s, nxt):
         lines=[("A", f"Grandpa gave us ${t} to share in the ratio {a} to {b}. How much do we each get?", [bd(f"${t} in the ratio {a}:{b}", .45, "white")], True),
                ("B", f"Step 1: add the ratio. {a} plus {b} is {a + b} equal parts.", [bd(f"{a} + {b} = {a + b} parts", .2, "blue")], True),
                ("B", f"Step 2: one part is ${t} divided by {a + b}: ${part}.", [bd(f"${t} ÷ {a + b} = ${part}", .45, "yellow")], False),
-               ("A", f"Step 3: I get {a} parts, ${a * part}, and you get {b} parts, ${b * part}!", [bd(f"${a * part} and ${b * part}", .72, "green")], False),
+               ("A", f"Step 3: I get {a} part{'s' if a != 1 else ''}, ${a * part}, and you get {b} part{'s' if b != 1 else ''}, ${b * part}!", [bd(f"${a * part} and ${b * part}", .72, "green")], False),
                ("B", f"Check: ${a * part} plus ${b * part} is ${t}. It always adds back up.", [bd(f"${a * part} + ${b * part} = ${t} ✓", .45, "green")], True),
                ("A", f"Your turn: share ${nxt[0]} in the ratio {nxt[1]} to {nxt[2]}. Comment below and follow for more!", [bd(f"${nxt[0]} in {nxt[1]}:{nxt[2]} = ?", .45, "orange", 100)], True)],
         title=f"Share ${t} in the Ratio {a}:{b} in 3 Steps",

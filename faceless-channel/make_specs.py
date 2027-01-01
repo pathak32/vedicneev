@@ -249,10 +249,10 @@ def main():
         q_say, q_board = practice_text(fam, k)
         outro = (CHECK_OUTRO if fam == "digitsum" else OUTRO)[day % 4]
         say = (f"Today's challenge: {q_say} Right or wrong?" if fam == "digitsum" else f"Today's challenge: {q_say}.") + " Comment your answer!"
-        board = [B(q_board, .5, .74, 100, "orange")]
+        board = [B(q_board, .5, .74, 100 if len(q_board) <= 14 else 84, "orange")]  # a long sum spills past the board edges at 100
         if prev:
             say = f"Yesterday's answer: {prev}. " + say
-            board.insert(0, B(f"Yesterday: {prev}", .5, .14, 56, "green", "Bold"))
+            board.insert(0, B(f"Yesterday: {prev.split(', not ')[0]}", .5, .14, 56, "green", "Bold"))  # the "not X" part is spoken; on the board it overflows
         lines = lines + [{"say": say, "clear": True, "board": [B("Today's challenge", .5, .44, 80, "yellow")] + board}]
         prev = practice_answer(fam, k)
         spec = {"id": f"vmv-d{day:02d}-short", "type": "concept", "style": "pop", "slot": "trick", "day": day, "format": "short",
@@ -272,6 +272,7 @@ def main():
             lines += ex
         _, header, big, line, title, explain = FAMILIES[fam](*examples[0])
         lines.insert(0, {"say": f"Three examples, one rule. {explain}", "dur": 6, "board": [B(explain.split(':')[0], .5, .45, 90, "blue")]})
+        lines[1] = {**lines[1], "clear": True}  # the first example starts on a clean board, not over the intro line
         k = used.get(fam, 0); used[fam] = k + 1
         q_say, q_board = practice_text(fam, k)
         turn = f"Your turn: {q_say} Right or wrong?" if fam == "digitsum" else f"Your turn: {q_say}."
