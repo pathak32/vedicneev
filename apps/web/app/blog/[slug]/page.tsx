@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 
 import { BlogArticle } from "@/components/blog/BlogArticle";
+import { vedicMindCrossLinkFor } from "@/lib/blog/sainik/crossLinks";
+import { faqFromMarkdown } from "@/lib/blog/sainik/searchTerms";
 import { getPublishedHindiPostByEnglishSlug, getPublishedPostBySlug, getPublishedRegionalLanguages } from "@/lib/blog/queries";
 import { englishSlugFor, isHindiSlug } from "@/lib/blog/sainik/constants";
 import { articleLanguages, otherVersionLinks } from "@/lib/blog/sainik/hreflang";
@@ -64,14 +66,35 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
     publisher: { "@type": "Organization", name: SITE_NAME },
   };
 
+  // The "Questions parents ask" section of a Sainik School post, as FAQPage data for search engines.
+  const faq = faqFromMarkdown(post.content);
+  const faqLd =
+    faq.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          inLanguage: "en-IN",
+          mainEntity: faq.map((entry) => ({
+            "@type": "Question",
+            name: entry.question,
+            acceptedAnswer: { "@type": "Answer", text: entry.answer },
+          })),
+        }
+      : null;
+
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-sync-scripts -- static JSON-LD, not a loaded script */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {faqLd ? (
+        // eslint-disable-next-line @next/next/no-sync-scripts -- static JSON-LD, not a loaded script
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      ) : null}
       <BlogArticle
         post={post}
         otherLanguage={hindi ? { href: `/hi/blog/${post.slug}`, label: "यह लेख हिंदी में पढ़ें" } : undefined}
         moreLanguages={moreLanguages}
+        moreOnThis={vedicMindCrossLinkFor(params.slug, "en") ?? undefined}
       />
     </>
   );

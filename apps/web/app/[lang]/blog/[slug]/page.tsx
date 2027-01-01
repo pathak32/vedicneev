@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BlogArticle } from "@/components/blog/BlogArticle";
+import { vedicMindCrossLinkFor } from "@/lib/blog/sainik/crossLinks";
 import {
   getPublishedHindiPostByEnglishSlug,
   getPublishedRegionalLanguages,
@@ -73,7 +74,12 @@ export default async function RegionalBlogPostPage({ params }: { params: { lang:
     <>
       {/* eslint-disable-next-line @next/next/no-sync-scripts -- static JSON-LD, not a loaded script */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <BlogArticle post={post} lang={code} moreLanguages={otherVersionLinks(params.slug, code, versions)} />
+      <BlogArticle
+        post={post}
+        lang={code}
+        moreLanguages={otherVersionLinks(params.slug, code, versions)}
+        moreOnThis={vedicMindCrossLinkFor(params.slug, "en") ?? undefined}
+      />
     </>
   );
 }

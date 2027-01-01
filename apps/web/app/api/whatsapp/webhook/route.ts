@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 
+import { SAINIK_REPLY_KEYWORDS, matchedKeyword, sainikClassFromText } from "@/lib/whatsapp/keywords";
 import {
   buildSainikReplies,
   isSignedByMeta,
   sainikAutoReplyEnabled,
-  sainikClassFromText,
   sendWhatsAppMessage,
 } from "@/lib/whatsapp/sainikAutoReply";
 
@@ -18,12 +18,6 @@ import {
  * extension point rather than blocking the response on it.
  */
 export const dynamic = "force-dynamic";
-
-const KEYWORD_PATTERNS: Record<string, RegExp> = {
-  RMS: /\bRMS\b/i,
-  SAINIK: /\bSAINIK\b/i,
-  SAMPLE: /\bSAMPLE\b/i,
-};
 
 interface IncomingMessage {
   from: string;
@@ -114,13 +108,6 @@ export async function GET(request: Request) {
   return new NextResponse(challenge, { status: 200, headers: { "Content-Type": "text/plain" } });
 }
 
-function matchedKeyword(body: string): string | null {
-  for (const [keyword, pattern] of Object.entries(KEYWORD_PATTERNS)) {
-    if (pattern.test(body)) return keyword;
-  }
-  return null;
-}
-
 async function handleIncomingMessage(message: IncomingMessage, waId: string | undefined, signed: boolean) {
   if (message.type !== "text" || !message.text) {
     // eslint-disable-next-line no-console
@@ -136,13 +123,13 @@ async function handleIncomingMessage(message: IncomingMessage, waId: string | un
     }`
   );
 
-  // Sainik campaign: "SAINIK" gets the free Paper 1 PDF and the next step
-  // (the ₹99 pack for Class 6). Only on calls Meta signed, so a forged POST
-  // can never make the site message anyone. RMS/SAMPLE still only log.
-  if (keyword !== "SAINIK") return;
+  // Sainik campaign: "SAINIK" or "PAPER" gets the free Paper 1 PDF and the
+  // next step (the ₹99 pack for Class 6). Only on calls Meta signed, so a
+  // forged POST can never make the site message anyone. RMS/SAMPLE still only log.
+  if (!keyword || !SAINIK_REPLY_KEYWORDS.has(keyword)) return;
   if (!signed) {
     // eslint-disable-next-line no-console
-    console.warn("[WhatsApp webhook] SAINIK auto-reply skipped: call not signed by Meta (is WHATSAPP_APP_SECRET set?).");
+    console.warn(`[WhatsApp webhook] ${keyword} auto-reply skipped: call not signed by Meta (is WHATSAPP_APP_SECRET set?).`);
     return;
   }
   if (!sainikAutoReplyEnabled()) return;
@@ -152,7 +139,7 @@ async function handleIncomingMessage(message: IncomingMessage, waId: string | un
     const result = await sendWhatsAppMessage(payload);
     if (!result.success) {
       // eslint-disable-next-line no-console
-      console.error(`[WhatsApp webhook] SAINIK auto-reply to ${to} failed: ${result.error}`);
+      console.error(`[WhatsApp webhook] ${keyword} auto-reply to ${to} failed: ${result.error}`);
       return;
     }
   }

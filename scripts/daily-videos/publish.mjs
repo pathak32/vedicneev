@@ -4,12 +4,13 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
-import { postCarouselToFacebook, postCarouselToInstagram, postTextToFacebook, postToFacebook, postToInstagram, facebookSecrets, instagramSecrets } from "./platforms/meta.mjs";
+import { postCarouselToFacebook, postCarouselToInstagram, postPhotoToFacebook, postPhotoToInstagram, postTextToFacebook, postToFacebook, postToInstagram, facebookSecrets, instagramSecrets } from "./platforms/meta.mjs";
 import { postToYouTube, youtubeSecrets } from "./platforms/youtube.mjs";
-import { PLATFORMS, nextDue, postProblem } from "./queue.mjs";
+import { PLATFORMS, dueAt, nextDue, postProblem } from "./queue.mjs";
 
 const QUEUE_PATH = "daily-videos/queue.json";
 const LINKEDIN_ENDPOINT = "https://www.vedicneev.com/api/cron/publish-daily-video";
+const LINK_WAIT_MS = 3 * 60 * 60 * 1000;
 
 // YouTube, Instagram and Facebook are posted straight from this workflow with
 // their own GitHub secrets; a platform whose secrets aren't set is skipped.
@@ -41,14 +42,34 @@ async function postLinkedIn(entry, commit) {
     body: JSON.stringify(
       entry.type === "text"
         ? { kind: "text", caption: entry.captions.linkedin, firstComment: entry.firstComment?.linkedin }
+        : entry.type === "photo" && entry.linkedinAs === "text"
+        ? { kind: "text", caption: entry.captions.linkedin, firstComment: entry.firstComment?.linkedin }
+        : entry.type === "photo"
+        ? { kind: "image", imagePath: entry.image, altText: entry.altText, commit, caption: entry.captions.linkedin, firstComment: entry.firstComment?.linkedin }
         : { videoPath: entry.video, commit, caption: entry.captions.linkedin, title: entry.title, firstComment: entry.firstComment?.linkedin }
     ),
     signal: AbortSignal.timeout(90_000),
   });
   const data = await response.json().catch(() => ({}));
   return response.ok && data.success
-    ? { status: "posted", postUrn: data.postUrn ?? null, commentUrn: data.commentUrn ?? null, ...(data.commentError ? { commentError: data.commentError } : {}) }
+    ? { status: "posted", postUrn: data.postUrn ?? null, commentUrn: data.commentUrn ?? null, ...(data.imageSkipped ? { imageSkipped: true } : {}), ...(data.commentError ? { commentError: data.commentError } : {}) }
     : { status: "failed", error: data.error ?? `HTTP ${response.status}` };
+}
+
+/**
+ * Why one of the entry's checkLinks doesn't open right now, or null if they all do.
+ * A blog photo post must never send people to a missing page.
+ */
+async function brokenLink(entry) {
+  for (const link of entry.checkLinks ?? []) {
+    try {
+      const response = await fetch(link, { redirect: "follow", headers: { "User-Agent": "vedicneev-daily-posts" }, signal: AbortSignal.timeout(15_000) });
+      if (!response.ok) return `${link} answered ${response.status}`;
+    } catch (error) {
+      return `${link} did not open (${error instanceof Error ? error.message : String(error)})`;
+    }
+  }
+  return null;
 }
 
 let failed = false;
@@ -73,6 +94,25 @@ for (const platform of PLATFORMS) {
     continue;
   }
 
+  // A photo post whose blog or pack page doesn't open yet waits for the next
+  // run (nothing was sent), for up to LINK_WAIT_MS after it fell due, because
+  // the day's blogs publish from 7 AM. After that it is held (never retried),
+  // so it stops blocking later posts, and the red run tells Hitesh.
+  const broken = entry.type === "photo" ? await brokenLink(entry) : null;
+  if (broken && Date.now() - Date.parse(dueAt(entry, platform)) < LINK_WAIT_MS) {
+    console.log(`${platform}: ${entry.id} waiting, a link doesn't open yet: ${broken}.`);
+    continue;
+  }
+  if (broken) {
+    const latest = readQueue();
+    const saved = latest.entries.find((e) => e.id === entry.id);
+    saved.posted = { ...saved.posted, [platform]: { status: "held", error: `link check failed: ${broken}`, at: new Date().toISOString() } };
+    saveQueue(latest, `chore(daily-videos): ${entry.id} held on ${platform} (link check failed)`);
+    console.error(`${platform}: ${entry.id} held: ${broken}.`);
+    failed = true;
+    continue;
+  }
+
   // Record the attempt before calling out, so a crash can never lead to a second post.
   entry.posted = { ...entry.posted, [platform]: { status: "sending", at: new Date().toISOString() } };
   saveQueue(queue, `chore(daily-videos): send ${entry.id} to ${platform}`);
@@ -82,6 +122,14 @@ for (const platform of PLATFORMS) {
   try {
     if (platform === "linkedin") {
       result = await postLinkedIn(entry, commit);
+    } else if (entry.type === "photo") {
+      // Instagram and Facebook fetch the card from its public GitHub address at this commit.
+      const repo = process.env.GITHUB_REPOSITORY;
+      if (!repo) throw new Error("GITHUB_REPOSITORY is not set, so the photo has no public address.");
+      const imageUrl = `https://raw.githubusercontent.com/${repo}/${commit}/${entry.image}`;
+      const caption = entry.captions[platform];
+      const posted = platform === "instagram" ? await postPhotoToInstagram({ imageUrl, caption }) : await postPhotoToFacebook({ imageUrl, caption });
+      result = { status: "posted", id: posted.id, ...(posted.url ? { url: posted.url } : {}) };
     } else if (entry.type === "carousel" || entry.type === "text") {
       // Instagram and Facebook fetch the slides from their public GitHub address at this commit.
       const repo = process.env.GITHUB_REPOSITORY;

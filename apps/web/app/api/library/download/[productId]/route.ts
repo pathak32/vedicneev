@@ -8,9 +8,12 @@ import { isSupabaseAuthConfigured } from "@vedicneev/auth";
 import { getAuthenticatedAdmin } from "@/lib/admin/user";
 import { authDemoAllowed, SIGN_IN_NOT_READY_MESSAGE } from "@/lib/auth/demoMode";
 import { getAuthenticatedUser } from "@/lib/auth/getAuthenticatedUser";
-import { privateBookletFileName } from "@/lib/store/bookletFiles";
+import { privateBookletFileName, storageObjectFromUrl } from "@/lib/store/bookletFiles";
+import { redirectToSignedStorageFile } from "@/lib/store/signedFileRedirect";
 
-// Sends a paid booklet PDF only to someone who bought it (or an admin).
+// Sends a paid file only to someone who bought it (or an admin): a booklet
+// PDF straight from private/booklets, or a two-minute signed link to a file
+// in Supabase Storage (notes, question bank, the 20-paper OMR book).
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
@@ -22,7 +25,8 @@ export async function GET(_request: Request, { params }: { params: { productId: 
     select: { id: true, fileUrl: true },
   });
   const fileName = privateBookletFileName(product?.fileUrl);
-  if (!product || !fileName) {
+  const storageFile = fileName ? null : storageObjectFromUrl(product?.fileUrl);
+  if (!product || (!fileName && !storageFile)) {
     return NextResponse.json({ error: "File not found." }, { status: 404 });
   }
 
@@ -31,7 +35,7 @@ export async function GET(_request: Request, { params }: { params: { productId: 
   if (!allowed && isSupabaseAuthConfigured()) {
     const user = await getAuthenticatedUser();
     if (!user) {
-      return NextResponse.json({ error: "Please sign in to download your booklet." }, { status: 401 });
+      return NextResponse.json({ error: "Please sign in to download your file." }, { status: 401 });
     }
     const paid = await prisma.purchase.findFirst({
       where: { userId: user.id, productId: product.id, status: "PAID" },
@@ -47,12 +51,16 @@ export async function GET(_request: Request, { params }: { params: { productId: 
   }
 
   if (!allowed) {
-    return NextResponse.json({ error: "This booklet isn't in your library yet." }, { status: 403 });
+    return NextResponse.json({ error: "This file isn't in your library yet." }, { status: 403 });
+  }
+
+  if (storageFile) {
+    return redirectToSignedStorageFile(storageFile);
   }
 
   let file: Buffer;
   try {
-    file = await readFile(path.join(BOOKLET_DIR, fileName));
+    file = await readFile(path.join(BOOKLET_DIR, fileName!));
   } catch {
     return NextResponse.json({ error: "File not found." }, { status: 404 });
   }
