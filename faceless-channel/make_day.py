@@ -76,7 +76,8 @@ def next_slot(queue, slot):
     now = max(datetime.now(timezone.utc), FIRST_BY_SLOT.get(slot, FIRST))
     taken = [datetime.fromisoformat(v["postAfter"].replace("Z", "+00:00"))
              for v in queue["videos"] if v.get("postAfter") and slot_of(v) == slot]
-    start = max(max(taken) + timedelta(days=1), now) if taken else now
+    # The day after the last one in this slot, whatever time that one went out.
+    start = max((max(taken) + timedelta(days=1)).replace(hour=0, minute=0, second=0), now) if taken else now
     h, m = SLOTS[slot]
     t = start.replace(hour=h, minute=m, second=0, microsecond=0)
     if t < start:
@@ -91,6 +92,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ahead", type=int, default=2)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--only", help="make just this approved spec id (a one-off, e.g. an extra post)")
+    ap.add_argument("--at", help="with --only: post after this UTC time, e.g. 2027-01-01T11:30:00Z")
     a = ap.parse_args()
 
     queue = json.load(open(QUEUE)) if os.path.exists(QUEUE) else {"videos": []}
@@ -103,6 +106,8 @@ def main():
     for slot in SLOTS:
         waiting = [v for v in queue["videos"] if not v.get("posted") and slot_of(v) == slot]
         todo += [s for s in specs if slot_of(s) == slot and s["id"] not in done][: max(0, (1 if slot == "long" else a.ahead) - len(waiting))]
+    if a.only:
+        todo = [s for s in specs if s["id"] == a.only and s["id"] not in done]
     if not todo:
         print("nothing to make: every slot has enough videos waiting")
         return
@@ -139,7 +144,7 @@ def main():
                 # title, description); the render checks above passed, so it is
                 # scheduled. Anything else waits for the check.
                 "approved": spec["id"] in approved,
-                "postAfter": next_slot(queue, slot_of(spec)) if spec["id"] in approved else None,
+                "postAfter": (a.at if a.only and a.at else next_slot(queue, slot_of(spec))) if spec["id"] in approved else None,
             })
     if not a.dry_run:
         json.dump(queue, open(QUEUE, "w"), ensure_ascii=False, indent=2)

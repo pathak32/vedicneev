@@ -13,7 +13,7 @@ name: Faceless channel - post to YouTube
 on:
   schedule:
     # Every 15 minutes after each slot (5:30 AM, 6 PM, 9:30 PM India time), as GitHub drops some timer runs.
-    - cron: "4-59/15 0,1,2,3,12,13,16,17 * * *"
+    - cron: "4-59/15 0,1,2,3,11,12,13,16,17 * * *"
   # A pull request that changes this channel's files runs "check" only: it
   # signs in and names the channel, and never posts.
   pull_request:
