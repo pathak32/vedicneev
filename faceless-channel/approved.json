@@ -1,6 +1,7 @@
 {
- "note": "Specs Claude checked (maths, title, description). make_day.py schedules only these.",
- "ids": [
+ "note": "Specs Claude checked (maths, title, description). make_day.py schedules only ids in 'ids'. Jan 1 2027: all held ('held') while Hitesh reviews the new colourful look; nothing new is scheduled until his yes.",
+ "ids": [],
+ "held": [
   "vmv-d01-short",
   "vmv-d02-short",
   "vmv-d03-short",
