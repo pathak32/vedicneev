@@ -130,9 +130,13 @@ def challenges():
         if kind == 0:
             a, d = 3 + i, 4 + i % 5; xs = [a + d * k for k in range(4)]; ans = a + 4 * d
         elif kind == 1:
-            a, r = 2 + i % 3, 2 + i % 2; xs = [a * r ** k for k in range(4)]; ans = a * r ** 4
+            a, r = 2 + i % 3, 2 + i % 2
+            if i >= 17:  # from Jan 18 on, new series instead of repeating the first weeks'
+                a = 5 + (i - 17) // 4; r = 2 if a % 2 else 3
+            xs = [a * r ** k for k in range(4)]; ans = a * r ** 4
         elif kind == 2:
-            c = i % 5; xs = [k * k + c for k in range(1, 5)]; ans = 25 + c
+            c = i % 5 if i < 17 else 5 + (i - 18) // 4
+            xs = [k * k + c for k in range(1, 5)]; ans = 25 + c
         else:
             a = 16 if i == 7 else 10 + i  # 17, 19, 23, 29 are also primes, so that one would have two answers
             xs = [a, a + 2, a + 6, a + 12]; ans = a + 20
@@ -199,7 +203,8 @@ def t_speed(s, nxt):
     v1, v2, d = s
     t1, t2 = Fraction(d, v1), Fraction(d, v2); avg = Fraction(2 * d) / (t1 + t2)
     assert t1.denominator == 1 and t2.denominator == 1 and avg.denominator == 1 and avg == Fraction(2 * v1 * v2, v1 + v2)
-    t1, t2, avg = int(t1), int(t2), int(avg); naive = (v1 + v2) // 2; assert naive != avg
+    t1, t2, avg = int(t1), int(t2), int(avg); naive = Fraction(v1 + v2, 2); assert naive != avg
+    naive = str(int(naive)) if naive.denominator == 1 else f"{float(naive):g}"  # 50 and 75 average 62.5, not 62
     return dict(header="Average speed = ?", big=f"{v1} and {v2} km/h", line=f"Average is NOT {naive}!", say="Almost everyone gets this wrong.",
         thumb=("APTITUDE", f"{v1} + {v2} km/h", f"Average is NOT {naive}"),
         lines=[("A", f"We drove {d} km to the lake at {v1} km/h and came back at {v2}. So the average was {naive}, right?", [bd(f"{v1} km/h there, {v2} back", .45, "white")], True),

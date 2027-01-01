@@ -41,18 +41,18 @@
  },
  "hook": {
   "big": "50 and 75 km/h",
-  "line": "Average is NOT 62!",
+  "line": "Average is NOT 62.5!",
   "say": "Almost everyone gets this wrong."
  },
  "thumb": {
   "top": "APTITUDE",
   "big": "50 + 75 km/h",
-  "line": "Average is NOT 62"
+  "line": "Average is NOT 62.5"
  },
  "lines": [
   {
    "who": "A",
-   "say": "We drove 150 km to the lake at 50 km/h and came back at 75. So the average was 62, right?",
+   "say": "We drove 150 km to the lake at 50 km/h and came back at 75. So the average was 62.5, right?",
    "board": [
     {
      "text": "50 km/h there, 75 back",
@@ -93,7 +93,7 @@
   },
   {
    "who": "A",
-   "say": "So 300 km in 5 hours. That's 60 km/h, not 62!",
+   "say": "So 300 km in 5 hours. That's 60 km/h, not 62.5!",
    "board": [
     {
      "text": "300 ÷ 5 = 60 km/h",
@@ -148,7 +148,7 @@
   }
  ],
  "captions": {
-  "title": "50 and 75 km/h: The Average Speed Is NOT 62 #shorts",
+  "title": "50 and 75 km/h: The Average Speed Is NOT 62.5 #shorts",
   "madeForKids": false,
   "description": "Same distance both ways: average speed = 2ab ÷ (a + b) = 2 × 50 × 75 ÷ 125 = 60 km/h, because you spend longer at the slower speed.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #speed #timeanddistance #mathtricks #mentalmath #shorts"
  }
