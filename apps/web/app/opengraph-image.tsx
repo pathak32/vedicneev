@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { AISSEE_FOCUS_ON } from "@/lib/marketing/examFocus";
 
 // The default (nodejs) runtime's ImageResponse fails to prerender this route
 // during `next build` on Windows — its default-font loader resolves a
@@ -7,7 +8,7 @@ import { ImageResponse } from "next/og";
 // that codepath and is Next's own documented default for this file type.
 export const runtime = "edge";
 
-export const alt = "Vedic Neev — JNVST, AISSEE & RMS Mock Tests";
+export const alt = AISSEE_FOCUS_ON ? "Vedic Neev — Sainik School (AISSEE 2027) Mock Tests" : "Vedic Neev — JNVST, AISSEE & RMS Mock Tests";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -42,7 +43,7 @@ export default function OpengraphImage() {
           <span style={{ fontSize: 56, fontWeight: 700, color: "#1c1917" }}>Vedic Neev</span>
         </div>
         <div style={{ display: "flex", marginTop: 36, fontSize: 34, color: "#44403c", maxWidth: 920 }}>
-          JNVST, AISSEE &amp; RMS mock tests with instant diagnostics and a Mistake Vault
+          {AISSEE_FOCUS_ON ? "Sainik School (AISSEE 2027) mock tests with instant diagnostics and a Mistake Vault" : "JNVST, AISSEE & RMS mock tests with instant diagnostics and a Mistake Vault"}
         </div>
         <div style={{ display: "flex", marginTop: 48, fontSize: 26, color: "#f97316", fontWeight: 600 }}>
           vedicneev.com

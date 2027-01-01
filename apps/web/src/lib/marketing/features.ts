@@ -1,3 +1,4 @@
+import { AISSEE_FOCUS_ON } from "@/lib/marketing/examFocus";
 import type { LucideIcon } from "lucide-react";
 import { Brain, Gauge, Languages, ScanLine, TrendingUp, Vault } from "lucide-react";
 
@@ -55,6 +56,8 @@ export const FEATURES: Feature[] = [
     icon: Languages,
     title: "Bilingual, Section by Section",
     description:
-      "Every question, explanation, and diagnostic renders in English or Hindi, switchable mid-test, matching how JNVST and AISSEE are actually set.",
+      AISSEE_FOCUS_ON
+        ? "Every question, explanation, and diagnostic renders in English or Hindi, switchable mid-test, matching how the AISSEE paper is actually set."
+        : "Every question, explanation, and diagnostic renders in English or Hindi, switchable mid-test, matching how JNVST and AISSEE are actually set.",
   },
 ];

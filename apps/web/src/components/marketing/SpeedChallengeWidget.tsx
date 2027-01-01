@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Timer, Zap, AlertTriangle, CheckCircle, ArrowRight, RotateCcw, UserCheck, Phone, GraduationCap } from 'lucide-react';
 import Link from 'next/link';
+import { AISSEE_FOCUS_ON } from '@/lib/marketing/examFocus';
 
 interface Question {
   id: string;
@@ -259,8 +260,8 @@ export function SpeedChallengeWidget() {
                   onChange={(e) => setStudentClass(Number(e.target.value) as 6 | 9)}
                   className="w-full bg-gray-900 border border-gray-800 rounded-xl px-3 py-2.5 pl-10 text-sm text-white focus:outline-none focus:border-amber-500"
                 >
-                  <option value={6}>Class 6 (JNVST / AISSEE / RMS)</option>
-                  <option value={9}>Class 9 (JNVST / AISSEE / RMS)</option>
+                  <option value={6}>{AISSEE_FOCUS_ON ? "Class 6 (AISSEE)" : "Class 6 (JNVST / AISSEE / RMS)"}</option>
+                  <option value={9}>{AISSEE_FOCUS_ON ? "Class 9 (AISSEE)" : "Class 9 (JNVST / AISSEE / RMS)"}</option>
                 </select>
               </div>
             </div>
