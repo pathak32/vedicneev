@@ -53,6 +53,22 @@ show before "...", and posts have no click button. So each LinkedIn post has:
 The workflow stops before posting if the first line lacks the link or is too
 long, or if the first comment is missing.
 
+## Links in every post (Hitesh, Jan 1, 2027)
+
+Every new post gets three links where the platform shows links: the site, the
+matching blog and a subscribe link to the YouTube channel.
+
+- Sainik School posts: site `https://www.vedicneev.com/go/sainik-99`, the
+  matching vedicneev.com blog, and
+  `https://www.youtube.com/@vedicmindai?sub_confirmation=1`.
+- Other VedicMind posts: `https://vedicmindai.in`, a matching vedicmindai.in
+  blog where one fits, and the same subscribe link.
+- YouTube description, Facebook and LinkedIn: all three links.
+- Instagram captions don't make links clickable, so Instagram points to the
+  bio link instead.
+- List vedicneev.com links in `checkLinks` on photo posts, so a missing page
+  holds the post.
+
 ## Text safe zone in the videos
 
 LinkedIn puts the poster's name over the top of a video and the caption over
