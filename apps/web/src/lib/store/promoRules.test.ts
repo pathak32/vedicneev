@@ -7,11 +7,11 @@ const PACK = "sainik-mock-pack-class6";
 describe("checkPromoRules", () => {
   it("lets NEWYEAR through on the Sainik pack before the end", () => {
     expect(checkPromoRules("NEWYEAR", PACK, new Date("2026-12-31T10:00:00+05:30"))).toEqual({ ok: true });
-    expect(checkPromoRules("newyear", PACK, new Date("2027-01-02T23:59:00+05:30"))).toEqual({ ok: true });
+    expect(checkPromoRules("newyear", PACK, new Date("2027-01-03T23:59:00+05:30"))).toEqual({ ok: true });
   });
 
-  it("rejects NEWYEAR after 2 Jan 2027 23:59:59 IST", () => {
-    expect(checkPromoRules("NEWYEAR", PACK, new Date("2027-01-03T00:00:00+05:30")).ok).toBe(false);
+  it("rejects NEWYEAR after 3 Jan 2027 23:59:59 IST", () => {
+    expect(checkPromoRules("NEWYEAR", PACK, new Date("2027-01-04T00:00:00+05:30")).ok).toBe(false);
   });
 
   it("rejects NEWYEAR on another product or with no product", () => {
