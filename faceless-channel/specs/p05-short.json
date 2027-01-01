@@ -1,0 +1,168 @@
+{
+ "id": "vmv-p05-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 5,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 6 to 10",
+ "hook": {
+  "big": "Phone during homework?",
+  "line": "A 20-minute fix",
+  "say": "For parents of children aged 6 to 10."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 6-10",
+  "big": "Phone during homework?",
+  "line": "A 20-minute fix"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Leo does homework with my phone next to him. It takes him two hours.",
+   "board": [
+    {
+     "text": "NO: \"Just don't touch it\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 54,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Keep the phone in another room during homework. Out of sight works better than rules.",
+   "board": [
+    {
+     "text": "YES: \"Phone stays in the other room\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "He says he can't sit for an hour.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Sit till it's done!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 54,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Try twenty minutes of work, then a five-minute break.",
+   "board": [
+    {
+     "text": "YES: \"20 minutes, then a break\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I give him the phone as a reward for every task.",
+   "board": [
+    {
+     "text": "NO: \"Finish and you get the phone\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Rewards can be a walk, a game together or a story.",
+   "board": [
+    {
+     "text": "YES: \"Let's play a game together\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Sit nearby with your own book. Children copy what they see.",
+   "clear": true,
+   "board": [
+    {
+     "text": "They copy what you do",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 64,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Which one will you try tonight? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Phone During Homework? Try This 20-Minute Fix (Ages 6 to 10) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 6 to 10: keep the phone in another room during homework, work in 20-minute blocks with 5-minute breaks, and use time together as the reward instead of screen time. Sit nearby with your own book: children copy what they see.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #screentime #homework #kidslearning #shorts"
+ }
+}

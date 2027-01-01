@@ -1,0 +1,169 @@
+{
+ "id": "vmv-p06-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 6,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "01-pop-bounce.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 11 to 14",
+ "hook": {
+  "big": "After a low mark",
+  "line": "Say this, not that",
+  "say": "For parents of children aged 11 to 14."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 11-14",
+  "big": "After a low mark",
+  "line": "Say this, not that"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Maya got 12 out of 40 in maths. I told her, you're just not a maths person.",
+   "board": [
+    {
+     "text": "NO: \"You're not a maths person\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Those words stick. Try: you can't do it yet, so let's find out why.",
+   "board": [
+    {
+     "text": "YES: \"You can't do it yet\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I wanted to take away her weekend.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"No friends this weekend!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Go through the paper together and sort mistakes: careless or not learnt.",
+   "board": [
+    {
+     "text": "YES: \"Let's sort the mistakes\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Then I'll make her practise three hours a day?",
+   "board": [
+    {
+     "text": "NO: \"Three hours every day!\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Pick one topic and do fifteen minutes a day. Small wins build confidence.",
+   "board": [
+    {
+     "text": "YES: \"15 minutes, one topic\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Celebrate the next small improvement, even two marks.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Celebrate small wins",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 68,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What will you say after the next test? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "What to Say After a Low Maths Mark (Ages 11 to 14) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 11 to 14 after a low mark: say \"you can't do it yet\" instead of \"you're not a maths person\", sort the mistakes together into careless and not learnt, and practise one topic for 15 minutes a day. Celebrate the next small improvement.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #growthmindset #maths #teenagers #shorts"
+ }
+}

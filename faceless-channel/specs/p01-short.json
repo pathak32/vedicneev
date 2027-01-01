@@ -1,0 +1,169 @@
+{
+ "id": "vmv-p01-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 1,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "01-pop-bounce.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 6 to 10",
+ "hook": {
+  "big": "Stop saying this!",
+  "line": "3 lines that grow maths fear",
+  "say": "For parents of children aged 6 to 10."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 6-10",
+  "big": "Stop saying this!",
+  "line": "3 lines that grow maths fear"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Riya cried over maths homework again. I told her, it's okay, I was bad at maths too.",
+   "board": [
+    {
+     "text": "NO: \"I was bad at maths too\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "It sounds kind, but it tells her maths fear is normal in your family. Try: mistakes help you learn.",
+   "board": [
+    {
+     "text": "YES: \"Mistakes help you learn\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "So I should stop giving her the answer straight away?",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Just do it like this!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Yes. Ask: what did you try first?",
+   "board": [
+    {
+     "text": "YES: \"What did you try first?\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "And I shouldn't compare her with her cousin?",
+   "board": [
+    {
+     "text": "NO: \"Look at your cousin\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 54,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Right. Compare her with herself: you solved more than last week!",
+   "board": [
+    {
+     "text": "YES: \"Better than last week!\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "And ten calm minutes every day beats one long fight on Sunday.",
+   "clear": true,
+   "board": [
+    {
+     "text": "10 calm minutes a day",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 64,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Which one will you try tonight? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Stop Saying This to a Child Who Fears Maths (Ages 6 to 10) #shorts",
+  "madeForKids": false,
+  "description": "Three small changes that help a child aged 6 to 10 feel calmer about maths: swap \"I was bad at maths too\" for \"mistakes help you learn\", ask what they tried before giving the answer, and compare them only with their own last week. Ten calm minutes a day beats one long weekend session.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #parentingtips #mathanxiety #kidslearning #shorts"
+ }
+}

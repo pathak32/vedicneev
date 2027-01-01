@@ -1,0 +1,167 @@
+{
+ "id": "vmv-p07-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 7,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 18 and up",
+ "hook": {
+  "big": "Grown children, big choices",
+  "line": "Guide, don't decide",
+  "say": "For parents of children aged 18 and up."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 18 and up",
+  "big": "Grown children, big choices",
+  "line": "Guide, don't decide"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Aarav wants to study design. I told him engineering is the only safe choice.",
+   "board": [
+    {
+     "text": "NO: \"Only engineering is safe\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "At this age he needs a guide, not a boss. Ask: what do you enjoy, and why?",
+   "board": [
+    {
+     "text": "YES: \"What do you enjoy, and why?\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "My brother's son is a doctor. I mention it every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Look at your cousin\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 54,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Comparisons push them away. Share facts instead: courses, costs, jobs.",
+   "board": [
+    {
+     "text": "YES: \"Let's look at the facts\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "So I just let him choose anything?",
+   "board": [
+    {
+     "text": "NO: \"I'll decide for you\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 54,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Help him make a plan with a backup. Then let him own the choice.",
+   "board": [
+    {
+     "text": "YES: \"Make a plan, with a backup\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Your support matters more than your answer.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Support beats control",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 64,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Which of these will you try? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Grown Children Choosing a Career? Guide, Don't Decide #shorts",
+  "madeForKids": false,
+  "description": "For parents of young adults 18 and up choosing a course or career: ask what they enjoy and why, share facts about courses, costs and jobs instead of comparisons, and help them make a plan with a backup, then let them own the choice.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #careerchoice #youngadults #parentingtips #shorts"
+ }
+}

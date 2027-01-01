@@ -1,9 +1,17 @@
 {
- "note": "Specs Claude checked (maths, title, description, and the rendered frames). make_day.py schedules only ids in 'ids'. Jan 1 2027: Hitesh said yes to the new look and 3 Shorts a day (6 PM trick, 9:30 PM reasoning, 5:30 AM aptitude IST) from Jan 2 6 PM. 'to_check' are written and maths-checked, and get approved here once Claude has checked their frames.",
+ "note": "Specs Claude checked (maths, title, description, and the rendered frames). make_day.py schedules only ids in 'ids'. Jan 1 2027: Hitesh said yes to the new look and 3 Shorts a day (6 PM trick, 9:30 PM reasoning, 5:30 AM aptitude IST) from Jan 2 6 PM. 'to_check' are written and maths-checked, and get approved here once Claude has checked their frames. Jan 1 call: his yes to add both: parenting Short daily 8 AM IST (slot parenting) and the brain-vs-calculator race every Wednesday in the 6 PM trick slot.",
  "ids": [
-  "vmv-d02-short",
-  "vmv-r01-short",
   "vmv-a01-short",
+  "vmv-d02-short",
+  "vmv-d06-short",
+  "vmv-p01-short",
+  "vmv-p02-short",
+  "vmv-p03-short",
+  "vmv-p04-short",
+  "vmv-p05-short",
+  "vmv-p06-short",
+  "vmv-p07-short",
+  "vmv-r01-short",
   "vmv-w1-long"
  ],
  "to_check": [
@@ -37,7 +45,6 @@
   "vmv-d03-short",
   "vmv-d04-short",
   "vmv-d05-short",
-  "vmv-d06-short",
   "vmv-d07-short",
   "vmv-d08-short",
   "vmv-d09-short",

@@ -72,8 +72,19 @@ workflows), merge, and let the daily check approve each video.
 
 `approved.json` lists the specs Claude has checked (maths, title, description).
 `make_day.py` schedules a new video only if its spec is listed and its render
-passes the file checks: one Short a day at 6 PM India time (12:30 UTC) and one
-long video on Sundays. To hold a video back, take its id out of `approved.json`
+passes the file checks. From Jan 2 2027, India time (UTC in brackets):
+
+| Slot | Time | Specs | Made by |
+|---|---|---|---|
+| parenting | 8:00 AM (02:30) | `p01`... | `make_parenting.py` |
+| trick | 6:00 PM (12:30) | `d02`... (Wednesdays: brain vs calculator race) | `make_specs.py` |
+| reasoning | 9:30 PM (16:00) | `r01`... | `make_more.py` |
+| aptitude | 5:30 AM (00:00) | `a01`... | `make_more.py` |
+| long | Sundays 6:00 PM (12:30) | `w1`... | `make_specs.py` |
+
+Each maths Short ends with a challenge; the next Short in that slot shows the
+answer. That is 4 uploads a day, 5 on Sundays, under YouTube's default quota
+of about 6 a day. Specs still waiting for a frame check are in `to_check`. To hold a video back, take its id out of `approved.json`
 (or set `"approved": false` in `queue.json`). A new video type or a new spec is
 not posted until its id is added there after a check.
 

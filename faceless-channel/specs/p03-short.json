@@ -1,0 +1,168 @@
+{
+ "id": "vmv-p03-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 3,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 11 to 14",
+ "hook": {
+  "big": "Homework fights?",
+  "line": "Try these 3 swaps",
+  "say": "For parents of children aged 11 to 14."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 11-14",
+  "big": "Homework fights?",
+  "line": "Try these 3 swaps"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Every evening Aarav and I fight about homework. I sit next to him the whole time.",
+   "board": [
+    {
+     "text": "NO: \"I'll sit here till you finish\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "At this age they need to own it. Agree on a fixed time and place, then step back.",
+   "board": [
+    {
+     "text": "YES: \"Same time, same place, you lead\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "When he's stuck, I just solve it for him.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Here, I'll do it\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 61,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Ask him to explain the question to you first. Teaching it often unlocks it.",
+   "board": [
+    {
+     "text": "YES: \"Explain it to me\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 59,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "And when he gets a low mark, I shout.",
+   "board": [
+    {
+     "text": "NO: \"Why are your marks so bad?\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Ask what went wrong, then pick one thing to fix this week.",
+   "board": [
+    {
+     "text": "YES: \"What's one thing to fix?\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Praise the effort and the method, not just the marks.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Praise effort, not only marks",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 52,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Which swap will you try this week? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Stop Homework Fights: 3 Swaps for Ages 11 to 14 #shorts",
+  "madeForKids": false,
+  "description": "For children aged 11 to 14: agree a fixed homework time and place and let them lead, ask them to explain a hard question before you help, and after a low mark pick one thing to fix this week. Praise effort and method, not only marks.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #homework #teenagers #studytips #shorts"
+ }
+}

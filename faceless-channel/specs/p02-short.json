@@ -1,0 +1,168 @@
+{
+ "id": "vmv-p02-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 2,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 3 to 5",
+ "hook": {
+  "big": "Numbers through play",
+  "line": "No flashcard drills needed",
+  "say": "For parents of children aged 3 to 5."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 3-5",
+  "big": "Numbers through play",
+  "line": "No flashcard drills needed"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "I made Kabir sit with number flashcards for half an hour. He just cried.",
+   "board": [
+    {
+     "text": "NO: \"Sit down and learn!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 54,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "At three to five, play teaches more than drills. Count the stairs with him as you climb.",
+   "board": [
+    {
+     "text": "YES: \"Let's count the stairs!\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What about when he gets a number wrong? I say, no, that's wrong.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"No, that's wrong\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 61,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Count it again together, slowly, touching each one.",
+   "board": [
+    {
+     "text": "YES: \"Let's count it together\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Should I keep going until he gets it right?",
+   "board": [
+    {
+     "text": "NO: \"One more time!\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 68,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Stop while he's still having fun. Short and happy wins.",
+   "board": [
+    {
+     "text": "YES: \"Great, let's play later!\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Numbers are everywhere: socks to pair, rotis to count, steps to the park.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Count things all day",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 68,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What will you count together today? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Teach Numbers Without Flashcards: Ages 3 to 5 #shorts",
+  "madeForKids": false,
+  "description": "Children aged 3 to 5 learn numbers best through everyday play: count stairs, pair socks and count food together. Count again together instead of saying \"that's wrong\", and stop while it's still fun.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #preschool #toddlerlearning #earlymaths #shorts"
+ }
+}

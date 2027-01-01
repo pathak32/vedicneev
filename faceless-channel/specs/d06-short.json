@@ -6,21 +6,22 @@
  "day": 6,
  "format": "short",
  "tag": "Vedic Maths Visuals",
- "header": "88 × 96 in 3 seconds",
+ "header": "Brain vs Calculator",
  "thumb": {
+  "top": "BRAIN VS CALCULATOR",
   "big": "88 × 96",
-  "line": "= 8448  in 3 seconds"
+  "line": "Who wins?"
  },
  "hook": {
-  "big": "88 × 96",
-  "line": "= 8448 in 3 seconds?!",
-  "say": "No calculator. Can you do this in your head?"
+  "big": "Brain vs Calculator",
+  "line": "88 × 96: who wins?",
+  "say": "One uses a calculator. One uses a Vedic trick. Watch."
  },
  "music": "01-pop-bounce.mp3",
  "musicvol": 0.8,
  "lines": [
   {
-   "say": "Can you do 88 times 96 in your head? Watch this.",
+   "say": "The mind won. Here's the trick it used.",
    "board": [
     {
      "text": "88 × 96",
@@ -126,8 +127,18 @@
   }
  ],
  "captions": {
-  "title": "88 × 96 in 3 Seconds (No Calculator) #shorts",
-  "description": "Numbers just under 100: cross subtract, then multiply the shortfalls.\n\nLearn it step by step: https://vedicmindai.in/blog/nikhilam-navatashcaramam-dashatah-multiply-near-100-in-your-head\nPractise more tricks free: https://vedicmindai.in\nSubscribe for one new maths shortcut every day: {SUBSCRIBE}\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+  "title": "Brain vs Calculator: 88 × 96 (Vedic Maths Wins) #shorts",
+  "description": "Vedic maths versus a calculator: the mind wins. Numbers just under 100: cross subtract, then multiply the shortfalls.\n\nLearn it step by step: https://vedicmindai.in/blog/nikhilam-navatashcaramam-dashatah-multiply-near-100-in-your-head\nPractise more tricks free: https://vedicmindai.in\nSubscribe for one new maths shortcut every day: {SUBSCRIBE}\n\n#vedicmaths #mentalmath #mathtricks #brainvscalculator #shorts",
   "madeForKids": false
+ },
+ "series": "race",
+ "race": {
+  "dur": 7.0,
+  "keys": "88×96=",
+  "answer": "8448",
+  "show": "88 × 96",
+  "calc_time": 5.6,
+  "mind_time": 2.6,
+  "say": "Calculator versus Vedic maths. Go!"
  }
 }

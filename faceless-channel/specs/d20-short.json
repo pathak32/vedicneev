@@ -6,21 +6,22 @@
  "day": 20,
  "format": "short",
  "tag": "Vedic Maths Visuals",
- "header": "89 × 11 instantly",
+ "header": "Brain vs Calculator",
  "thumb": {
+  "top": "BRAIN VS CALCULATOR",
   "big": "89 × 11",
-  "line": "= 979  instantly"
+  "line": "Who wins?"
  },
  "hook": {
-  "big": "89 × 11",
-  "line": "= 979 instantly?!",
-  "say": "No calculator. Can you do this in your head?"
+  "big": "Brain vs Calculator",
+  "line": "89 × 11: who wins?",
+  "say": "One uses a calculator. One uses a Vedic trick. Watch."
  },
  "music": "05-edm-drive.mp3",
  "musicvol": 0.8,
  "lines": [
   {
-   "say": "89 times 11. No calculator needed.",
+   "say": "The mind won. Here's the trick it used.",
    "board": [
     {
      "text": "89 × 11",
@@ -105,8 +106,18 @@
   }
  ],
  "captions": {
-  "title": "89 × 11 Instantly (Mental Maths Trick) #shorts",
-  "description": "Times 11: split the digits and put their sum in the middle, carrying when it's 10 or more.\n\nLearn it step by step: https://vedicmindai.in/blog/how-to-multiply-by-11-using-vedic-maths-complete-visual-tutorial\nPractise more tricks free: https://vedicmindai.in\nSubscribe for one new maths shortcut every day: {SUBSCRIBE}\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+  "title": "Brain vs Calculator: 89 × 11 (Vedic Maths Wins) #shorts",
+  "description": "Vedic maths versus a calculator: the mind wins. Times 11: split the digits and put their sum in the middle, carrying when it's 10 or more.\n\nLearn it step by step: https://vedicmindai.in/blog/how-to-multiply-by-11-using-vedic-maths-complete-visual-tutorial\nPractise more tricks free: https://vedicmindai.in\nSubscribe for one new maths shortcut every day: {SUBSCRIBE}\n\n#vedicmaths #mentalmath #mathtricks #brainvscalculator #shorts",
   "madeForKids": false
+ },
+ "series": "race",
+ "race": {
+  "dur": 7.0,
+  "keys": "89×11=",
+  "answer": "979",
+  "show": "89 × 11",
+  "calc_time": 5.6,
+  "mind_time": 2.6,
+  "say": "Calculator versus Vedic maths. Go!"
  }
 }

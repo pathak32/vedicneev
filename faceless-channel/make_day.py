@@ -59,8 +59,11 @@ APPROVED = os.path.join(HERE, "approved.json")
 # Posting slots (UTC), one video per slot per day. Hitesh's yes on Jan 1 2027:
 # the Vedic trick at 6 PM, the reasoning puzzle at 9:30 PM and the aptitude
 # story at 5:30 AM India time, from Jan 2 6 PM onwards. Long videos on Sundays.
-SLOTS = {"trick": (12, 30), "reasoning": (16, 0), "aptitude": (0, 0), "long": (12, 30)}
+# Parenting Short at 8 AM India time from Jan 2 (his yes on the Jan 1 call).
+# Wednesday's trick Short is the "brain vs calculator" race (make_specs.py).
+SLOTS = {"trick": (12, 30), "reasoning": (16, 0), "aptitude": (0, 0), "parenting": (2, 30), "long": (12, 30)}
 FIRST = datetime(2027, 1, 2, 12, 0, tzinfo=timezone.utc)  # nothing new before tomorrow's 6 PM Short
+FIRST_BY_SLOT = {"parenting": datetime(2027, 1, 2, 2, 0, tzinfo=timezone.utc)}
 LONG_WEEKDAY = 6
 
 
@@ -70,7 +73,7 @@ def slot_of(v):
 
 def next_slot(queue, slot):
     """The next free posting time in this slot: one a day (long videos: one a week, Sundays)."""
-    now = max(datetime.now(timezone.utc), FIRST)
+    now = max(datetime.now(timezone.utc), FIRST_BY_SLOT.get(slot, FIRST))
     taken = [datetime.fromisoformat(v["postAfter"].replace("Z", "+00:00"))
              for v in queue["videos"] if v.get("postAfter") and slot_of(v) == slot]
     start = max(max(taken) + timedelta(days=1), now) if taken else now

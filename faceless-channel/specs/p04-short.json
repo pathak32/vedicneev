@@ -1,0 +1,167 @@
+{
+ "id": "vmv-p04-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 4,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "04-reggaeton-groove.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 15 to 18",
+ "hook": {
+  "big": "Exam pressure at home?",
+  "line": "What to say and not say",
+  "say": "For parents of children aged 15 to 18."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 15-18",
+  "big": "Exam pressure at home?",
+  "line": "What to say and not say"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Board exams are coming. I keep telling Sara her whole future depends on this.",
+   "board": [
+    {
+     "text": "NO: \"Your future depends on this\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "That adds pressure without helping. Try: let's make a plan together.",
+   "board": [
+    {
+     "text": "YES: \"Let's make a plan together\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I ask her every night, how many chapters did you finish?",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"How much did you study?\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Ask: what felt hard today? Listen before you advise.",
+   "board": [
+    {
+     "text": "YES: \"What felt hard today?\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Her friend scored 95. I told her so.",
+   "board": [
+    {
+     "text": "NO: \"Your friend got 95\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 56,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Leave friends out. Talk about her own next step.",
+   "board": [
+    {
+     "text": "YES: \"What's your next step?\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "A weekly timetable, regular breaks and a fixed bedtime help more than long nights.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Plan, breaks, fixed bedtime",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 52,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What will you say at dinner tonight? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "What Not to Say Before Board Exams (Ages 15 to 18) #shorts",
+  "madeForKids": false,
+  "description": "For teenagers aged 15 to 18 before exams: make a plan together instead of saying their future depends on it, ask what felt hard today and listen first, and keep friends' marks out of it. A weekly timetable, regular breaks and a fixed bedtime help more than long nights.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #boardexams #examtips #teenagers #shorts"
+ }
+}

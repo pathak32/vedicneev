@@ -6,7 +6,10 @@ checked here, never typed by hand.
 
     python3 faceless-channel/make_specs.py
 """
-import json, os
+import json
+import re
+from datetime import date, timedelta
+import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRAND = "Vedic Maths Visuals"
@@ -208,6 +211,34 @@ def practice_answer(fam, k):
     a, b = (int(x) for x in p.split(" × ")); return f"{p} = {a * b:,}"
 
 
+# Hitesh's yes (Jan 1 call): a "Vedic maths vs calculator" race Short once a week,
+# in the 6 PM trick slot. Wednesday's trick Short opens with the race.
+FIRST_DAY = date(2027, 1, 1)  # d01
+RACE_WEEKDAY = 2  # Wednesday
+
+
+def make_race(spec):
+    big, line = spec["hook"]["big"], spec["hook"]["line"]
+    if "=" in big:
+        show, ans = [x.strip(" ?") for x in big.split("=")]
+    else:
+        show, ans = big, re.search(r"[\d,]+", line).group().replace(",", "")
+    a, b = (int(show[:-1]),) * 2 if show.endswith("²") else map(int, show.split(" × "))
+    assert a * b == int(ans), (show, ans)
+    spec = json.loads(json.dumps(spec))
+    spec.update({"series": "race", "header": "Brain vs Calculator",
+                 "hook": {"big": "Brain vs Calculator", "line": f"{show}: who wins?",
+                          "say": "One uses a calculator. One uses a Vedic trick. Watch."},
+                 "race": {"dur": 7.0, "keys": f"{a}×{b}=", "answer": ans, "show": show, "calc_time": 5.6, "mind_time": 2.6,
+                          "say": "Calculator versus Vedic maths. Go!"},
+                 "thumb": {"top": "BRAIN VS CALCULATOR", "big": show, "line": "Who wins?"}})
+    spec["lines"][0] = {**spec["lines"][0], "say": "The mind won. Here's the trick it used."}
+    c = spec["captions"]
+    c["title"] = f"Brain vs Calculator: {show} (Vedic Maths Wins) #shorts"
+    c["description"] = "Vedic maths versus a calculator: the mind wins. " + c["description"].replace("#shorts", "#brainvscalculator #shorts")
+    return spec
+
+
 def main():
     out = os.path.join(HERE, "specs"); os.makedirs(out, exist_ok=True)
     used = {}
@@ -229,6 +260,8 @@ def main():
                 "hook": {"big": big, "line": line.replace("  ", " ").strip() + "?!", "say": "No calculator. Can you do this in your head?"},
                 "music": MUSIC[(day - 1) % len(MUSIC)], "musicvol": 0.8,
                 "lines": lines, "captions": captions(title, explain, True, fam)}
+        if (FIRST_DAY + timedelta(days=day - 1)).weekday() == RACE_WEEKDAY:
+            spec = make_race(spec)
         json.dump(spec, open(os.path.join(out, f"d{day:02d}-short.json"), "w"), ensure_ascii=False, indent=1)
     for week, (fam, examples) in LONG.items():
         lines = []
