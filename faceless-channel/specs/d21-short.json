@@ -1,0 +1,87 @@
+{
+ "id": "vmv-d21-short",
+ "type": "concept",
+ "day": 21,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "124 × 25 in your head",
+ "thumb": {
+  "big": "124 × 25",
+  "line": "= 3100"
+ },
+ "music": "01-pop-bounce.mp3",
+ "musicvol": 0.8,
+ "lines": [
+  {
+   "say": "124 times 25? Here's the fast way.",
+   "board": [
+    {
+     "text": "124 × 25",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 160,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "25 is a hundred divided by 4.",
+   "clear": true,
+   "board": [
+    {
+     "text": "25 = 100 ÷ 4",
+     "x": 0.5,
+     "y": 0.22,
+     "size": 110,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "So divide 124 by 4: that's 31.",
+   "board": [
+    {
+     "text": "124 ÷ 4 = 31",
+     "x": 0.5,
+     "y": 0.47,
+     "size": 110,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Then add two zeros: 3,100.",
+   "board": [
+    {
+     "text": "3100 ✓",
+     "x": 0.5,
+     "y": 0.74,
+     "size": 140,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Your turn: 88 × 25. Drop your answer below.",
+   "board": [
+    {
+     "text": "88 × 25",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 100,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "124 × 25 in Your Head (Mental Maths) #shorts",
+  "description": "Times 25: divide by 4, then multiply by 100.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for one new maths shortcut every day: {SUBSCRIBE}\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+  "madeForKids": false
+ }
+}

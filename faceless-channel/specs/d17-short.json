@@ -1,0 +1,88 @@
+{
+ "id": "vmv-d17-short",
+ "type": "concept",
+ "day": 17,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "68 × 11 instantly",
+ "thumb": {
+  "big": "68 × 11",
+  "line": "= 748  instantly"
+ },
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "lines": [
+  {
+   "say": "68 times 11. No calculator needed.",
+   "board": [
+    {
+     "text": "68 × 11",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 160,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Split the 68: 6 on the left, 8 on the right.",
+   "clear": true,
+   "board": [
+    {
+     "text": "6  _  8",
+     "x": 0.5,
+     "y": 0.25,
+     "size": 130,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Add the digits: 6 plus 8 is 14. Too big, so keep 4 in the middle and carry 1 to the 6.",
+   "board": [
+    {
+     "text": "7  4  8",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 130,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "So 68 times 11 is 748.",
+   "clear": true,
+   "board": [
+    {
+     "text": "748 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Your turn: 78 × 11. Drop your answer below.",
+   "board": [
+    {
+     "text": "78 × 11",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 100,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "68 × 11 Instantly (Mental Maths Trick) #shorts",
+  "description": "Times 11: split the digits and put their sum in the middle, carrying when it's 10 or more.\n\nLearn it step by step: https://vedicmindai.in/blog/how-to-multiply-by-11-using-vedic-maths-complete-visual-tutorial\nPractise more tricks free: https://vedicmindai.in\nSubscribe for one new maths shortcut every day: {SUBSCRIBE}\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+  "madeForKids": false
+ }
+}

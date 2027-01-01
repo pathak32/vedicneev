@@ -1,0 +1,57 @@
+name: Faceless channel - post to YouTube
+
+# Posts one approved, due video from faceless-channel/queue.json to the
+# Vedic Maths Visuals YouTube channel, using YOUTUBE_CLIENT_ID,
+# YOUTUBE_CLIENT_SECRET and YOUTUBE_VMV_REFRESH_TOKEN. Before uploading it
+# checks that the signed-in channel is the one named in
+# faceless-channel/channel.json. Each attempt is committed first, so nothing
+# posts twice. Its commits touch only faceless-channel/ (no Vercel build).
+#
+# The timer is on since Hitesh's yes on the first video (Jan 1 2027). It posts
+# only approved videos whose time has come: one Short a day at 6 PM India time,
+# one long video on Sundays.
+on:
+  schedule:
+    # Every 15 minutes from 5:30 to 7:30 PM India time, as GitHub drops some timer runs.
+    - cron: "4-59/15 12,13 * * *"
+  # A pull request that changes this channel's files runs "check" only: it
+  # signs in and names the channel, and never posts.
+  pull_request:
+    paths:
+      - "faceless-channel/**"
+      - "scripts/faceless/**"
+      - ".github/workflows/faceless-publish.yml"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = show what would post; check = sign in and name the channel, post nothing; publish = post one approved, due video"
+        type: choice
+        options: [dry, check, publish]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: faceless-channel
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Post (or check)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_VMV_REFRESH_TOKEN: ${{ secrets.YOUTUBE_VMV_REFRESH_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          node scripts/faceless/publish.mjs "${{ github.event_name == 'schedule' && 'publish' || github.event_name == 'pull_request' && 'check' || inputs.mode }}"

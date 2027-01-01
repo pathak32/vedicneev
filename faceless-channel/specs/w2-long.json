@@ -1,0 +1,251 @@
+{
+ "id": "vmv-w2-long",
+ "type": "concept",
+ "day": 14,
+ "format": "long",
+ "tag": "Vedic Maths Visuals",
+ "thumb": {
+  "big": "35²",
+  "line": "= 1225  in 2 seconds"
+ },
+ "music": "04-reggaeton-groove.mp3",
+ "musicvol": 0.7,
+ "lines": [
+  {
+   "say": "Three examples, one rule. Any number ending in 5: multiply the front by the next number, then write 25.",
+   "dur": 6,
+   "board": [
+    {
+     "text": "Any number ending in 5",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 90,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "What is 35 squared? You can do it in two seconds.",
+   "board": [
+    {
+     "text": "35² = ?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 160,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Take the part before the 5. That is 3.",
+   "clear": true,
+   "board": [
+    {
+     "text": "3 | 5",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 130,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply it by the next number: 3 times 4 is 12.",
+   "board": [
+    {
+     "text": "3 × 4 = 12",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 110,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Then always write 25 at the end.",
+   "board": [
+    {
+     "text": "… 25",
+     "x": 0.5,
+     "y": 0.68,
+     "size": 120,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "So 35 squared is 1,225.",
+   "clear": true,
+   "board": [
+    {
+     "text": "1225 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Next one. What is 85 squared? You can do it in two seconds.",
+   "board": [
+    {
+     "text": "85² = ?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 160,
+     "color": "ink",
+     "w": "Black"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "say": "Take the part before the 5. That is 8.",
+   "clear": true,
+   "board": [
+    {
+     "text": "8 | 5",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 130,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply it by the next number: 8 times 9 is 72.",
+   "board": [
+    {
+     "text": "8 × 9 = 72",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 110,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Then always write 25 at the end.",
+   "board": [
+    {
+     "text": "… 25",
+     "x": 0.5,
+     "y": 0.68,
+     "size": 120,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "So 85 squared is 7,225.",
+   "clear": true,
+   "board": [
+    {
+     "text": "7225 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Last one. What is 115 squared? You can do it in two seconds.",
+   "board": [
+    {
+     "text": "115² = ?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 160,
+     "color": "ink",
+     "w": "Black"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "say": "Take the part before the 5. That is 11.",
+   "clear": true,
+   "board": [
+    {
+     "text": "11 | 5",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 130,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply it by the next number: 11 times 12 is 132.",
+   "board": [
+    {
+     "text": "11 × 12 = 132",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 110,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Then always write 25 at the end.",
+   "board": [
+    {
+     "text": "… 25",
+     "x": 0.5,
+     "y": 0.68,
+     "size": 120,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "So 115 squared is 13,225.",
+   "clear": true,
+   "board": [
+    {
+     "text": "13225 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Your turn: 185². Pause the video, write your answer in the comments, and subscribe for a new shortcut every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "185²",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 140,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Square 35 in 2 Seconds | 3 Examples (No Calculator)",
+  "description": "Any number ending in 5: multiply the front by the next number, then write 25.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for one new maths shortcut every day: {SUBSCRIBE}\n\n#vedicmaths #mentalmath #mathtricks",
+  "madeForKids": false
+ }
+}

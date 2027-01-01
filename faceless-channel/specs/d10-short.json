@@ -1,0 +1,101 @@
+{
+ "id": "vmv-d10-short",
+ "type": "concept",
+ "day": 10,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "65² in 2 seconds",
+ "thumb": {
+  "big": "65²",
+  "line": "= 4225  in 2 seconds"
+ },
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.8,
+ "lines": [
+  {
+   "say": "What is 65 squared? You can do it in two seconds.",
+   "board": [
+    {
+     "text": "65² = ?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 160,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Take the part before the 5. That is 6.",
+   "clear": true,
+   "board": [
+    {
+     "text": "6 | 5",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 130,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply it by the next number: 6 times 7 is 42.",
+   "board": [
+    {
+     "text": "6 × 7 = 42",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 110,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Then always write 25 at the end.",
+   "board": [
+    {
+     "text": "… 25",
+     "x": 0.5,
+     "y": 0.68,
+     "size": 120,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "So 65 squared is 4,225.",
+   "clear": true,
+   "board": [
+    {
+     "text": "4225 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Now you try 105². Comment your answer, and follow for tomorrow's trick.",
+   "board": [
+    {
+     "text": "105²",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 100,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Square 65 in 2 Seconds (No Calculator) #shorts",
+  "description": "Any number ending in 5: multiply the front by the next number, then write 25.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for one new maths shortcut every day: {SUBSCRIBE}\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+  "madeForKids": false
+ }
+}

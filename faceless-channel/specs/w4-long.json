@@ -1,0 +1,233 @@
+{
+ "id": "vmv-w4-long",
+ "type": "concept",
+ "day": 28,
+ "format": "long",
+ "tag": "Vedic Maths Visuals",
+ "thumb": {
+  "big": "47 × 38 = 1786?",
+  "line": "Check it in 5 seconds"
+ },
+ "music": "01-pop-bounce.mp3",
+ "musicvol": 0.7,
+ "lines": [
+  {
+   "say": "Three examples, one rule. Digit sums: if the digit sums don't match, the answer is wrong. (A match means it's very likely right.)",
+   "dur": 6,
+   "board": [
+    {
+     "text": "Digit sums",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 90,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Is 47 times 38 really 1,786? Check it in five seconds.",
+   "board": [
+    {
+     "text": "47 × 38 = 1786?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Add the digits of 47 until one digit is left: 2. Do the same for 38: 2.",
+   "clear": true,
+   "board": [
+    {
+     "text": "47 → 2",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 110,
+     "color": "ink",
+     "w": "Black"
+    },
+    {
+     "text": "38 → 2",
+     "x": 0.5,
+     "y": 0.4,
+     "size": 110,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply those: 2 times 2, then reduce again. You get 4.",
+   "board": [
+    {
+     "text": "2 × 2 → 4",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 110,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Now the answer: the digits of 1,786 also reduce to 4. They match, so it passes.",
+   "board": [
+    {
+     "text": "1786 → 4 ✓",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 110,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Next one. Is 123 times 45 really 5,535? Check it in five seconds.",
+   "board": [
+    {
+     "text": "123 × 45 = 5535?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "say": "Add the digits of 123 until one digit is left: 6. Do the same for 45: 9.",
+   "clear": true,
+   "board": [
+    {
+     "text": "123 → 6",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 110,
+     "color": "ink",
+     "w": "Black"
+    },
+    {
+     "text": "45 → 9",
+     "x": 0.5,
+     "y": 0.4,
+     "size": 110,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply those: 6 times 9, then reduce again. You get 9.",
+   "board": [
+    {
+     "text": "6 × 9 → 9",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 110,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Now the answer: the digits of 5,535 also reduce to 9. They match, so it passes.",
+   "board": [
+    {
+     "text": "5535 → 9 ✓",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 110,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Last one. Is 318 times 27 really 8,586? Check it in five seconds.",
+   "board": [
+    {
+     "text": "318 × 27 = 8586?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "say": "Add the digits of 318 until one digit is left: 3. Do the same for 27: 9.",
+   "clear": true,
+   "board": [
+    {
+     "text": "318 → 3",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 110,
+     "color": "ink",
+     "w": "Black"
+    },
+    {
+     "text": "27 → 9",
+     "x": 0.5,
+     "y": 0.4,
+     "size": 110,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply those: 3 times 9, then reduce again. You get 9.",
+   "board": [
+    {
+     "text": "3 × 9 → 9",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 110,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Now the answer: the digits of 8,586 also reduce to 9. They match, so it passes.",
+   "board": [
+    {
+     "text": "8586 → 9 ✓",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 110,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Your turn: is 29 × 38 = 1,112? Right or wrong? Pause the video, write your answer in the comments, and subscribe for a new shortcut every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "29 × 38 = 1,112?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 140,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Check Any Multiplication in 5 Seconds | 3 Examples (47 × 38)",
+  "description": "Digit sums: if the digit sums don't match, the answer is wrong. (A match means it's very likely right.)\n\nLearn it step by step: https://vedicmindai.in/blog/vedic-maths-digit-sum-check-never-make-an-arithmetic-error-again\nPractise more tricks free: https://vedicmindai.in\nSubscribe for one new maths shortcut every day: {SUBSCRIBE}\n\n#vedicmaths #mentalmath #mathtricks",
+  "madeForKids": false
+ }
+}
