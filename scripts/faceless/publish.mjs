@@ -59,7 +59,13 @@ async function signedInChannel() {
   const res = await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", { headers: { Authorization: `Bearer ${token}` } });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`could not read the channel: ${data.error?.message ?? res.status}`);
-  return data.items?.[0]?.snippet?.title ?? null;
+  if (!data.items?.length) {
+    // Signed in, but this Google account has no channel of its own: usually the
+    // channel is a Brand Account and the Google account was picked instead.
+    console.log(`the signed-in account has no YouTube channel (results: ${data.pageInfo?.totalResults ?? 0})`);
+    return null;
+  }
+  return data.items[0].snippet?.title ?? `(channel ${data.items[0].id} with no name)`;
 }
 
 const queue = readQueue();
