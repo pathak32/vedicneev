@@ -21,7 +21,11 @@
       "voice": false,
       "madeAt": "2027-01-01T09:05:01+00:00",
       "approved": true,
-      "postAfter": "2027-01-01T09:05:01Z"
+      "postAfter": "2027-01-01T09:05:01Z",
+      "posted": {
+        "status": "sending",
+        "at": "2027-01-01T09:06:51.890Z"
+      }
     }
   ]
 }
