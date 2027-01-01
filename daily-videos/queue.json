@@ -704,8 +704,10 @@
       "linkedinAs": "text",
       "posted": {
         "linkedin": {
-          "status": "sending",
-          "at": "2027-01-01T08:46:28.136Z"
+          "status": "posted",
+          "postUrn": "urn:li:share:7544685485487448065",
+          "commentUrn": "urn:li:comment:(urn:li:activity:7544685488281145344,7544685489966985216)",
+          "at": "2027-01-01T08:46:34.497Z"
         }
       }
     },
