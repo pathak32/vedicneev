@@ -1,0 +1,167 @@
+{
+ "id": "vmv-p27-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 27,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 18 and up",
+ "hook": {
+  "big": "Grown child failed?",
+  "line": "What to say now",
+  "say": "For parents of children aged 18 and up."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 18 and up",
+  "big": "Grown child failed?",
+  "line": "What to say now"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Maya didn't clear her entrance exam. I said: I told you to study harder.",
+   "board": [
+    {
+     "text": "NO: \"I told you so\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 71,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "She already feels low. Start with: I'm proud you tried. What's next?",
+   "board": [
+    {
+     "text": "YES: \"I'm proud you tried\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "My brother's daughter cleared it first time.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Look at your cousin\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 54,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Keep the talk about her own next step.",
+   "board": [
+    {
+     "text": "YES: \"What's your next step?\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I want to decide her next plan for her.",
+   "board": [
+    {
+     "text": "NO: \"Now you'll do what I say\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Help her list options, then let her choose.",
+   "board": [
+    {
+     "text": "YES: \"Let's list your options\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "One failure is a chapter, not the whole story.",
+   "clear": true,
+   "board": [
+    {
+     "text": "A chapter, not the story",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 56,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What will you say to your child today? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "When Your Grown Child Fails an Exam: What to Say #shorts",
+  "madeForKids": false,
+  "description": "For parents of young adults after a failed exam or job search: start with \"I'm proud you tried\" instead of \"I told you so\", keep comparisons out, and help them list options before they choose. One failure is a chapter, not the whole story.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #youngadults #resilience #exams #shorts"
+ }
+}

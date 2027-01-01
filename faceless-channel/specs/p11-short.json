@@ -1,0 +1,167 @@
+{
+ "id": "vmv-p11-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 11,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "01-pop-bounce.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 15 to 18",
+ "hook": {
+  "big": "Picking subjects?",
+  "line": "Don't choose for them",
+  "say": "For parents of children aged 15 to 18."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 15-18",
+  "big": "Picking subjects?",
+  "line": "Don't choose for them"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Riya has to pick her subjects. I said science, because the neighbours' kids all took science.",
+   "board": [
+    {
+     "text": "NO: \"Everyone takes science\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "The neighbours won't sit her exams. Start with: which subjects do you enjoy?",
+   "board": [
+    {
+     "text": "YES: \"Which subjects do you enjoy?\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "She likes art, but I said there's no future in it.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"There's no future in that\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Look up real jobs and courses together first.",
+   "board": [
+    {
+     "text": "YES: \"Let's look at real jobs\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Should I just let her decide alone, then?",
+   "board": [
+    {
+     "text": "NO: \"Decide by tomorrow!\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 54,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Give her a few weeks and talk to people in those fields.",
+   "board": [
+    {
+     "text": "YES: \"Let's ask people who do it\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Interest plus effort beats a subject chosen for others.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Her interest, your support",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 52,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Which question will you ask your teen this week? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Choosing Subjects After Class 10? Don't Pick for Them #shorts",
+  "madeForKids": false,
+  "description": "For teenagers aged 15 to 18 picking subjects: start with what they enjoy, look up real jobs and courses together before ruling anything out, and give them time to talk to people in those fields. Interest plus effort beats a choice made for others.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #careerguidance #teenagers #subjectchoice #shorts"
+ }
+}

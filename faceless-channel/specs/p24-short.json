@@ -1,0 +1,168 @@
+{
+ "id": "vmv-p24-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 24,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "04-reggaeton-groove.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 11 to 14",
+ "hook": {
+  "big": "Exam week panic?",
+  "line": "A calm study plan",
+  "say": "For parents of children aged 11 to 14."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 11-14",
+  "big": "Exam week panic?",
+  "line": "A calm study plan"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Exams start Monday. Maya plans to study all night on Sunday.",
+   "board": [
+    {
+     "text": "NO: \"Study all night then!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Cramming all night rarely works. Help her plan short daily blocks this week.",
+   "board": [
+    {
+     "text": "YES: \"Let's plan short blocks\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "She just reads the book again and again.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Read it one more time\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Practise old papers. Testing yourself sticks better.",
+   "board": [
+    {
+     "text": "YES: \"Try an old paper\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 59,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I keep asking, is it done, is it done?",
+   "board": [
+    {
+     "text": "NO: \"Finished yet?\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 71,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Check once in the evening, then let her rest.",
+   "board": [
+    {
+     "text": "YES: \"How did today go?\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 56,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Short blocks, old papers and a calm evening.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Plan, practise, rest",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 68,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What will you plan for exam week? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Exam Week Panic? A Calm Study Plan (Ages 11 to 14) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 11 to 14 before exams: plan short daily study blocks instead of one all-nighter, practise old papers instead of rereading, and check in once in the evening rather than all day.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #examtips #studyplan #teenagers #shorts"
+ }
+}

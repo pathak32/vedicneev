@@ -1,0 +1,169 @@
+{
+ "id": "vmv-p28-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 28,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 6 to 10",
+ "hook": {
+  "big": "Red pen everywhere?",
+  "line": "Let them check first",
+  "say": "For parents of children aged 6 to 10."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 6-10",
+  "big": "Red pen everywhere?",
+  "line": "Let them check first"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "I check Anya's homework and circle every mistake in red.",
+   "board": [
+    {
+     "text": "NO: \"Look at all these mistakes!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Then she waits for you to find them. Ask her to check her own work first.",
+   "board": [
+    {
+     "text": "YES: \"Check it yourself first\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "When she misses one, I point it out right away.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"That's wrong, fix it\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Give a hint: one answer on this line needs a second look.",
+   "board": [
+    {
+     "text": "YES: \"Check this line again\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "She gets upset, so I just correct them myself.",
+   "board": [
+    {
+     "text": "NO: \"I'll fix it for you\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 54,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Let her fix it. Finding her own mistakes is the skill.",
+   "board": [
+    {
+     "text": "YES: \"You found it yourself!\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Checking her own work is a skill for every exam.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Check it yourself first",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 59,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Which one will you try with homework tonight? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Stop Circling Every Mistake: Let Kids Check First (Ages 6 to 10) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 6 to 10: ask them to check their own homework first, give a hint about where a mistake is instead of pointing it out, and let them fix it themselves. Checking their own work is a skill they'll use in every exam.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #homework #selfchecking #kidslearning #shorts"
+ }
+}

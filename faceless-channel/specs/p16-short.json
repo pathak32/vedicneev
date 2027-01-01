@@ -1,0 +1,169 @@
+{
+ "id": "vmv-p16-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 16,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "01-pop-bounce.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 6 to 10",
+ "hook": {
+  "big": "Morning rush chaos?",
+  "line": "Fix it the night before",
+  "say": "For parents of children aged 6 to 10."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 6-10",
+  "big": "Morning rush chaos?",
+  "line": "Fix it the night before"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Every school morning I'm shouting: where's your shoe, where's your bottle!",
+   "board": [
+    {
+     "text": "NO: \"Hurry up, we're late!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Mornings are won the night before. Pack the bag and lay out clothes after dinner.",
+   "board": [
+    {
+     "text": "YES: \"Bag's packed from last night\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I keep reminding him of every single thing.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Brush! Shoes! Bottle!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Stick a picture checklist on the door.",
+   "board": [
+    {
+     "text": "YES: \"Check your list\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 61,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "And I do his tie and laces myself to save time.",
+   "board": [
+    {
+     "text": "NO: \"Let me do it\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 75,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Practise on weekends so he can do it himself.",
+   "board": [
+    {
+     "text": "YES: \"You can do it yourself\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "A calm goodbye starts a better school day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Calm mornings start at night",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 52,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What will you prepare tonight? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Stop the School Morning Rush (Ages 6 to 10) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 6 to 10: pack bags and lay out clothes the night before, use a picture checklist instead of constant reminders, and practise laces and ties at the weekend so they can do it themselves.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #morningroutine #schooldays #kidshabits #shorts"
+ }
+}

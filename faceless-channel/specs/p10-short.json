@@ -1,0 +1,168 @@
+{
+ "id": "vmv-p10-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 10,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 11 to 14",
+ "hook": {
+  "big": "Too much gaming?",
+  "line": "Skip the phone fights",
+  "say": "For parents of children aged 11 to 14."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 11-14",
+  "big": "Too much gaming?",
+  "line": "Skip the phone fights"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Aarav games till midnight. Last night I snatched the phone and we both shouted.",
+   "board": [
+    {
+     "text": "NO: \"Give me that phone now!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Snatching starts a war. Sit down together and agree the rules when you're both calm.",
+   "board": [
+    {
+     "text": "YES: \"Let's agree the rules together\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "The rules keep changing, though.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"We'll see, maybe later\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Write them down: when, how long, and where the phone sleeps.",
+   "board": [
+    {
+     "text": "YES: \"Phones sleep outside\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "And when he breaks them?",
+   "board": [
+    {
+     "text": "NO: \"You're banned for a month!\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Use a small, clear result he agreed to beforehand.",
+   "board": [
+    {
+     "text": "YES: \"You agreed: no game tomorrow\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Show interest in his games too. Ask him to teach you one.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Ask him to teach you a game",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 52,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Which rule will you agree on this week? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Too Much Gaming? Skip the Phone Fights (Ages 11 to 14) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 11 to 14: agree screen rules together when everyone is calm, write down when, how long and where phones sleep at night, and use small results agreed in advance. Show interest in their games too.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #screentime #gaming #teenagers #shorts"
+ }
+}

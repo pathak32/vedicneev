@@ -1,0 +1,168 @@
+{
+ "id": "vmv-p22-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 22,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 18 and up",
+ "hook": {
+  "big": "Child moved away?",
+  "line": "Stay close, not clingy",
+  "say": "For parents of children aged 18 and up."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 18 and up",
+  "big": "Child moved away?",
+  "line": "Stay close, not clingy"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Aarav moved to another city for college. I call him ten times a day.",
+   "board": [
+    {
+     "text": "NO: \"Why didn't you pick up?!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "He needs space to grow. Agree one regular call he looks forward to.",
+   "board": [
+    {
+     "text": "YES: \"Sunday call, same time?\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I keep telling him what to eat and when to sleep.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Did you eat? Sleep now!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Trust him. Ask what's going well instead.",
+   "board": [
+    {
+     "text": "YES: \"What went well this week?\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I solve every small problem for him from here.",
+   "board": [
+    {
+     "text": "NO: \"I'll call them for you\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Ask: what do you think you should do?",
+   "board": [
+    {
+     "text": "YES: \"What do you think you'll do?\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Trust now builds a closer bond later.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Trust builds the bond",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 64,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "When is your next call? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "When Your Child Moves Away for College #shorts",
+  "madeForKids": false,
+  "description": "For parents of young adults who have moved away: agree one regular call instead of calling all day, ask what went well instead of giving instructions, and let them try solving small problems first. Trust now builds a closer bond later.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #college #youngadults #emptynest #shorts"
+ }
+}

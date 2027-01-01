@@ -1,0 +1,168 @@
+{
+ "id": "vmv-p13-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 13,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 3 to 5",
+ "hook": {
+  "big": "Won't share toys?",
+  "line": "Teach turns, not force",
+  "say": "For parents of children aged 3 to 5."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 3-5",
+  "big": "Won't share toys?",
+  "line": "Teach turns, not force"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Zoya wouldn't share her doll, so I took it and gave it to her cousin.",
+   "board": [
+    {
+     "text": "NO: \"Give it to her now!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 54,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Grabbing teaches her that the bigger person takes. Teach turns instead.",
+   "board": [
+    {
+     "text": "YES: \"Your turn, then her turn\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "She screams when the turn is over.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Stop crying, it's not yours\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Use a timer so the turn ends fairly.",
+   "board": [
+    {
+     "text": "YES: \"When the timer rings, swap\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I never notice when she does share.",
+   "board": [
+    {
+     "text": "NO: \"Finally!\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 80,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Catch it and say it: you shared, that was kind.",
+   "board": [
+    {
+     "text": "YES: \"You shared, that was kind\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Play turn-taking games at home: ball, blocks, board games.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Practise turns at home",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 61,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Which one will you try today? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Toddler Won't Share? Teach Turns Instead (Ages 3 to 5) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 3 to 5: teach turn-taking instead of forcing sharing, use a timer so turns end fairly, and name it when they share. Practise with simple turn-taking games at home.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #toddlers #sharing #preschool #shorts"
+ }
+}

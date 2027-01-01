@@ -1,0 +1,167 @@
+{
+ "id": "vmv-p21-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 21,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "01-pop-bounce.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 15 to 18",
+ "hook": {
+  "big": "Teen won't talk?",
+  "line": "Try side-by-side talks",
+  "say": "For parents of children aged 15 to 18."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 15-18",
+  "big": "Teen won't talk?",
+  "line": "Try side-by-side talks"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Riya just says fine and goes to her room. I sit her down and ask fifty questions.",
+   "board": [
+    {
+     "text": "NO: \"Sit down, we need to talk\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Face-to-face questions feel like a test. Talk side by side: car rides, walks, cooking.",
+   "board": [
+    {
+     "text": "YES: \"Come for a walk with me?\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "When she does talk, I jump in with advice.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Here's what you should do\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Listen first. Ask: do you want advice or just to vent?",
+   "board": [
+    {
+     "text": "YES: \"Advice, or just listen?\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I bring up old mistakes too.",
+   "board": [
+    {
+     "text": "NO: \"Just like last time\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 54,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Keep to today. Old mistakes close the door.",
+   "board": [
+    {
+     "text": "YES: \"Tell me about today\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Fewer questions, more listening.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Listen more, ask less",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 64,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Where will you have a side-by-side talk this week? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "When Your Teen Won't Talk to You (Ages 15 to 18) #shorts",
+  "madeForKids": false,
+  "description": "For teenagers aged 15 to 18: talk side by side on walks, drives or while cooking instead of sitting them down, ask whether they want advice or just to be heard, and keep to today rather than old mistakes.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #teenagers #communication #parentingtips #shorts"
+ }
+}

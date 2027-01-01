@@ -1,0 +1,168 @@
+{
+ "id": "vmv-p09-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 9,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "04-reggaeton-groove.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 6 to 10",
+ "hook": {
+  "big": "Hates reading?",
+  "line": "3 fixes that work",
+  "say": "For parents of children aged 6 to 10."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 6-10",
+  "big": "Hates reading?",
+  "line": "3 fixes that work"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Kabir won't read. I told him, no cartoons until you finish this book.",
+   "board": [
+    {
+     "text": "NO: \"No cartoons till you read\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "That turns reading into punishment. Read together for fifteen minutes instead.",
+   "board": [
+    {
+     "text": "YES: \"Let's read together\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I pick the books. Good, serious ones.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Read what I give you\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Let him choose. Comics and jokes count too.",
+   "board": [
+    {
+     "text": "YES: \"You pick the book\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 56,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Then I quiz him on every page.",
+   "board": [
+    {
+     "text": "NO: \"What did page 3 say?\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Ask: which part did you like best?",
+   "board": [
+    {
+     "text": "YES: \"Which part did you like?\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Children who see you reading copy you.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Let them see you read",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 64,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What will you read together tonight? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Child Hates Reading? 3 Fixes for Ages 6 to 10 #shorts",
+  "madeForKids": false,
+  "description": "For children aged 6 to 10: read together for 15 minutes instead of using reading as punishment, let them choose the book (comics count), and ask which part they liked instead of quizzing every page. Let them see you read too.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #reading #kidsbooks #kidslearning #shorts"
+ }
+}

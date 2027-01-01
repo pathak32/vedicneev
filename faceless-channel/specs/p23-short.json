@@ -1,0 +1,168 @@
+{
+ "id": "vmv-p23-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 23,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 6 to 10",
+ "hook": {
+  "big": "Stop saying \"so smart\"",
+  "line": "Praise that helps",
+  "say": "For parents of children aged 6 to 10."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 6-10",
+  "big": "Stop saying \"so smart\"",
+  "line": "Praise that helps"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Zoya got full marks, so I said: you're so smart!",
+   "board": [
+    {
+     "text": "NO: \"You're so smart!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 61,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "It sounds nice, but she may fear looking not smart later. Praise the effort.",
+   "board": [
+    {
+     "text": "YES: \"You practised hard!\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I just say good job for everything.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Good job\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 80,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Be specific: you checked every answer twice.",
+   "board": [
+    {
+     "text": "YES: \"You checked your work!\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "When she fails, I say, you're still smart.",
+   "board": [
+    {
+     "text": "NO: \"Don't worry, you're smart\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Say: what will you try differently next time?",
+   "board": [
+    {
+     "text": "YES: \"What will you try next?\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Praise the process, and children keep trying.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Praise effort, not labels",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 54,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What will you praise today? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Stop Telling Your Child \"You're So Smart\" (Ages 6 to 10) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 6 to 10: praise effort (\"you practised hard\") rather than labels, be specific instead of saying \"good job\", and after a setback ask what they'll try next. Praise the process and children keep trying.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #growthmindset #praise #kidslearning #shorts"
+ }
+}

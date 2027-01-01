@@ -1,0 +1,168 @@
+{
+ "id": "vmv-p26-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 26,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "01-pop-bounce.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 15 to 18",
+ "hook": {
+  "big": "Social media worry?",
+  "line": "Talk, don't spy",
+  "say": "For parents of children aged 15 to 18."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 15-18",
+  "big": "Social media worry?",
+  "line": "Talk, don't spy"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Sara is on her phone all evening. I read her chats when she's asleep.",
+   "board": [
+    {
+     "text": "NO: \"I read your chats\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 59,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "If she finds out, trust breaks. Talk openly about what she sees online.",
+   "board": [
+    {
+     "text": "YES: \"What's new online today?\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I told her social media is all bad.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"It's all rubbish\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 61,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Ask her to show you what she enjoys, and why.",
+   "board": [
+    {
+     "text": "YES: \"Show me what you like\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "She scrolls till late at night.",
+   "board": [
+    {
+     "text": "NO: \"Off the phone now!\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 56,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Agree a time when phones go to the charger outside.",
+   "board": [
+    {
+     "text": "YES: \"Phones charge outside at 10\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Agree on privacy settings together, once.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Set privacy together",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 68,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What will you ask your teen tonight? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Worried About Your Teen's Social Media? Talk, Don't Spy #shorts",
+  "madeForKids": false,
+  "description": "For teenagers aged 15 to 18: talk openly about what they see online instead of reading their chats, ask them to show you what they enjoy, agree a time when phones go to the charger outside the bedroom, and set privacy settings together.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #socialmedia #teenagers #onlinesafety #shorts"
+ }
+}

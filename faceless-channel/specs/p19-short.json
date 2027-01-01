@@ -1,0 +1,168 @@
+{
+ "id": "vmv-p19-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 19,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "04-reggaeton-groove.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 3 to 5",
+ "hook": {
+  "big": "Phone at every meal?",
+  "line": "Try this instead",
+  "say": "For parents of children aged 3 to 5."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 3-5",
+  "big": "Phone at every meal?",
+  "line": "Try this instead"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "I give Anya my phone at every meal so she eats quietly.",
+   "board": [
+    {
+     "text": "NO: \"Here, watch this and eat\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Meals are the best time to talk. Keep phones away and chat about the day.",
+   "board": [
+    {
+     "text": "YES: \"Tell me about your day\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "When she does watch, I leave her alone with it.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Watch while I work\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 56,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Watch together sometimes and talk about what you see.",
+   "board": [
+    {
+     "text": "YES: \"What's happening now?\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "She cries when I take it away.",
+   "board": [
+    {
+     "text": "NO: \"Give it back now!\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 59,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Give a two-minute warning before screen time ends.",
+   "board": [
+    {
+     "text": "YES: \"Two more minutes, then off\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Talk, play and read together every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Talk more, scroll less",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 61,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What will you talk about at dinner? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Phone at Every Meal? Try This Instead (Ages 3 to 5) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 3 to 5: keep phones away at meals and talk about the day, watch together sometimes and chat about what you see, and give a two-minute warning before screen time ends.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #screentime #toddlers #familytime #shorts"
+ }
+}

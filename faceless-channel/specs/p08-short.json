@@ -1,0 +1,169 @@
+{
+ "id": "vmv-p08-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 8,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 3 to 5",
+ "hook": {
+  "big": "Why? Why? Why?",
+  "line": "Don't shut the questions down",
+  "say": "For parents of children aged 3 to 5."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 3-5",
+  "big": "Why? Why? Why?",
+  "line": "Don't shut the questions down"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Anya asks why about everything. Today I snapped: stop asking so many questions!",
+   "board": [
+    {
+     "text": "NO: \"Stop asking questions!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Her questions are how she learns. Give a short answer, then ask: what do you think?",
+   "board": [
+    {
+     "text": "YES: \"What do you think?\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 54,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Sometimes I just say, because I said so.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Because I said so\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 59,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Try: good question, let's find out together.",
+   "board": [
+    {
+     "text": "YES: \"Let's find out together\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "And when I don't know the answer?",
+   "board": [
+    {
+     "text": "NO: \"Don't be silly\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 68,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Say so. I don't know, let's look it up, is a great lesson.",
+   "board": [
+    {
+     "text": "YES: \"I don't know, let's look\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Curious children become confident learners.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Keep the questions coming",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 54,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What did your child ask you today? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "When Your Child Keeps Asking Why (Ages 3 to 5) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 3 to 5: answer \"why\" questions briefly and ask what they think, swap \"because I said so\" for \"let's find out together\", and say \"I don't know, let's look it up\" when you don't know. Curious children become confident learners.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #preschool #curiouskids #earlylearning #shorts"
+ }
+}

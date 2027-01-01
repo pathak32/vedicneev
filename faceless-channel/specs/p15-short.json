@@ -1,0 +1,167 @@
+{
+ "id": "vmv-p15-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 15,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 18 and up",
+ "hook": {
+  "big": "First salary?",
+  "line": "Teach money, don't control it",
+  "say": "For parents of children aged 18 and up."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 18 and up",
+  "big": "First salary?",
+  "line": "Teach money, don't control it"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Kabir got his first stipend. I took it and said I'll keep it safe for him.",
+   "board": [
+    {
+     "text": "NO: \"Give it to me\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 71,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Then he never learns. Help him make a simple plan for it instead.",
+   "board": [
+    {
+     "text": "YES: \"Let's make a plan\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 56,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "He wasted some on shoes. I lectured him for an hour.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"You wasted it!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 68,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Small mistakes now are cheap lessons.",
+   "board": [
+    {
+     "text": "YES: \"What would you change?\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Should I tell him what to save?",
+   "board": [
+    {
+     "text": "NO: \"Save all of it\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 68,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Suggest a rule: save some first, then spend.",
+   "board": [
+    {
+     "text": "YES: \"Save first, then spend\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Money habits built at twenty last a lifetime.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Save first, spend second",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 56,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What money tip will you share with your child? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Teaching Young Adults About Money: Guide, Don't Grab #shorts",
+  "madeForKids": false,
+  "description": "For parents of young adults 18 and up: help them plan their first pocket money or salary instead of taking it, treat small spending mistakes as cheap lessons, and suggest a simple rule: save some first, then spend.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #moneyhabits #youngadults #financialliteracy #shorts"
+ }
+}

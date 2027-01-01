@@ -1,0 +1,169 @@
+{
+ "id": "vmv-p18-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 18,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 11 to 14",
+ "hook": {
+  "big": "Too much help?",
+  "line": "Give a weekly job",
+  "say": "For parents of children aged 11 to 14."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 11-14",
+  "big": "Too much help?",
+  "line": "Give a weekly job"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "I make Leo's bed, pack his bag and clean his room. He's thirteen.",
+   "board": [
+    {
+     "text": "NO: \"I'll do it, you study\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Then he never learns to manage himself. Give him one fixed weekly job.",
+   "board": [
+    {
+     "text": "YES: \"This week's job is yours\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "He does it badly, so I redo it.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Let me fix it\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 71,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Let it be imperfect. Show once, then step back.",
+   "board": [
+    {
+     "text": "YES: \"I'll show you once\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 54,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "And I nag him every hour about it.",
+   "board": [
+    {
+     "text": "NO: \"Did you do it yet?\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 56,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Agree a day and time, then let him own it.",
+   "board": [
+    {
+     "text": "YES: \"Saturday by noon, your call\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Responsibility at home builds confidence at school.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Small jobs, big confidence",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 52,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Which job will your child own this week? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Stop Doing Everything for Your Child (Ages 11 to 14) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 11 to 14: give them one fixed weekly job, let it be imperfect after you show them once, and agree a day and time instead of nagging. Responsibility at home builds confidence at school.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #responsibility #teenagers #lifeskills #shorts"
+ }
+}

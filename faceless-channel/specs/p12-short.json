@@ -1,0 +1,169 @@
+{
+ "id": "vmv-p12-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 12,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Ms. Anita, teacher",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    30,
+    22,
+    20
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 6 to 10",
+ "hook": {
+  "big": "Maths at home",
+  "line": "No worksheets needed",
+  "say": "For parents of children aged 6 to 10."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 6-10",
+  "big": "Maths at home",
+  "line": "No worksheets needed"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "I make Leo write tables ten times every evening. He hates maths now.",
+   "board": [
+    {
+     "text": "NO: \"Write the tables again!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Drills with scolding kill interest. Use maths in real life instead.",
+   "board": [
+    {
+     "text": "YES: \"How much change do we get?\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "At the shop, I just pay and rush out.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"Hurry up, don't touch\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Let him add the prices and count the change.",
+   "board": [
+    {
+     "text": "YES: \"You be the cashier today\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "In the car he just looks at his phone.",
+   "board": [
+    {
+     "text": "NO: \"Sit quietly\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 80,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Play number games: add the car plates, spot even numbers.",
+   "board": [
+    {
+     "text": "YES: \"Add the numbers on that plate\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Ten minutes of fun maths beats an hour of tears.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Make maths a game",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Which game will you play this week? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Fun Maths at Home Without Worksheets (Ages 6 to 10) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 6 to 10: swap tables drills for real-life maths, let them add prices and count change at the shop, and play number games with car plates. Ten minutes of fun maths beats an hour of tears.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #mathsforkids #mentalmath #kidslearning #shorts"
+ }
+}

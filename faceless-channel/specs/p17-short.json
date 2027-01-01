@@ -1,0 +1,167 @@
+{
+ "id": "vmv-p17-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 17,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Dad",
+   "color": "green",
+   "hair": [
+    30,
+    24,
+    20
+   ],
+   "skin": [
+    198,
+    140,
+    96
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 15 to 18",
+ "hook": {
+  "big": "Teen hid their marks?",
+  "line": "Make the truth safe",
+  "say": "For parents of children aged 15 to 18."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 15-18",
+  "big": "Teen hid their marks?",
+  "line": "Make the truth safe"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Sara hid her report card for a week. When I found it, I grounded her for a month.",
+   "board": [
+    {
+     "text": "NO: \"You're grounded for a month!\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "If the truth brings a big punishment, hiding feels safer. Stay calm when she tells you.",
+   "board": [
+    {
+     "text": "YES: \"Thank you for telling me\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I said I can't trust you anymore.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"I can't trust you\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 59,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Separate the lie from the marks. Talk about both calmly.",
+   "board": [
+    {
+     "text": "YES: \"Let's talk about both\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Then what do we do about the marks?",
+   "board": [
+    {
+     "text": "NO: \"You've ruined everything\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Make a small plan together for next time.",
+   "board": [
+    {
+     "text": "YES: \"What's your plan next time?\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Children hide less when the truth is safe to say.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Make honesty safe",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "What will you say if it happens again? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "When Your Teen Hides Bad Marks (Ages 15 to 18) #shorts",
+  "madeForKids": false,
+  "description": "For teenagers aged 15 to 18: stay calm and thank them when they tell you the truth, talk about the hiding and the marks separately, and make a small plan together for next time. Children hide less when the truth is safe to say.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #teenagers #honesty #examresults #shorts"
+ }
+}

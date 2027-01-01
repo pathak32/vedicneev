@@ -1,0 +1,168 @@
+{
+ "id": "vmv-p14-short",
+ "type": "story",
+ "slot": "parenting",
+ "series": "parenting",
+ "day": 14,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "music": "04-reggaeton-groove.mp3",
+ "musicvol": 0.7,
+ "people": {
+  "A": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Mr. Rao, teacher",
+   "color": "orange",
+   "hair": [
+    40,
+    40,
+    40
+   ],
+   "skin": [
+    180,
+    120,
+    80
+   ],
+   "glasses": true
+  }
+ },
+ "header": "Parenting: ages 11 to 14",
+ "hook": {
+  "big": "Worried about friends?",
+  "line": "Don't push them away",
+  "say": "For parents of children aged 11 to 14."
+ },
+ "thumb": {
+  "top": "PARENTING  |  AGES 11-14",
+  "big": "Worried about friends?",
+  "line": "Don't push them away"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "I don't like Maya's new friends. I told her they're a bad influence.",
+   "board": [
+    {
+     "text": "NO: \"Your friends are bad\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Criticising her friends makes her defend them. Invite them home and get to know them.",
+   "board": [
+    {
+     "text": "YES: \"Invite them home\"",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 59,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "I check her phone when she's asleep.",
+   "clear": true,
+   "board": [
+    {
+     "text": "NO: \"I read your messages\"",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 52,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Agree openly on what you'll check and why.",
+   "board": [
+    {
+     "text": "YES: \"Let's agree what I check\"",
+     "x": 0.5,
+     "y": 0.42000000000000004,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "When she comes home late, I start shouting.",
+   "board": [
+    {
+     "text": "NO: \"Where were you?!\"",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 61,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Stay calm first, then ask what happened.",
+   "board": [
+    {
+     "text": "YES: \"I'm glad you're home\"",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 52,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "A child who feels heard comes to you first.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Stay the safe person",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 68,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Which one will you try this week? Comment below, and follow for a parenting tip every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "Which will you try?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "orange"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Worried About Your Child's Friends? (Ages 11 to 14) #shorts",
+  "madeForKids": false,
+  "description": "For children aged 11 to 14: invite their friends home instead of criticising them, agree openly what you'll check on their phone and why, and stay calm first when they're late. A child who feels heard comes to you first.\n\nMore help for parents: https://vedicmindai.in/blog\nPractise maths free: https://vedicmindai.in\nSubscribe for a parenting tip every day: {SUBSCRIBE}\n\n#parenting #teenagers #peerpressure #parentingtips #shorts"
+ }
+}
