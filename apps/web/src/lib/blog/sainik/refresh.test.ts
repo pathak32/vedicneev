@@ -30,8 +30,8 @@ const OLD = { title: "Old title", excerpt: "Old excerpt", content: "Old body" };
 const first = SAINIK_QUEUE.find((item) => item.order === 1)!;
 
 describe("refresh of live Sainik posts", () => {
-  it("lists the five posts that went live on 31 Dec 2026, in English and Hindi", () => {
-    const live = SAINIK_QUEUE.filter((item) => item.order <= 5).flatMap((item) => [item.slug, hindiSlugFor(item.slug)]);
+  it("lists the ten posts that went live on 31 Dec 2026 and 1 Jan 2027, in English and Hindi", () => {
+    const live = SAINIK_QUEUE.filter((item) => item.order <= 10).flatMap((item) => [item.slug, hindiSlugFor(item.slug)]);
     expect(Object.keys(SAINIK_LIVE_REFRESH).sort()).toEqual(live.sort());
   });
 
