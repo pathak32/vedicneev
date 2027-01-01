@@ -1,0 +1,101 @@
+{
+ "id": "vmv-d13-short",
+ "type": "concept",
+ "day": 13,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "95² in 2 seconds",
+ "thumb": {
+  "big": "95²",
+  "line": "= 9025  in 2 seconds"
+ },
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.8,
+ "lines": [
+  {
+   "say": "What is 95 squared? You can do it in two seconds.",
+   "board": [
+    {
+     "text": "95² = ?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 160,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Take the part before the 5. That is 9.",
+   "clear": true,
+   "board": [
+    {
+     "text": "9 | 5",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 130,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply it by the next number: 9 times 10 is 90.",
+   "board": [
+    {
+     "text": "9 × 10 = 90",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 110,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Then always write 25 at the end.",
+   "board": [
+    {
+     "text": "… 25",
+     "x": 0.5,
+     "y": 0.68,
+     "size": 120,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "So 95 squared is 9,025.",
+   "clear": true,
+   "board": [
+    {
+     "text": "9025 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Your turn: 145². Drop your answer below.",
+   "board": [
+    {
+     "text": "145²",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 100,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Square 95 in 2 Seconds (No Calculator) #shorts",
+  "description": "Any number ending in 5: multiply the front by the next number, then write 25.\n\nOne new maths shortcut every day on Vedic Maths Visuals. Practise more tricks free at https://vedicmindai.in\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+  "madeForKids": false
+ }
+}

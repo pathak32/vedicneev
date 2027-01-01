@@ -1,0 +1,95 @@
+{
+ "id": "vmv-d26-short",
+ "type": "concept",
+ "day": 26,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Check any answer in 5 s",
+ "thumb": {
+  "big": "97 × 96 = 9312?",
+  "line": "Check it in 5 seconds"
+ },
+ "music": "01-pop-bounce.mp3",
+ "musicvol": 0.8,
+ "lines": [
+  {
+   "say": "Is 97 times 96 really 9,312? Check it in five seconds.",
+   "board": [
+    {
+     "text": "97 × 96 = 9312?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Add the digits of 97 until one digit is left: 7. Do the same for 96: 6.",
+   "clear": true,
+   "board": [
+    {
+     "text": "97 → 7",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 110,
+     "color": "ink",
+     "w": "Black"
+    },
+    {
+     "text": "96 → 6",
+     "x": 0.5,
+     "y": 0.4,
+     "size": 110,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply those: 7 times 6, then reduce again. You get 6.",
+   "board": [
+    {
+     "text": "7 × 6 → 6",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 110,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Now the answer: the digits of 9,312 also reduce to 6. They match, so it passes.",
+   "board": [
+    {
+     "text": "9312 → 6 ✓",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 110,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Use digit sums on this one: Is 67 × 89 = 5,963? Answer below, and follow for more.",
+   "board": [
+    {
+     "text": "67 × 89 = 5,963?",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 100,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Check Any Multiplication in 5 Seconds (97 × 96) #shorts",
+  "description": "Digit sums: if the digit sums don't match, the answer is wrong. (A match means it's very likely right.)\n\nOne new maths shortcut every day on Vedic Maths Visuals. Practise more tricks free at https://vedicmindai.in\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+  "madeForKids": false
+ }
+}

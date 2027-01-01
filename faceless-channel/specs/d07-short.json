@@ -1,0 +1,109 @@
+{
+ "id": "vmv-d07-short",
+ "type": "concept",
+ "day": 7,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "102 × 109 in 3 seconds",
+ "thumb": {
+  "big": "102 × 109",
+  "line": "= 11118  in 3 seconds"
+ },
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "lines": [
+  {
+   "say": "Can you do 102 times 109 in your head? Watch this.",
+   "board": [
+    {
+     "text": "102 × 109",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 150,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "102 is 2 over 100. 109 is 9 over.",
+   "clear": true,
+   "board": [
+    {
+     "text": "102   +2",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    },
+    {
+     "text": "109   +9",
+     "x": 0.5,
+     "y": 0.4,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Cross add: 102 plus 9 is 111.",
+   "board": [
+    {
+     "text": "111",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 130,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply the extras: 2 times 9 is 18.",
+   "board": [
+    {
+     "text": "18",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 130,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Put them together: 11,118.",
+   "clear": true,
+   "board": [
+    {
+     "text": "11118 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Can you do 99 × 93 the same way? Tell me in the comments.",
+   "board": [
+    {
+     "text": "99 × 93",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 100,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "102 × 109 in 3 Seconds (No Calculator) #shorts",
+  "description": "Numbers just above 100: cross add, then multiply the extras.\n\nOne new maths shortcut every day on Vedic Maths Visuals. Practise more tricks free at https://vedicmindai.in\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+  "madeForKids": false
+ }
+}

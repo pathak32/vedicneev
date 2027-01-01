@@ -1,0 +1,95 @@
+{
+ "id": "vmv-d22-short",
+ "type": "concept",
+ "day": 22,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Check any answer in 5 s",
+ "thumb": {
+  "big": "47 × 38 = 1786?",
+  "line": "Check it in 5 seconds"
+ },
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "lines": [
+  {
+   "say": "Is 47 times 38 really 1,786? Check it in five seconds.",
+   "board": [
+    {
+     "text": "47 × 38 = 1786?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Add the digits of 47 until one digit is left: 2. Do the same for 38: 2.",
+   "clear": true,
+   "board": [
+    {
+     "text": "47 → 2",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 110,
+     "color": "ink",
+     "w": "Black"
+    },
+    {
+     "text": "38 → 2",
+     "x": 0.5,
+     "y": 0.4,
+     "size": 110,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply those: 2 times 2, then reduce again. You get 4.",
+   "board": [
+    {
+     "text": "2 × 2 → 4",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 110,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Now the answer: the digits of 1,786 also reduce to 4. They match, so it passes.",
+   "board": [
+    {
+     "text": "1786 → 4 ✓",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 110,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Use digit sums on this one: Is 56 × 78 = 4,368? Answer below, and follow for more.",
+   "board": [
+    {
+     "text": "56 × 78 = 4,368?",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 100,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Check Any Multiplication in 5 Seconds (47 × 38) #shorts",
+  "description": "Digit sums: if the digit sums don't match, the answer is wrong. (A match means it's very likely right.)\n\nOne new maths shortcut every day on Vedic Maths Visuals. Practise more tricks free at https://vedicmindai.in\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+  "madeForKids": false
+ }
+}

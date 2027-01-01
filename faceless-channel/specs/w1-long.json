@@ -1,0 +1,275 @@
+{
+ "id": "vmv-w1-long",
+ "type": "concept",
+ "day": 7,
+ "format": "long",
+ "tag": "Vedic Maths Visuals",
+ "thumb": {
+  "big": "97 × 96",
+  "line": "= 9312  in 3 seconds"
+ },
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.7,
+ "lines": [
+  {
+   "say": "Three examples, one rule. Numbers just under 100: cross subtract, then multiply the shortfalls.",
+   "dur": 6,
+   "board": [
+    {
+     "text": "Numbers just under 100",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 90,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Can you do 97 times 96 in your head? Watch this.",
+   "board": [
+    {
+     "text": "97 × 96",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 150,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "97 is 3 short of 100. 96 is 4 short.",
+   "clear": true,
+   "board": [
+    {
+     "text": "97   −3",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    },
+    {
+     "text": "96   −4",
+     "x": 0.5,
+     "y": 0.4,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Cross subtract: 97 minus 4 is 93.",
+   "board": [
+    {
+     "text": "93",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 130,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply the shortfalls: 3 times 4 is 12.",
+   "board": [
+    {
+     "text": "12",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 130,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Put them together: 9,312.",
+   "clear": true,
+   "board": [
+    {
+     "text": "9312 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Next one. Can you do 98 times 94 in your head? Watch this.",
+   "board": [
+    {
+     "text": "98 × 94",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 150,
+     "color": "ink",
+     "w": "Black"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "say": "98 is 2 short of 100. 94 is 6 short.",
+   "clear": true,
+   "board": [
+    {
+     "text": "98   −2",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    },
+    {
+     "text": "94   −6",
+     "x": 0.5,
+     "y": 0.4,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Cross subtract: 98 minus 6 is 92.",
+   "board": [
+    {
+     "text": "92",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 130,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply the shortfalls: 2 times 6 is 12.",
+   "board": [
+    {
+     "text": "12",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 130,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Put them together: 9,212.",
+   "clear": true,
+   "board": [
+    {
+     "text": "9212 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Last one. Can you do 99 times 97 in your head? Watch this.",
+   "board": [
+    {
+     "text": "99 × 97",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 150,
+     "color": "ink",
+     "w": "Black"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "say": "99 is 1 short of 100. 97 is 3 short.",
+   "clear": true,
+   "board": [
+    {
+     "text": "99   −1",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    },
+    {
+     "text": "97   −3",
+     "x": 0.5,
+     "y": 0.4,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Cross subtract: 99 minus 3 is 96.",
+   "board": [
+    {
+     "text": "96",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 130,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply the shortfalls: 1 times 3 is 3. Write it as zero 3.",
+   "board": [
+    {
+     "text": "03",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 130,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Put them together: 9,603.",
+   "clear": true,
+   "board": [
+    {
+     "text": "9603 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Your turn: 93 × 98. Pause the video, write your answer in the comments, and subscribe for a new shortcut every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "93 × 98",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 140,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "97 × 96 in 3 Seconds | 3 Examples (No Calculator)",
+  "description": "Numbers just under 100: cross subtract, then multiply the shortfalls.\n\nOne new maths shortcut every day on Vedic Maths Visuals. Practise more tricks free at https://vedicmindai.in\n\n#vedicmaths #mentalmath #mathtricks",
+  "madeForKids": false
+ }
+}

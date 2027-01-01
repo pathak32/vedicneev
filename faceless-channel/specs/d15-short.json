@@ -1,0 +1,88 @@
+{
+ "id": "vmv-d15-short",
+ "type": "concept",
+ "day": 15,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "45 × 11 instantly",
+ "thumb": {
+  "big": "45 × 11",
+  "line": "= 495  instantly"
+ },
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.8,
+ "lines": [
+  {
+   "say": "45 times 11. No calculator needed.",
+   "board": [
+    {
+     "text": "45 × 11",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 160,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Split the 45: 4 on the left, 5 on the right.",
+   "clear": true,
+   "board": [
+    {
+     "text": "4  _  5",
+     "x": 0.5,
+     "y": 0.25,
+     "size": 130,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Add the two digits: 4 plus 5 is 9. Put it in the middle.",
+   "board": [
+    {
+     "text": "4  9  5",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 130,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "So 45 times 11 is 495.",
+   "clear": true,
+   "board": [
+    {
+     "text": "495 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Can you do 57 × 11 the same way? Tell me in the comments.",
+   "board": [
+    {
+     "text": "57 × 11",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 100,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "45 × 11 Instantly (Mental Maths Trick) #shorts",
+  "description": "Times 11: split the digits and put their sum in the middle, carrying when it's 10 or more.\n\nOne new maths shortcut every day on Vedic Maths Visuals. Practise more tricks free at https://vedicmindai.in\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+  "madeForKids": false
+ }
+}

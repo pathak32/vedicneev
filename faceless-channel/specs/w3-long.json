@@ -1,0 +1,212 @@
+{
+ "id": "vmv-w3-long",
+ "type": "concept",
+ "day": 21,
+ "format": "long",
+ "tag": "Vedic Maths Visuals",
+ "thumb": {
+  "big": "45 × 11",
+  "line": "= 495  instantly"
+ },
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.7,
+ "lines": [
+  {
+   "say": "Three examples, one rule. Times 11: split the digits and put their sum in the middle, carrying when it's 10 or more.",
+   "dur": 6,
+   "board": [
+    {
+     "text": "Times 11",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 90,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "45 times 11. No calculator needed.",
+   "board": [
+    {
+     "text": "45 × 11",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 160,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Split the 45: 4 on the left, 5 on the right.",
+   "clear": true,
+   "board": [
+    {
+     "text": "4  _  5",
+     "x": 0.5,
+     "y": 0.25,
+     "size": 130,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Add the two digits: 4 plus 5 is 9. Put it in the middle.",
+   "board": [
+    {
+     "text": "4  9  5",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 130,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "So 45 times 11 is 495.",
+   "clear": true,
+   "board": [
+    {
+     "text": "495 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Next one. 68 times 11. No calculator needed.",
+   "board": [
+    {
+     "text": "68 × 11",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 160,
+     "color": "ink",
+     "w": "Black"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "say": "Split the 68: 6 on the left, 8 on the right.",
+   "clear": true,
+   "board": [
+    {
+     "text": "6  _  8",
+     "x": 0.5,
+     "y": 0.25,
+     "size": 130,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Add the digits: 6 plus 8 is 14. Too big, so keep 4 in the middle and carry 1 to the 6.",
+   "board": [
+    {
+     "text": "7  4  8",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 130,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "So 68 times 11 is 748.",
+   "clear": true,
+   "board": [
+    {
+     "text": "748 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Last one. 89 times 11. No calculator needed.",
+   "board": [
+    {
+     "text": "89 × 11",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 160,
+     "color": "ink",
+     "w": "Black"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "say": "Split the 89: 8 on the left, 9 on the right.",
+   "clear": true,
+   "board": [
+    {
+     "text": "8  _  9",
+     "x": 0.5,
+     "y": 0.25,
+     "size": 130,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Add the digits: 8 plus 9 is 17. Too big, so keep 7 in the middle and carry 1 to the 8.",
+   "board": [
+    {
+     "text": "9  7  9",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 130,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "So 89 times 11 is 979.",
+   "clear": true,
+   "board": [
+    {
+     "text": "979 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Your turn: 63 × 11. Pause the video, write your answer in the comments, and subscribe for a new shortcut every day.",
+   "clear": true,
+   "board": [
+    {
+     "text": "63 × 11",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 140,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "45 × 11 Instantly | 3 Examples (Mental Maths Trick)",
+  "description": "Times 11: split the digits and put their sum in the middle, carrying when it's 10 or more.\n\nOne new maths shortcut every day on Vedic Maths Visuals. Practise more tricks free at https://vedicmindai.in\n\n#vedicmaths #mentalmath #mathtricks",
+  "madeForKids": false
+ }
+}

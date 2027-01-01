@@ -1,0 +1,101 @@
+{
+ "id": "vmv-d12-short",
+ "type": "concept",
+ "day": 12,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "45² in 2 seconds",
+ "thumb": {
+  "big": "45²",
+  "line": "= 2025  in 2 seconds"
+ },
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "lines": [
+  {
+   "say": "What is 45 squared? You can do it in two seconds.",
+   "board": [
+    {
+     "text": "45² = ?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 160,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Take the part before the 5. That is 4.",
+   "clear": true,
+   "board": [
+    {
+     "text": "4 | 5",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 130,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply it by the next number: 4 times 5 is 20.",
+   "board": [
+    {
+     "text": "4 × 5 = 20",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 110,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Then always write 25 at the end.",
+   "board": [
+    {
+     "text": "… 25",
+     "x": 0.5,
+     "y": 0.68,
+     "size": 120,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "So 45 squared is 2,025.",
+   "clear": true,
+   "board": [
+    {
+     "text": "2025 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Try 135² yourself. Answer in the comments, and follow for a new shortcut every day.",
+   "board": [
+    {
+     "text": "135²",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 100,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Square 45 in 2 Seconds (No Calculator) #shorts",
+  "description": "Any number ending in 5: multiply the front by the next number, then write 25.\n\nOne new maths shortcut every day on Vedic Maths Visuals. Practise more tricks free at https://vedicmindai.in\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+  "madeForKids": false
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "id": "vmv-d02-short",
+ "type": "concept",
+ "day": 2,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "104 × 107 in 3 seconds",
+ "thumb": {
+  "big": "104 × 107",
+  "line": "= 11128  in 3 seconds"
+ },
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "lines": [
+  {
+   "say": "Can you do 104 times 107 in your head? Watch this.",
+   "board": [
+    {
+     "text": "104 × 107",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 150,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "104 is 4 over 100. 107 is 7 over.",
+   "clear": true,
+   "board": [
+    {
+     "text": "104   +4",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    },
+    {
+     "text": "107   +7",
+     "x": 0.5,
+     "y": 0.4,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Cross add: 104 plus 7 is 111.",
+   "board": [
+    {
+     "text": "111",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 130,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply the extras: 4 times 7 is 28.",
+   "board": [
+    {
+     "text": "28",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 130,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Put them together: 11,128.",
+   "clear": true,
+   "board": [
+    {
+     "text": "11128 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Now you try 103 × 108. Comment your answer, and follow for tomorrow's trick.",
+   "board": [
+    {
+     "text": "103 × 108",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 100,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "104 × 107 in 3 Seconds (No Calculator) #shorts",
+  "description": "Numbers just above 100: cross add, then multiply the extras.\n\nOne new maths shortcut every day on Vedic Maths Visuals. Practise more tricks free at https://vedicmindai.in\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+  "madeForKids": false
+ }
+}

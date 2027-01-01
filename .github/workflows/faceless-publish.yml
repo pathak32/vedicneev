@@ -1,0 +1,49 @@
+name: Faceless channel - post to YouTube
+
+# Posts one approved, due video from faceless-channel/queue.json to the
+# Vedic Maths Visuals YouTube channel, using YOUTUBE_CLIENT_ID,
+# YOUTUBE_CLIENT_SECRET and YOUTUBE_VMV_REFRESH_TOKEN. Before uploading it
+# checks that the signed-in channel is the one named in
+# faceless-channel/channel.json. Each attempt is committed first, so nothing
+# posts twice. Its commits touch only faceless-channel/ (no Vercel build).
+#
+# The timer stays off until Hitesh says yes to the first video and its
+# captions. To turn it on, remove the # in front of the schedule lines.
+on:
+  # schedule:
+  #   # 5:30 PM India time (12:00 UTC), with retries, as GitHub drops some timer runs.
+  #   - cron: "4-59/15 12,13 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = show what would post; check = sign in and name the channel, post nothing; publish = post one approved, due video"
+        type: choice
+        options: [dry, check, publish]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: faceless-channel
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Post (or check)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_VMV_REFRESH_TOKEN: ${{ secrets.YOUTUBE_VMV_REFRESH_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          node scripts/faceless/publish.mjs "${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}"
