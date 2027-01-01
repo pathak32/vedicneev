@@ -30,7 +30,7 @@ export function postFingerprint(post: { title: string; excerpt: string; content:
   return `${hash.toString(16).padStart(8, "0")}-${text.length}`;
 }
 
-/** Live slug -> fingerprint of the version first published (from the queue live on 31 Dec 2026). */
+/** Live slug -> fingerprint of the version first published (posts 1-5 went live on 31 Dec 2026, posts 6-10 on 1 Jan 2027, from the queue live then). */
 export const SAINIK_LIVE_REFRESH: Record<string, string> = {
   "aissee-2027-class-6-30-day-new-year-plan": "cad75912-6348",
   "aissee-2027-class-6-30-day-new-year-plan-hi": "5d41078c-6529",
@@ -42,6 +42,16 @@ export const SAINIK_LIVE_REFRESH: Record<string, string> = {
   "aissee-2027-class-9-paper-on-one-page-hi": "0b081230-6375",
   "aissee-25-percent-rule-section-pass-mark": "0e3d4eea-6546",
   "aissee-25-percent-rule-section-pass-mark-hi": "c359e7cc-6779",
+  "aissee-no-negative-marking-no-empty-bubble": "c52268b9-5721",
+  "aissee-no-negative-marking-no-empty-bubble-hi": "e59ac7e1-5733",
+  "aissee-class-6-72-seconds-time-planning": "320dfdd9-6186",
+  "aissee-class-6-72-seconds-time-planning-hi": "09cda040-6325",
+  "aissee-class-9-180-minutes-five-sections-plan": "a3862d02-6158",
+  "aissee-class-9-180-minutes-five-sections-plan-hi": "0d71c3ac-6163",
+  "aissee-2027-last-7-days-revision-plan": "b2276cbf-6366",
+  "aissee-2027-last-7-days-revision-plan-hi": "1f961f5f-6642",
+  "aissee-2027-admit-card-city-slip-checklist": "b84bf3c0-6366",
+  "aissee-2027-admit-card-city-slip-checklist-hi": "dea34b3a-6311",
 };
 
 export interface RefreshDb {
