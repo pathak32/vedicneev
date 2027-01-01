@@ -41,9 +41,23 @@ export const LINKEDIN_FIRST_LINE_MAX = 45;
 export const LINKEDIN_COMMENT_MAX = 1250; // LinkedIn's limit for comment text.
 const SITE = "vedicmindai.in";
 
+// A blog photo post links one Vedic Neev blog page, so its LinkedIn first line
+// carries that full https link (the feed shows about 140 characters).
+export const PHOTO_FIRST_LINE_MAX = 160;
+const PHOTO_LINK_SITES = ["https://www.vedicneev.com/", "https://vedicmindai.in"];
+
 /** Why a LinkedIn caption or first comment can't be posted, or null if both are fine. */
 export function linkedinProblem(entry) {
   const caption = entry.captions?.linkedin ?? "";
+  if (entry.type === "photo") {
+    const firstLine = caption.split("\n")[0].trim();
+    const length = [...firstLine].length;
+    if (!PHOTO_LINK_SITES.some((site) => firstLine.includes(site))) return "the caption's first line must include the blog's https link";
+    if (length > PHOTO_FIRST_LINE_MAX) return `the caption's first line is ${length} characters; keep it to ${PHOTO_FIRST_LINE_MAX}`;
+    const comment = entry.firstComment?.linkedin;
+    if (comment !== undefined && (typeof comment !== "string" || comment.trim() === "" || [...comment].length > LINKEDIN_COMMENT_MAX)) return `firstComment.linkedin must be 1 to ${LINKEDIN_COMMENT_MAX} characters`;
+    return null;
+  }
   const firstLine = caption.split("\n")[0].trim();
   const length = [...firstLine].length;
   if (!firstLine.includes(SITE)) return `the caption's first line must include ${SITE}`;
@@ -105,8 +119,24 @@ export function coverProblem(entry) {
 // Besides videos, the queue can hold two other kinds of post (entry.type):
 //   "carousel": 2 to 10 .jpg slides in `images`, posted to Instagram and Facebook.
 //   "text": a text-only post, posted to Facebook and LinkedIn.
+//   "photo": one .jpg in `image` (a blog tip card), posted to Instagram,
+//     Facebook and LinkedIn. Its `checkLinks` (https addresses on the two
+//     sites) must all open just before each post, or that post is held.
 // An entry with no type is a video.
-export const POST_TYPES = { video: PLATFORMS, carousel: ["instagram", "facebook"], text: ["facebook", "linkedin"] };
+export const POST_TYPES = { video: PLATFORMS, carousel: ["instagram", "facebook"], text: ["facebook", "linkedin"], photo: ["instagram", "facebook", "linkedin"] };
+export const CHECK_LINK_HOSTS = ["www.vedicneev.com", "vedicneev.com", "www.vedicmindai.in", "vedicmindai.in"];
+
+/** Why an entry's checkLinks can't be used, or null if they are fine or absent. */
+export function checkLinksProblem(entry) {
+  if (entry.checkLinks === undefined) return null;
+  if (!Array.isArray(entry.checkLinks) || entry.checkLinks.length > 5) return "checkLinks must list at most 5 links";
+  for (const link of entry.checkLinks) {
+    let url;
+    try { url = new URL(link); } catch { return `checkLinks has a bad address: ${link}`; }
+    if (url.protocol !== "https:" || !CHECK_LINK_HOSTS.includes(url.hostname)) return `checkLinks may only hold https links on vedicneev.com or vedicmindai.in: ${link}`;
+  }
+  return null;
+}
 export const CAROUSEL_MIN = 2;
 export const CAROUSEL_MAX = 10; // Instagram's limit.
 
@@ -124,6 +154,12 @@ export function postProblem(entry, platform) {
     const { images } = entry;
     if (!Array.isArray(images) || images.length < CAROUSEL_MIN || images.length > CAROUSEL_MAX) return `images must list ${CAROUSEL_MIN} to ${CAROUSEL_MAX} slides`;
     if (!images.every(isQueueCoverPath)) return "every carousel slide must be a .jpg under daily-videos/";
+  }
+  if (type === "photo") {
+    if (!isQueueCoverPath(entry.image)) return "image must be a .jpg under daily-videos/";
+    const problem = checkLinksProblem(entry);
+    if (problem) return problem;
+    if (entry.linkedinAs !== undefined && entry.linkedinAs !== "text") return 'linkedinAs may only be "text"';
   }
   return captionProblem(entry, platform);
 }
