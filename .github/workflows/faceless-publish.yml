@@ -13,6 +13,13 @@ on:
   # schedule:
   #   # 5:30 PM India time (12:00 UTC), with retries, as GitHub drops some timer runs.
   #   - cron: "4-59/15 12,13 * * *"
+  # A pull request that changes this channel's files runs "check" only: it
+  # signs in and names the channel, and never posts.
+  pull_request:
+    paths:
+      - "faceless-channel/**"
+      - "scripts/faceless/**"
+      - ".github/workflows/faceless-publish.yml"
   workflow_dispatch:
     inputs:
       mode:
@@ -46,4 +53,4 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          node scripts/faceless/publish.mjs "${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}"
+          node scripts/faceless/publish.mjs "${{ github.event_name == 'schedule' && 'publish' || github.event_name == 'pull_request' && 'check' || inputs.mode }}"

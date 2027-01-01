@@ -74,12 +74,16 @@ if (mode === "dry") process.exit(0);
 const missing = SECRETS.filter((name) => !process.env[name]);
 if (missing.length) {
   console.log(`not set up yet: missing secret(s) ${missing.join(", ")}. Nothing posted.`);
+  if (process.env.GITHUB_ACTIONS) console.log(`::warning title=Secrets missing::${missing.join(", ")}`);
   process.exit(mode === "check" ? 1 : 0);
 }
 
 const channel = await signedInChannel();
 const rightChannel = channel === CHANNEL.name;
-console.log(`signed in to YouTube channel: "${channel}"${rightChannel ? " (matches)" : ` - does NOT match "${CHANNEL.name}" in faceless-channel/channel.json`}`);
+const line = `signed in to YouTube channel: "${channel}"${rightChannel ? " (matches)" : ` - does NOT match "${CHANNEL.name}" in faceless-channel/channel.json`}`;
+console.log(line);
+// In GitHub Actions, also show it as a note on the run, so it can be read without the log.
+if (process.env.GITHUB_ACTIONS) console.log(`::${rightChannel ? "notice" : "error"} title=YouTube channel::${line}`);
 if (mode === "check") process.exit(rightChannel ? 0 : 1);
 
 if (!rightChannel) throw new Error("not posting: the token belongs to another channel (or the name in channel.json is spelt differently)");
