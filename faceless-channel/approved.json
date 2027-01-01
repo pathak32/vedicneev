@@ -91,16 +91,7 @@
     "vmv-a18-short",
     "vmv-a19-short",
     "vmv-a20-short",
-    "vmv-a21-short"
-  ],
-  "to_check": [
-    "vmv-a22-short",
-    "vmv-a23-short",
-    "vmv-a24-short",
-    "vmv-a25-short",
-    "vmv-a26-short",
-    "vmv-a27-short",
-    "vmv-a28-short",
+    "vmv-a21-short",
     "vmv-d22-short",
     "vmv-d23-short",
     "vmv-d24-short",
@@ -115,6 +106,15 @@
     "vmv-r26-short",
     "vmv-r27-short",
     "vmv-r28-short",
+    "vmv-a22-short",
+    "vmv-a23-short",
+    "vmv-a24-short",
+    "vmv-a25-short",
+    "vmv-a26-short",
+    "vmv-a27-short",
+    "vmv-a28-short"
+  ],
+  "to_check": [
     "vmv-w2-long",
     "vmv-w3-long",
     "vmv-w4-long"
