@@ -1,6 +1,8 @@
 {
  "id": "vmv-d22-short",
  "type": "concept",
+ "style": "pop",
+ "slot": "trick",
  "day": 22,
  "format": "short",
  "tag": "Vedic Maths Visuals",
@@ -8,6 +10,11 @@
  "thumb": {
   "big": "47 × 38 = 1786?",
   "line": "Check it in 5 seconds"
+ },
+ "hook": {
+  "big": "47 × 38 = 1786?",
+  "line": "Check it in 5 seconds?!",
+  "say": "No calculator. Can you do this in your head?"
  },
  "music": "02-desi-dhol.mp3",
  "musicvol": 0.8,
@@ -74,12 +81,29 @@
    ]
   },
   {
-   "say": "Use digit sums on this one: Is 56 × 78 = 4,368? Answer below, and follow for more.",
+   "say": "Yesterday's answer: 88 × 25 = 2,200. Today's challenge: is 56 × 78 = 4,368? Right or wrong? Comment your answer!",
+   "clear": true,
    "board": [
+    {
+     "text": "Today's challenge",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "Yesterday: 88 × 25 = 2,200",
+     "x": 0.5,
+     "y": 0.14,
+     "size": 56,
+     "color": "green",
+     "w": "Bold"
+    },
     {
      "text": "56 × 78 = 4,368?",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.74,
      "size": 100,
      "color": "orange",
      "w": "Black"

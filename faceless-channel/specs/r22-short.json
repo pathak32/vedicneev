@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r22-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 22,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.8,
+ "question": "Find the missing number.",
+ "show": "2, 5, 10, 17, ?, 37",
+ "options": [
+  "24",
+  "25",
+  "27",
+  "26"
+ ],
+ "answer": 3,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "2, 5, 10, 17, ?, 37",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "2, 5, 10, 17, ?, 37",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "Each number is a square plus 1: 1+1, 4+1, 9+1, 16+1.",
+   "board": [
+    {
+     "text": "Squares plus 1",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "So the missing one is 25 plus 1, which is 26.",
+   "board": [
+    {
+     "text": "5² + 1 = 26",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 39. Today's challenge: 2, 6, 18, 54, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Find the Missing Number: 2, 5, 10, 17, ?, 37 #shorts",
+  "madeForKids": false,
+  "description": "Each number is a square plus 1, so the missing one is 5² + 1 = 26.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

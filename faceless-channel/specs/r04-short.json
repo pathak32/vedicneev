@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r04-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 4,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "question": "What number comes next in this series?",
+ "show": "5, 6, 8, 11, 15, ?",
+ "options": [
+  "19",
+  "20",
+  "21",
+  "18"
+ ],
+ "answer": 1,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "5, 6, 8, 11, 15, ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "5, 6, 8, 11, 15, ?",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "The gaps are 1, 2, 3, 4.",
+   "board": [
+    {
+     "text": "+1  +2  +3  +4",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "So the next gap is 5. 15 plus 5 is 20.",
+   "board": [
+    {
+     "text": "15 + 5 = 20",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 27. Today's challenge: 13, 15, 19, 25, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Can You Find the Next Number? 5, 6, 8, 11, 15, ? #shorts",
+  "madeForKids": false,
+  "description": "The gaps grow 1, 2, 3, 4, so the next is 5. So the answer is 20.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

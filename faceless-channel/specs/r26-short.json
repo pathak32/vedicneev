@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r26-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 26,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "04-reggaeton-groove.mp3",
+ "musicvol": 0.8,
+ "question": "In 5 years, Sam will be twice as old as 5 years ago. How old is Sam now?",
+ "show": "Age + 5 = 2 × (Age − 5)",
+ "options": [
+  "10",
+  "20",
+  "25",
+  "15"
+ ],
+ "answer": 3,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "Age + 5 = 2 × (Age − 5)",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "Age + 5 = 2 × (Age − 5)",
+  "line": "Can you solve it?",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "Write it as: x plus 5 equals 2 times x minus 5, which is 2x minus 10.",
+   "board": [
+    {
+     "text": "x + 5 = 2x − 10",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "So x is 15. Check: 20 is twice 10.",
+   "board": [
+    {
+     "text": "x = 15 ✓",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 59. Today's challenge: 3, 9, 27, 81, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Age Puzzle: Twice as Old as 5 Years Ago? #shorts",
+  "madeForKids": false,
+  "description": "x + 5 = 2(x − 5) gives x = 15. In 5 years Sam is 20, twice 10.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

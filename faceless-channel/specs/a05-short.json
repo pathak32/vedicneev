@@ -1,0 +1,146 @@
+{
+ "id": "vmv-a05-short",
+ "type": "story",
+ "slot": "aptitude",
+ "day": 5,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Up 10%, down 10% = ?",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "people": {
+  "A": {
+   "name": "Aarav",
+   "color": "orange",
+   "hair": [
+    30,
+    22,
+    20
+   ]
+  },
+  "B": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "glasses": true
+  }
+ },
+ "hook": {
+  "big": "+10% then −10%",
+  "line": "Same price? No!",
+  "say": "This catches almost everyone."
+ },
+ "thumb": {
+  "top": "APTITUDE",
+  "big": "+10% then −10%",
+  "line": "Same price? No!"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "The shop put the game's price up 10%, then cut it 10%. So it's back to the same price, right?",
+   "board": [
+    {
+     "text": "Up 10%, then down 10%",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 64,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Let's try it on $100. Up 10% makes it $110.",
+   "board": [
+    {
+     "text": "$100 + 10% = $110",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 80,
+     "color": "blue"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Now 10% off $110 is $99.",
+   "board": [
+    {
+     "text": "$110 − 10% = $99",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "So it's $1 cheaper than before. A 1% drop!",
+   "board": [
+    {
+     "text": "1% less than before",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 71,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Quick rule: up and down by the same percent always loses x squared over 100.",
+   "board": [
+    {
+     "text": "10 × 10 ÷ 100",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 80,
+     "color": "white"
+    },
+    {
+     "text": "= 1% less ✓",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 80,
+     "color": "green"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "A",
+   "say": "Yesterday's challenge: 16% of 25 = 4. Your turn: up 20%, then down 20%. What's the change? Comment your answer. I'll show it tomorrow!",
+   "board": [
+    {
+     "text": "Yesterday: 16% of 25 = 4",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 56,
+     "color": "green"
+    },
+    {
+     "text": "+20% then −20%",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 80,
+     "color": "orange"
+    }
+   ],
+   "clear": true
+  }
+ ],
+ "captions": {
+  "title": "Up 10%, Then Down 10%: Same Price? No! #shorts",
+  "madeForKids": false,
+  "description": "Going up 10% and then down 10% leaves 1% less than you started, because the cut is taken from the higher price: 10 × 10 ÷ 100 = 1.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #percentage #profitandloss #mathtricks #shorts"
+ }
+}

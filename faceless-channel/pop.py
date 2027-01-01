@@ -225,13 +225,57 @@ def default_hook(spec):
 
 
 # ── Concept: board steps that fly in ─────────────────────────────────────
+_race_cache = {}
+
+
+def draw_race(im, t, race):
+    """Two lanes on the board: the calculator types key by key; the mind gives the answer first."""
+    x0, y0, x1, y1 = BOARD
+    mid = (x0 + x1) // 2
+    d = ImageDraw.Draw(im)
+    keys, ans = race["keys"], race["answer"]
+    tc, tm = race["calc_time"], race["mind_time"]
+    for i, (label, col) in enumerate((("CALCULATOR", COL["grey"]), ("VEDIC MIND", COL["yellow"]))):
+        cx = x0 + (mid - x0) // 2 if i == 0 else mid + (x1 - mid) // 2
+        d.text((cx, y0 + 70), label, font=font("Black", 54), fill=col + (255,), anchor="mm")
+        done = tc if i == 0 else tm
+        clock = min(t, done)
+        d.text((cx, y0 + 150), f"{clock:0.1f} s", font=font("Black", 64), fill=(255, 255, 255, 255), anchor="mm")
+        if i == 0:   # a little calculator screen filling key by key
+            d.rounded_rectangle((cx - 210, y0 + 230, cx + 210, y0 + 380), 24, fill=(20, 30, 40, 230), outline=COL["grey"] + (255,), width=4)
+            n = min(len(keys), int(t / (tc * 0.85) * len(keys)) + 1) if t < tc else len(keys)
+            shown = keys[:n] + (ans if t >= tc else "")
+            fs = 64
+            while d.textlength(shown, font=font("Bold", fs)) > 380 and fs > 30:
+                fs -= 4
+            d.text((cx + 190, y0 + 305), shown, font=font("Bold", fs), fill=(120, 255, 160, 255), anchor="rm")
+        else:
+            if t >= tm:
+                key = ("ans", ans)
+                if key not in _race_cache:
+                    _race_cache[key] = text_sprite(ans, 130, COL["green"])
+                fly(im, _race_cache[key], cx, y0 + 305, (t - tm) / 0.35)
+            else:
+                d.text((cx, y0 + 305), "thinking" + "." * (int(t * 3) % 4), font=font("Bold", 50), fill=COL["grey"] + (255,), anchor="mm")
+        if t >= done:
+            won = i == 1
+            tag = "WINNER!" if won else "too slow"
+            tw = d.textlength(tag, font=font("Black", 56)) + 60
+            d.rounded_rectangle((cx - tw / 2, y0 + 470, cx + tw / 2, y0 + 560), 30, fill=(COL["green"] if won else (90, 90, 110)) + (255,))
+            d.text((cx, y0 + 515), tag, font=font("Black", 56), fill=DARK + (255,) if won else (230, 230, 240, 255), anchor="mm")
+    d.line((mid, y0 + 40, mid, y1 - 60), fill=(255, 255, 255, 90), width=4)
+    d.text((mid, y1 - 110), race["show"], font=font("Black", 96), fill=(255, 255, 255, 255), anchor="mm")
+
+
 def render_concept(spec, out, voice=None):
     if spec.get("format") != "short":
         raise SystemExit("the pop look is for Shorts; long videos keep the concept look for now")
     bg = Background(seed=hash(spec["id"]) % 1000)
     head = header_layer(spec.get("header", "")); panel = glass(BOARD); cards = Cards()
     hook = default_hook(spec)
-    lines, end = timed(spec["lines"], HOOK, 2.5, 0.9, 2.4)
+    race = spec.get("race")            # Vedic maths vs calculator: a race before the explanation
+    RACE = race["dur"] if race else 0.0
+    lines, end = timed(spec["lines"], HOOK + RACE, 2.5, 0.9, 2.4)
     total = end + 1.2
     items = []
     for ln in lines:
@@ -251,6 +295,9 @@ def render_concept(spec, out, voice=None):
         if t < HOOK:
             draw_hook(im, t, hook)
             im.alpha_composite(cards.get(hook.get("say", "Watch this.")))
+        elif t < HOOK + RACE:
+            draw_race(im, t - HOOK, race)
+            im.alpha_composite(cards.get(race.get("say", "Brain vs calculator. Go!")))
         else:
             cb = max([c for c in clears if c <= t], default=-1)
             for b, t0, ln in items:

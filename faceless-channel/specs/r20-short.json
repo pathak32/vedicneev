@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r20-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 20,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.8,
+ "question": "What letter comes next?",
+ "show": "Z, X, V, T, R, ?",
+ "options": [
+  "Q",
+  "P",
+  "O",
+  "N"
+ ],
+ "answer": 1,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "Z, X, V, T, R, ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "Z, X, V, T, R, ?",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "Each letter goes back 2 places in the alphabet.",
+   "board": [
+    {
+     "text": "Back 2 each time",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "R back 2 is P.",
+   "board": [
+    {
+     "text": "R − 2 = P",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 28. Today's challenge: 29, 31, 35, 41, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "What Letter Comes Next? Z, X, V, T, R, ? #shorts",
+  "madeForKids": false,
+  "description": "Each letter moves back 2 places: R − 2 = P.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

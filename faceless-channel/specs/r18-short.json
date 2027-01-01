@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r18-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 18,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "01-pop-bounce.mp3",
+ "musicvol": 0.8,
+ "question": "What number comes next in this series?",
+ "show": "100, 95, 85, 70, 50, ?",
+ "options": [
+  "30",
+  "20",
+  "35",
+  "25"
+ ],
+ "answer": 3,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "100, 95, 85, 70, 50, ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "100, 95, 85, 70, 50, ?",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "The drops are 5, 10, 15, 20.",
+   "board": [
+    {
+     "text": "−5  −10  −15  −20",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "So the next drop is 25. 50 minus 25 is 25.",
+   "board": [
+    {
+     "text": "50 − 25 = 25",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 39. Today's challenge: 4, 12, 36, 108, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Can You Find the Next Number? 100, 95, 85, 70, 50, ? #shorts",
+  "madeForKids": false,
+  "description": "The drops grow 5, 10, 15, 20, so the next is 25. So the answer is 25.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

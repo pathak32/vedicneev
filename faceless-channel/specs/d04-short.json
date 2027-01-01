@@ -1,6 +1,8 @@
 {
  "id": "vmv-d04-short",
  "type": "concept",
+ "style": "pop",
+ "slot": "trick",
  "day": 4,
  "format": "short",
  "tag": "Vedic Maths Visuals",
@@ -8,6 +10,11 @@
  "thumb": {
   "big": "99 × 97",
   "line": "= 9603  in 3 seconds"
+ },
+ "hook": {
+  "big": "99 × 97",
+  "line": "= 9603 in 3 seconds?!",
+  "say": "No calculator. Can you do this in your head?"
  },
  "music": "04-reggaeton-groove.mp3",
  "musicvol": 0.8,
@@ -88,12 +95,29 @@
    ]
   },
   {
-   "say": "Try 106 × 105 yourself. Answer in the comments, and follow for a new shortcut every day.",
+   "say": "Yesterday's answer: 97 × 94 = 9,118. Today's challenge: 106 × 105. Comment your answer!",
+   "clear": true,
    "board": [
+    {
+     "text": "Today's challenge",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "Yesterday: 97 × 94 = 9,118",
+     "x": 0.5,
+     "y": 0.14,
+     "size": 56,
+     "color": "green",
+     "w": "Bold"
+    },
     {
      "text": "106 × 105",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.74,
      "size": 100,
      "color": "orange",
      "w": "Black"

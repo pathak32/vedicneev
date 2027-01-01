@@ -1,0 +1,139 @@
+{
+ "id": "vmv-a13-short",
+ "type": "story",
+ "slot": "aptitude",
+ "day": 13,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Share $45 in 4:5",
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.8,
+ "people": {
+  "A": {
+   "name": "Aarav",
+   "color": "orange",
+   "hair": [
+    30,
+    22,
+    20
+   ]
+  },
+  "B": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "glasses": true
+  }
+ },
+ "hook": {
+  "big": "$45 in the ratio 4:5",
+  "line": "3 steps. Here's how",
+  "say": "Sharing money the fair way."
+ },
+ "thumb": {
+  "top": "APTITUDE",
+  "big": "$45 in 4 : 5",
+  "line": "3 quick steps"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Grandpa gave us $45 to share in the ratio 4 to 5. How much do we each get?",
+   "board": [
+    {
+     "text": "$45 in the ratio 4:5",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 68,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Step 1: add the ratio. 4 plus 5 is 9 equal parts.",
+   "board": [
+    {
+     "text": "4 + 5 = 9 parts",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 80,
+     "color": "blue"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Step 2: one part is $45 divided by 9: $5.",
+   "board": [
+    {
+     "text": "$45 ÷ 9 = $5",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Step 3: I get 4 parts, $20, and you get 5 parts, $25!",
+   "board": [
+    {
+     "text": "$20 and $25",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 80,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Check: $20 plus $25 is $45. It always adds back up.",
+   "board": [
+    {
+     "text": "$20 + $25 = $45 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "green"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "A",
+   "say": "Yesterday's challenge: up and down 50% = 25% less. Your turn: share $100 in the ratio 3 to 7. Comment your answer. I'll show it tomorrow!",
+   "board": [
+    {
+     "text": "Yesterday: 25% less",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 64,
+     "color": "green"
+    },
+    {
+     "text": "$100 in 3:7 = ?",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 80,
+     "color": "orange"
+    }
+   ],
+   "clear": true
+  }
+ ],
+ "captions": {
+  "title": "Share $45 in the Ratio 4:5 in 3 Steps #shorts",
+  "madeForKids": false,
+  "description": "Add the ratio (4 + 5 = 9 parts), find one part ($45 ÷ 9 = $5), then multiply: $20 and $25.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #ratio #mathtricks #mentalmath #shorts"
+ }
+}

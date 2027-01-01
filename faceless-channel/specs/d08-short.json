@@ -1,6 +1,8 @@
 {
  "id": "vmv-d08-short",
  "type": "concept",
+ "style": "pop",
+ "slot": "trick",
  "day": 8,
  "format": "short",
  "tag": "Vedic Maths Visuals",
@@ -8,6 +10,11 @@
  "thumb": {
   "big": "35²",
   "line": "= 1225  in 2 seconds"
+ },
+ "hook": {
+  "big": "35²",
+  "line": "= 1225 in 2 seconds?!",
+  "say": "No calculator. Can you do this in your head?"
  },
  "music": "03-trap-bells.mp3",
  "musicvol": 0.8,
@@ -80,12 +87,29 @@
    ]
   },
   {
-   "say": "Try 75² yourself. Answer in the comments, and follow for a new shortcut every day.",
+   "say": "Yesterday's answer: 99 × 93 = 9,207. Today's challenge: 75². Comment your answer!",
+   "clear": true,
    "board": [
+    {
+     "text": "Today's challenge",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "Yesterday: 99 × 93 = 9,207",
+     "x": 0.5,
+     "y": 0.14,
+     "size": 56,
+     "color": "green",
+     "w": "Bold"
+    },
     {
      "text": "75²",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.74,
      "size": 100,
      "color": "orange",
      "w": "Black"

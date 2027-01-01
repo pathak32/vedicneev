@@ -1,0 +1,156 @@
+{
+ "id": "vmv-a03-short",
+ "type": "story",
+ "slot": "aptitude",
+ "day": 3,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Working together = ?",
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.8,
+ "people": {
+  "A": {
+   "name": "Leo",
+   "color": "yellow",
+   "hair": [
+    150,
+    90,
+    40
+   ],
+   "skin": [
+    250,
+    215,
+    185
+   ]
+  },
+  "B": {
+   "name": "Grandma",
+   "color": "red",
+   "long_hair": true,
+   "hair": [
+    185,
+    185,
+    190
+   ],
+   "skin": [
+    250,
+    215,
+    185
+   ],
+   "glasses": true
+  }
+ },
+ "hook": {
+  "big": "10 days + 15 days",
+  "line": "Together? Not in 1 second!",
+  "say": "A family job, and a neat trick."
+ },
+ "thumb": {
+  "top": "APTITUDE",
+  "big": "10 days + 15 days",
+  "line": "How long together?"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "I can paint the fence in 10 days. You take 15 days. How long if we paint together?",
+   "board": [
+    {
+     "text": "10 days and 15 days",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Think in parts of the job. In one day you do 1/10, and I do 1/15.",
+   "board": [
+    {
+     "text": "1/10 + 1/15 a day",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 80,
+     "color": "blue"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Make them the same size: 3/30 plus 2/30 is 5/30, which is 1/6.",
+   "board": [
+    {
+     "text": "3/30 + 2/30 = 1/6",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "So together we finish one job in 6 days!",
+   "board": [
+    {
+     "text": "Together: 6 days",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 80,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Shortcut: multiply the two times, then divide by their sum.",
+   "board": [
+    {
+     "text": "10 × 15 ÷ (10 + 15)",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 70,
+     "color": "white"
+    },
+    {
+     "text": "= 6 days ✓",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 80,
+     "color": "green"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "A",
+   "say": "Yesterday's challenge: 30 and 60 km/h average 40 km/h. Your turn: 12 days and 24 days. How long together? Comment your answer. I'll show it tomorrow!",
+   "board": [
+    {
+     "text": "Yesterday: 40 km/h",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 64,
+     "color": "green"
+    },
+    {
+     "text": "12 and 24 days → ?",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 75,
+     "color": "orange"
+    }
+   ],
+   "clear": true
+  }
+ ],
+ "captions": {
+  "title": "10 Days and 15 Days: How Long Together? (Work Trick) #shorts",
+  "madeForKids": false,
+  "description": "Together time = a × b ÷ (a + b) = 10 × 15 ÷ 25 = 6 days, because each day the two finish 1/10 + 1/15 = 1/6 of the job.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #timeandwork #mathtricks #mentalmath #shorts"
+ }
+}

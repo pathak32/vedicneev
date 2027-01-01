@@ -1,6 +1,8 @@
 {
  "id": "vmv-d16-short",
  "type": "concept",
+ "style": "pop",
+ "slot": "trick",
  "day": 16,
  "format": "short",
  "tag": "Vedic Maths Visuals",
@@ -8,6 +10,11 @@
  "thumb": {
   "big": "72 × 11",
   "line": "= 792  instantly"
+ },
+ "hook": {
+  "big": "72 × 11",
+  "line": "= 792 instantly?!",
+  "say": "No calculator. Can you do this in your head?"
  },
  "music": "01-pop-bounce.mp3",
  "musicvol": 0.8,
@@ -67,12 +74,29 @@
    ]
   },
   {
-   "say": "Try 36 × 11 yourself. Answer in the comments, and follow for a new shortcut every day.",
+   "say": "Yesterday's answer: 57 × 11 = 627. Today's challenge: 36 × 11. Comment your answer!",
+   "clear": true,
    "board": [
+    {
+     "text": "Today's challenge",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "Yesterday: 57 × 11 = 627",
+     "x": 0.5,
+     "y": 0.14,
+     "size": 56,
+     "color": "green",
+     "w": "Bold"
+    },
     {
      "text": "36 × 11",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.74,
      "size": 100,
      "color": "orange",
      "w": "Black"

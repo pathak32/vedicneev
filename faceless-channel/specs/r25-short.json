@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r25-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 25,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.8,
+ "question": "What number comes next in this series?",
+ "show": "11, 13, 17, 19, 23, ?",
+ "options": [
+  "29",
+  "25",
+  "27",
+  "31"
+ ],
+ "answer": 0,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "11, 13, 17, 19, 23, ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "11, 13, 17, 19, 23, ?",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "These are all prime numbers.",
+   "board": [
+    {
+     "text": "All prime numbers",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "25 and 27 are not prime, so the next prime is 29.",
+   "board": [
+    {
+     "text": "Next prime: 29",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 53. Today's challenge: 27, 35, 43, 51, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Can You Find the Next Number? 11, 13, 17, 19, 23, ? #shorts",
+  "madeForKids": false,
+  "description": "They are consecutive prime numbers; 25 and 27 are not prime. So the answer is 29.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

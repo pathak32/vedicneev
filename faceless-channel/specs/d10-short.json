@@ -1,6 +1,8 @@
 {
  "id": "vmv-d10-short",
  "type": "concept",
+ "style": "pop",
+ "slot": "trick",
  "day": 10,
  "format": "short",
  "tag": "Vedic Maths Visuals",
@@ -8,6 +10,11 @@
  "thumb": {
   "big": "65²",
   "line": "= 4225  in 2 seconds"
+ },
+ "hook": {
+  "big": "65²",
+  "line": "= 4225 in 2 seconds?!",
+  "say": "No calculator. Can you do this in your head?"
  },
  "music": "05-edm-drive.mp3",
  "musicvol": 0.8,
@@ -80,12 +87,29 @@
    ]
   },
   {
-   "say": "Now you try 105². Comment your answer, and follow for tomorrow's trick.",
+   "say": "Yesterday's answer: 55² = 3,025. Today's challenge: 105². Comment your answer!",
+   "clear": true,
    "board": [
+    {
+     "text": "Today's challenge",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "Yesterday: 55² = 3,025",
+     "x": 0.5,
+     "y": 0.14,
+     "size": 56,
+     "color": "green",
+     "w": "Bold"
+    },
     {
      "text": "105²",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.74,
      "size": 100,
      "color": "orange",
      "w": "Black"

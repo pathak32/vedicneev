@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r15-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 15,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.8,
+ "question": "Complete the pair.",
+ "show": "3 : 27  ::  4 : ?",
+ "options": [
+  "12",
+  "16",
+  "64",
+  "81"
+ ],
+ "answer": 2,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "3 : 27  ::  4 : ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "3 : 27  ::  4 : ?",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "27 is 3 cubed.",
+   "board": [
+    {
+     "text": "3³ = 27",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "So the pair for 4 is 4 cubed, which is 64.",
+   "board": [
+    {
+     "text": "4³ = 64",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 243. Today's challenge: 5, 8, 13, 20, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Complete the Pair: 3 : 27 :: 4 : ? #shorts",
+  "madeForKids": false,
+  "description": "27 is 3³, so 4 goes with 4³ = 64.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

@@ -1,6 +1,8 @@
 {
  "id": "vmv-d27-short",
  "type": "concept",
+ "style": "pop",
+ "slot": "trick",
  "day": 27,
  "format": "short",
  "tag": "Vedic Maths Visuals",
@@ -8,6 +10,11 @@
  "thumb": {
   "big": "65 × 43 = 2795?",
   "line": "Check it in 5 seconds"
+ },
+ "hook": {
+  "big": "65 × 43 = 2795?",
+  "line": "Check it in 5 seconds?!",
+  "say": "No calculator. Can you do this in your head?"
  },
  "music": "02-desi-dhol.mp3",
  "musicvol": 0.8,
@@ -74,12 +81,29 @@
    ]
   },
   {
-   "say": "Quick test: Is 48 × 59 = 2,842? Right or wrong? Comment your answer.",
+   "say": "Yesterday's answer: 67 × 89 = 5,963 ✓. Today's challenge: is 48 × 59 = 2,842? Right or wrong? Comment your answer!",
+   "clear": true,
    "board": [
+    {
+     "text": "Today's challenge",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "Yesterday: 67 × 89 = 5,963 ✓",
+     "x": 0.5,
+     "y": 0.14,
+     "size": 56,
+     "color": "green",
+     "w": "Bold"
+    },
     {
      "text": "48 × 59 = 2,842?",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.74,
      "size": 100,
      "color": "orange",
      "w": "Black"

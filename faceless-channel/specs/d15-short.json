@@ -1,6 +1,8 @@
 {
  "id": "vmv-d15-short",
  "type": "concept",
+ "style": "pop",
+ "slot": "trick",
  "day": 15,
  "format": "short",
  "tag": "Vedic Maths Visuals",
@@ -8,6 +10,11 @@
  "thumb": {
   "big": "45 × 11",
   "line": "= 495  instantly"
+ },
+ "hook": {
+  "big": "45 × 11",
+  "line": "= 495 instantly?!",
+  "say": "No calculator. Can you do this in your head?"
  },
  "music": "05-edm-drive.mp3",
  "musicvol": 0.8,
@@ -67,12 +74,29 @@
    ]
   },
   {
-   "say": "Can you do 57 × 11 the same way? Tell me in the comments.",
+   "say": "Yesterday's answer: 155² = 24,025. Today's challenge: 57 × 11. Comment your answer!",
+   "clear": true,
    "board": [
+    {
+     "text": "Today's challenge",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "Yesterday: 155² = 24,025",
+     "x": 0.5,
+     "y": 0.14,
+     "size": 56,
+     "color": "green",
+     "w": "Bold"
+    },
     {
      "text": "57 × 11",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.74,
      "size": 100,
      "color": "orange",
      "w": "Black"

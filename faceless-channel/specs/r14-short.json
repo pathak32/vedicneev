@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r14-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 14,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "question": "Today is Monday. What day will it be in 100 days?",
+ "show": "Monday + 100 days = ?",
+ "options": [
+  "Tue",
+  "Thu",
+  "Fri",
+  "Wed"
+ ],
+ "answer": 3,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "Monday + 100 days = ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "Monday + 100 days = ?",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "Every 7 days it's Monday again. 100 divided by 7 is 14, remainder 2.",
+   "board": [
+    {
+     "text": "100 ÷ 7 = 14 r 2",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "So it's 2 days after Monday: Wednesday.",
+   "board": [
+    {
+     "text": "Monday + 2 = Wed",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 39. Today's challenge: 3, 9, 27, 81, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Today Is Monday. What Day Is It in 100 Days? #shorts",
+  "madeForKids": false,
+  "description": "100 = 14 weeks and 2 days, so it is 2 days after Monday: Wednesday.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

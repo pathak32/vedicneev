@@ -1,6 +1,8 @@
 {
  "id": "vmv-d21-short",
  "type": "concept",
+ "style": "pop",
+ "slot": "trick",
  "day": 21,
  "format": "short",
  "tag": "Vedic Maths Visuals",
@@ -8,6 +10,11 @@
  "thumb": {
   "big": "124 × 25",
   "line": "= 3100"
+ },
+ "hook": {
+  "big": "124 × 25",
+  "line": "= 3100?!",
+  "say": "No calculator. Can you do this in your head?"
  },
  "music": "01-pop-bounce.mp3",
  "musicvol": 0.8,
@@ -66,12 +73,29 @@
    ]
   },
   {
-   "say": "Your turn: 88 × 25. Drop your answer below.",
+   "say": "Yesterday's answer: 94 × 11 = 1,034. Today's challenge: 88 × 25. Comment your answer!",
+   "clear": true,
    "board": [
+    {
+     "text": "Today's challenge",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "Yesterday: 94 × 11 = 1,034",
+     "x": 0.5,
+     "y": 0.14,
+     "size": 56,
+     "color": "green",
+     "w": "Bold"
+    },
     {
      "text": "88 × 25",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.74,
      "size": 100,
      "color": "orange",
      "w": "Black"

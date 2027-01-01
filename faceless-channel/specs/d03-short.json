@@ -1,6 +1,8 @@
 {
  "id": "vmv-d03-short",
  "type": "concept",
+ "style": "pop",
+ "slot": "trick",
  "day": 3,
  "format": "short",
  "tag": "Vedic Maths Visuals",
@@ -8,6 +10,11 @@
  "thumb": {
   "big": "98 × 94",
   "line": "= 9212  in 3 seconds"
+ },
+ "hook": {
+  "big": "98 × 94",
+  "line": "= 9212 in 3 seconds?!",
+  "say": "No calculator. Can you do this in your head?"
  },
  "music": "03-trap-bells.mp3",
  "musicvol": 0.8,
@@ -88,12 +95,29 @@
    ]
   },
   {
-   "say": "Can you do 97 × 94 the same way? Tell me in the comments.",
+   "say": "Yesterday's answer: 103 × 108 = 11,124. Today's challenge: 97 × 94. Comment your answer!",
+   "clear": true,
    "board": [
+    {
+     "text": "Today's challenge",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "Yesterday: 103 × 108 = 11,124",
+     "x": 0.5,
+     "y": 0.14,
+     "size": 56,
+     "color": "green",
+     "w": "Bold"
+    },
     {
      "text": "97 × 94",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.74,
      "size": 100,
      "color": "orange",
      "w": "Black"

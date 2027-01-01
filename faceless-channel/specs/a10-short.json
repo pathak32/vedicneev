@@ -1,0 +1,156 @@
+{
+ "id": "vmv-a10-short",
+ "type": "story",
+ "slot": "aptitude",
+ "day": 10,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Working together = ?",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "people": {
+  "A": {
+   "name": "Maya",
+   "color": "green",
+   "long_hair": true,
+   "hair": [
+    90,
+    50,
+    25
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Dad",
+   "color": "blue",
+   "hair": [
+    25,
+    20,
+    20
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ],
+   "glasses": true
+  }
+ },
+ "hook": {
+  "big": "12 days + 24 days",
+  "line": "Together? Not in 1 second!",
+  "say": "A family job, and a neat trick."
+ },
+ "thumb": {
+  "top": "APTITUDE",
+  "big": "12 days + 24 days",
+  "line": "How long together?"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "I can paint the fence in 12 days. You take 24 days. How long if we paint together?",
+   "board": [
+    {
+     "text": "12 days and 24 days",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Think in parts of the job. In one day you do 1/12, and I do 1/24.",
+   "board": [
+    {
+     "text": "1/12 + 1/24 a day",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 80,
+     "color": "blue"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Make them the same size: 2/24 plus 1/24 is 3/24, which is 1/8.",
+   "board": [
+    {
+     "text": "2/24 + 1/24 = 1/8",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "So together we finish one job in 8 days!",
+   "board": [
+    {
+     "text": "Together: 8 days",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 80,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Shortcut: multiply the two times, then divide by their sum.",
+   "board": [
+    {
+     "text": "12 × 24 ÷ (12 + 24)",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 70,
+     "color": "white"
+    },
+    {
+     "text": "= 8 days ✓",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 80,
+     "color": "green"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "A",
+   "say": "Yesterday's challenge: 50 and 75 km/h average 60 km/h. Your turn: 6 days and 12 days. How long together? Comment your answer. I'll show it tomorrow!",
+   "board": [
+    {
+     "text": "Yesterday: 60 km/h",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 64,
+     "color": "green"
+    },
+    {
+     "text": "6 and 12 days → ?",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 80,
+     "color": "orange"
+    }
+   ],
+   "clear": true
+  }
+ ],
+ "captions": {
+  "title": "12 Days and 24 Days: How Long Together? (Work Trick) #shorts",
+  "madeForKids": false,
+  "description": "Together time = a × b ÷ (a + b) = 12 × 24 ÷ 36 = 8 days, because each day the two finish 1/12 + 1/24 = 1/8 of the job.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #timeandwork #mathtricks #mentalmath #shorts"
+ }
+}

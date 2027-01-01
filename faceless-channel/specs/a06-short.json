@@ -1,0 +1,149 @@
+{
+ "id": "vmv-a06-short",
+ "type": "story",
+ "slot": "aptitude",
+ "day": 6,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Share $60 in 2:3",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.8,
+ "people": {
+  "A": {
+   "name": "Maya",
+   "color": "green",
+   "long_hair": true,
+   "hair": [
+    90,
+    50,
+    25
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Dad",
+   "color": "blue",
+   "hair": [
+    25,
+    20,
+    20
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ],
+   "glasses": true
+  }
+ },
+ "hook": {
+  "big": "$60 in the ratio 2:3",
+  "line": "3 steps. Here's how",
+  "say": "Sharing money the fair way."
+ },
+ "thumb": {
+  "top": "APTITUDE",
+  "big": "$60 in 2 : 3",
+  "line": "3 quick steps"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Grandpa gave us $60 to share in the ratio 2 to 3. How much do we each get?",
+   "board": [
+    {
+     "text": "$60 in the ratio 2:3",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 68,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Step 1: add the ratio. 2 plus 3 is 5 equal parts.",
+   "board": [
+    {
+     "text": "2 + 3 = 5 parts",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 80,
+     "color": "blue"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Step 2: one part is $60 divided by 5: $12.",
+   "board": [
+    {
+     "text": "$60 ÷ 5 = $12",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Step 3: I get 2 parts, $24, and you get 3 parts, $36!",
+   "board": [
+    {
+     "text": "$24 and $36",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 80,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Check: $24 plus $36 is $60. It always adds back up.",
+   "board": [
+    {
+     "text": "$24 + $36 = $60 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "green"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "A",
+   "say": "Yesterday's challenge: up and down 20% = 4% less. Your turn: share $45 in the ratio 4 to 5. Comment your answer. I'll show it tomorrow!",
+   "board": [
+    {
+     "text": "Yesterday: 4% less",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 64,
+     "color": "green"
+    },
+    {
+     "text": "$45 in 4:5 = ?",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 80,
+     "color": "orange"
+    }
+   ],
+   "clear": true
+  }
+ ],
+ "captions": {
+  "title": "Share $60 in the Ratio 2:3 in 3 Steps #shorts",
+  "madeForKids": false,
+  "description": "Add the ratio (2 + 3 = 5 parts), find one part ($60 ÷ 5 = $12), then multiply: $24 and $36.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #ratio #mathtricks #mentalmath #shorts"
+ }
+}

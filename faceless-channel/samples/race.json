@@ -1,0 +1,133 @@
+{
+ "id": "vmv-sample-race",
+ "type": "concept",
+ "style": "pop",
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Brain vs Calculator",
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.8,
+ "thumb": {
+  "top": "BRAIN VS CALCULATOR",
+  "big": "98 × 97",
+  "line": "Who wins?"
+ },
+ "hook": {
+  "big": "Brain vs Calculator",
+  "line": "98 × 97: who wins?",
+  "say": "One uses a calculator. One uses a Vedic trick. Watch."
+ },
+ "race": {
+  "dur": 7.0,
+  "keys": "98×97=",
+  "answer": "9506",
+  "show": "98 × 97",
+  "calc_time": 5.6,
+  "mind_time": 2.6,
+  "say": "Calculator versus Vedic maths. Go!"
+ },
+ "lines": [
+  {
+   "say": "The mind won. Here's the trick it used.",
+   "board": [
+    {
+     "text": "98 × 97",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 150,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "98 is 2 short of 100. 97 is 3 short.",
+   "clear": true,
+   "board": [
+    {
+     "text": "98   −2",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    },
+    {
+     "text": "97   −3",
+     "x": 0.5,
+     "y": 0.4,
+     "size": 120,
+     "color": "ink",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Cross subtract: 98 minus 3 is 95.",
+   "board": [
+    {
+     "text": "95",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 130,
+     "color": "blue",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Multiply the shortfalls: 2 times 3 is 6. Write it as zero 6.",
+   "board": [
+    {
+     "text": "06",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 130,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Put them together: 9,506.",
+   "clear": true,
+   "board": [
+    {
+     "text": "9506 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 170,
+     "color": "green",
+     "w": "Black"
+    }
+   ]
+  },
+  {
+   "say": "Your turn: race your calculator on 96 × 93. Comment who won!",
+   "clear": true,
+   "board": [
+    {
+     "text": "Your turn: race it!",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "96 × 93",
+     "x": 0.5,
+     "y": 0.65,
+     "size": 130,
+     "color": "orange",
+     "w": "Black"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "title": "Brain vs Calculator: 98 × 97 (Vedic Maths Wins) #shorts",
+  "madeForKids": false,
+  "description": "The Vedic way beats the calculator: Numbers just under 100: cross subtract, then multiply the shortfalls. 98 × 97 = 9,506.\n\nLearn it step by step: https://vedicmindai.in/blog/nikhilam-navatashcaramam-dashatah-multiply-near-100-in-your-head\nPractise more tricks free: https://vedicmindai.in\nSubscribe for one new maths shortcut every day: {SUBSCRIBE}\n\n#vedicmaths #mentalmath #brainvscalculator #mathtricks #shorts"
+ }
+}

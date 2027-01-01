@@ -1,6 +1,8 @@
 {
  "id": "vmv-d19-short",
  "type": "concept",
+ "style": "pop",
+ "slot": "trick",
  "day": 19,
  "format": "short",
  "tag": "Vedic Maths Visuals",
@@ -8,6 +10,11 @@
  "thumb": {
   "big": "36 × 25",
   "line": "= 900"
+ },
+ "hook": {
+  "big": "36 × 25",
+  "line": "= 900?!",
+  "say": "No calculator. Can you do this in your head?"
  },
  "music": "04-reggaeton-groove.mp3",
  "musicvol": 0.8,
@@ -66,12 +73,29 @@
    ]
   },
   {
-   "say": "Can you do 28 × 25 the same way? Tell me in the comments.",
+   "say": "Yesterday's answer: 64 × 25 = 1,600. Today's challenge: 28 × 25. Comment your answer!",
+   "clear": true,
    "board": [
+    {
+     "text": "Today's challenge",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "Yesterday: 64 × 25 = 1,600",
+     "x": 0.5,
+     "y": 0.14,
+     "size": 56,
+     "color": "green",
+     "w": "Bold"
+    },
     {
      "text": "28 × 25",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.74,
      "size": 100,
      "color": "orange",
      "w": "Black"

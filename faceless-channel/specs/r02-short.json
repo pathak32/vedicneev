@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r02-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 2,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.8,
+ "question": "What number comes next in this series?",
+ "show": "1, 4, 9, 16, 25, ?",
+ "options": [
+  "30",
+  "35",
+  "49",
+  "36"
+ ],
+ "answer": 3,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "1, 4, 9, 16, 25, ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "1, 4, 9, 16, 25, ?",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "These are square numbers: 1 squared, 2 squared, 3 squared and so on.",
+   "board": [
+    {
+     "text": "1², 2², 3², 4², 5²",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "Next is 6 squared, which is 36.",
+   "board": [
+    {
+     "text": "6² = 36",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 19. Today's challenge: 3, 9, 27, 81, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Can You Find the Next Number? 1, 4, 9, 16, 25, ? #shorts",
+  "madeForKids": false,
+  "description": "They are the square numbers 1², 2², 3², 4², 5². So the answer is 36.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

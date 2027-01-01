@@ -1,6 +1,8 @@
 {
  "id": "vmv-d18-short",
  "type": "concept",
+ "style": "pop",
+ "slot": "trick",
  "day": 18,
  "format": "short",
  "tag": "Vedic Maths Visuals",
@@ -8,6 +10,11 @@
  "thumb": {
   "big": "48 × 25",
   "line": "= 1200"
+ },
+ "hook": {
+  "big": "48 × 25",
+  "line": "= 1200?!",
+  "say": "No calculator. Can you do this in your head?"
  },
  "music": "03-trap-bells.mp3",
  "musicvol": 0.8,
@@ -66,12 +73,29 @@
    ]
   },
   {
-   "say": "Now you try 64 × 25. Comment your answer, and follow for tomorrow's trick.",
+   "say": "Yesterday's answer: 78 × 11 = 858. Today's challenge: 64 × 25. Comment your answer!",
+   "clear": true,
    "board": [
+    {
+     "text": "Today's challenge",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "Yesterday: 78 × 11 = 858",
+     "x": 0.5,
+     "y": 0.14,
+     "size": 56,
+     "color": "green",
+     "w": "Bold"
+    },
     {
      "text": "64 × 25",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.74,
      "size": 100,
      "color": "orange",
      "w": "Black"

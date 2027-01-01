@@ -1,0 +1,146 @@
+{
+ "id": "vmv-a25-short",
+ "type": "story",
+ "slot": "aptitude",
+ "day": 25,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "4% of 75 = ?",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "people": {
+  "A": {
+   "name": "Aarav",
+   "color": "orange",
+   "hair": [
+    30,
+    22,
+    20
+   ]
+  },
+  "B": {
+   "name": "Mom",
+   "color": "pink",
+   "long_hair": true,
+   "hair": [
+    45,
+    28,
+    22
+   ],
+   "glasses": true
+  }
+ },
+ "hook": {
+  "big": "4% of 75 = ?",
+  "line": "In 1 second. Here's how",
+  "say": "The percent flip trick."
+ },
+ "thumb": {
+  "top": "APTITUDE",
+  "big": "4% of 75",
+  "line": "In 1 second"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "My homework says: what is 4% of 75? That looks hard.",
+   "board": [
+    {
+     "text": "4% of 75 = ?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Flip it! 4% of 75 is the same as 75% of 4.",
+   "board": [
+    {
+     "text": "4% of 75 = 75% of 4",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 71,
+     "color": "blue"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "And 75% of 4 is easy: 3.",
+   "board": [
+    {
+     "text": "75% of 4 = 3",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "So 4% of 75 is 3. That was quick!",
+   "board": [
+    {
+     "text": "4% of 75 = 3 ✓",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 80,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "It works every time, because both are the two numbers multiplied, divided by 100.",
+   "board": [
+    {
+     "text": "x% of y = y% of x",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 80,
+     "color": "white"
+    },
+    {
+     "text": "4 × 75 ÷ 100 = 3",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 80,
+     "color": "green"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "A",
+   "say": "Yesterday's challenge: 10 and 15 days together = 6 days. Your turn: what is 8% of 50? Comment your answer. I'll show it tomorrow!",
+   "board": [
+    {
+     "text": "Yesterday: 6 days",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 64,
+     "color": "green"
+    },
+    {
+     "text": "8% of 50 = ?",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 80,
+     "color": "orange"
+    }
+   ],
+   "clear": true
+  }
+ ],
+ "captions": {
+  "title": "4% of 75 in 1 Second (Percent Flip Trick) #shorts",
+  "madeForKids": false,
+  "description": "x% of y = y% of x. So 4% of 75 = 75% of 4 = 3.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #percentage #mathtricks #mentalmath #shorts"
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "id": "vmv-a19-short",
+ "type": "story",
+ "slot": "aptitude",
+ "day": 19,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Up 50%, down 50% = ?",
+ "music": "01-pop-bounce.mp3",
+ "musicvol": 0.8,
+ "people": {
+  "A": {
+   "name": "Leo",
+   "color": "yellow",
+   "hair": [
+    150,
+    90,
+    40
+   ],
+   "skin": [
+    250,
+    215,
+    185
+   ]
+  },
+  "B": {
+   "name": "Grandma",
+   "color": "red",
+   "long_hair": true,
+   "hair": [
+    185,
+    185,
+    190
+   ],
+   "skin": [
+    250,
+    215,
+    185
+   ],
+   "glasses": true
+  }
+ },
+ "hook": {
+  "big": "+50% then −50%",
+  "line": "Same price? No!",
+  "say": "This catches almost everyone."
+ },
+ "thumb": {
+  "top": "APTITUDE",
+  "big": "+50% then −50%",
+  "line": "Same price? No!"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "The shop put the game's price up 50%, then cut it 50%. So it's back to the same price, right?",
+   "board": [
+    {
+     "text": "Up 50%, then down 50%",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 64,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Let's try it on $100. Up 50% makes it $150.",
+   "board": [
+    {
+     "text": "$100 + 50% = $150",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 80,
+     "color": "blue"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Now 50% off $150 is $75.",
+   "board": [
+    {
+     "text": "$150 − 50% = $75",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "So it's $25 cheaper than before. A 25% drop!",
+   "board": [
+    {
+     "text": "25% less than before",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 68,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Quick rule: up and down by the same percent always loses x squared over 100.",
+   "board": [
+    {
+     "text": "50 × 50 ÷ 100",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 80,
+     "color": "white"
+    },
+    {
+     "text": "= 25% less ✓",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 80,
+     "color": "green"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "A",
+   "say": "Yesterday's challenge: 4% of 75 = 3. Your turn: up 30%, then down 30%. What's the change? Comment your answer. I'll show it tomorrow!",
+   "board": [
+    {
+     "text": "Yesterday: 4% of 75 = 3",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 59,
+     "color": "green"
+    },
+    {
+     "text": "+30% then −30%",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 80,
+     "color": "orange"
+    }
+   ],
+   "clear": true
+  }
+ ],
+ "captions": {
+  "title": "Up 50%, Then Down 50%: Same Price? No! #shorts",
+  "madeForKids": false,
+  "description": "Going up 50% and then down 50% leaves 25% less than you started, because the cut is taken from the higher price: 50 × 50 ÷ 100 = 25.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #percentage #profitandloss #mathtricks #shorts"
+ }
+}

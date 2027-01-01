@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r07-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 7,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.8,
+ "question": "What number comes next in this series?",
+ "show": "1, 3, 7, 15, 31, ?",
+ "options": [
+  "62",
+  "47",
+  "63",
+  "64"
+ ],
+ "answer": 2,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "1, 3, 7, 15, 31, ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "1, 3, 7, 15, 31, ?",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "Double the number, then add 1.",
+   "board": [
+    {
+     "text": "× 2, then + 1",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "31 times 2 is 62, plus 1 is 63.",
+   "board": [
+    {
+     "text": "31 × 2 + 1 = 63",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 324. Today's challenge: 2, 5, 10, 17, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Can You Find the Next Number? 1, 3, 7, 15, 31, ? #shorts",
+  "madeForKids": false,
+  "description": "Each number is double the last plus 1. So the answer is 63.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

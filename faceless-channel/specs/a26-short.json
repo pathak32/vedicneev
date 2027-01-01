@@ -1,0 +1,156 @@
+{
+ "id": "vmv-a26-short",
+ "type": "story",
+ "slot": "aptitude",
+ "day": 26,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Up 30%, down 30% = ?",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.8,
+ "people": {
+  "A": {
+   "name": "Maya",
+   "color": "green",
+   "long_hair": true,
+   "hair": [
+    90,
+    50,
+    25
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Dad",
+   "color": "blue",
+   "hair": [
+    25,
+    20,
+    20
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ],
+   "glasses": true
+  }
+ },
+ "hook": {
+  "big": "+30% then −30%",
+  "line": "Same price? No!",
+  "say": "This catches almost everyone."
+ },
+ "thumb": {
+  "top": "APTITUDE",
+  "big": "+30% then −30%",
+  "line": "Same price? No!"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "The shop put the game's price up 30%, then cut it 30%. So it's back to the same price, right?",
+   "board": [
+    {
+     "text": "Up 30%, then down 30%",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 64,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Let's try it on $100. Up 30% makes it $130.",
+   "board": [
+    {
+     "text": "$100 + 30% = $130",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 80,
+     "color": "blue"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Now 30% off $130 is $91.",
+   "board": [
+    {
+     "text": "$130 − 30% = $91",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "So it's $9 cheaper than before. A 9% drop!",
+   "board": [
+    {
+     "text": "9% less than before",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 71,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Quick rule: up and down by the same percent always loses x squared over 100.",
+   "board": [
+    {
+     "text": "30 × 30 ÷ 100",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 80,
+     "color": "white"
+    },
+    {
+     "text": "= 9% less ✓",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 80,
+     "color": "green"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "A",
+   "say": "Yesterday's challenge: 8% of 50 = 4. Your turn: up 10%, then down 10%. What's the change? Comment your answer. I'll show it tomorrow!",
+   "board": [
+    {
+     "text": "Yesterday: 8% of 50 = 4",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 59,
+     "color": "green"
+    },
+    {
+     "text": "+10% then −10%",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 80,
+     "color": "orange"
+    }
+   ],
+   "clear": true
+  }
+ ],
+ "captions": {
+  "title": "Up 30%, Then Down 30%: Same Price? No! #shorts",
+  "madeForKids": false,
+  "description": "Going up 30% and then down 30% leaves 9% less than you started, because the cut is taken from the higher price: 30 × 30 ÷ 100 = 9.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #percentage #profitandloss #mathtricks #shorts"
+ }
+}

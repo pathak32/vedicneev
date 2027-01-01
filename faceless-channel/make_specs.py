@@ -197,17 +197,37 @@ def captions(title, explain, short, fam):
     return {"title": (title + (" #shorts" if short else ""))[:100], "description": desc, "madeForKids": False}
 
 
+def practice_answer(fam, k):
+    """The answer to practice question k, shown in the next day's Short (the daily challenge)."""
+    p = PRACTICE[fam][k % len(PRACTICE[fam])]
+    if fam == "digitsum":
+        a, b, claim = p
+        return f"{a} × {b} = {a * b:,}" + (" ✓" if claim == a * b else f", not {claim:,}")
+    if p.endswith("²"):
+        n = int(p[:-1]); return f"{p} = {n * n:,}"
+    a, b = (int(x) for x in p.split(" × ")); return f"{p} = {a * b:,}"
+
+
 def main():
     out = os.path.join(HERE, "specs"); os.makedirs(out, exist_ok=True)
     used = {}
+    prev = None  # yesterday's challenge answer (day 1 is already posted)
     for day, fam, args in PLAN:
         lines, header, big, line, title, explain = FAMILIES[fam](*args)
         k = used.get(fam, 0); used[fam] = k + 1
         q_say, q_board = practice_text(fam, k)
         outro = (CHECK_OUTRO if fam == "digitsum" else OUTRO)[day % 4]
-        lines = lines + [{"say": outro.format(q=q_say[0].upper() + q_say[1:] if fam == "digitsum" else q_say), "board": [B(q_board, .5, .8, 100, "orange")]}]
-        spec = {"id": f"vmv-d{day:02d}-short", "type": "concept", "day": day, "format": "short", "tag": BRAND, "header": header,
-                "thumb": {"big": big, "line": line}, "music": MUSIC[(day - 1) % len(MUSIC)], "musicvol": 0.8,
+        say = (f"Today's challenge: {q_say} Right or wrong?" if fam == "digitsum" else f"Today's challenge: {q_say}.") + " Comment your answer!"
+        board = [B(q_board, .5, .74, 100, "orange")]
+        if prev:
+            say = f"Yesterday's answer: {prev}. " + say
+            board.insert(0, B(f"Yesterday: {prev}", .5, .14, 56, "green", "Bold"))
+        lines = lines + [{"say": say, "clear": True, "board": [B("Today's challenge", .5, .44, 80, "yellow")] + board}]
+        prev = practice_answer(fam, k)
+        spec = {"id": f"vmv-d{day:02d}-short", "type": "concept", "style": "pop", "slot": "trick", "day": day, "format": "short",
+                "tag": BRAND, "header": header, "thumb": {"big": big, "line": line},
+                "hook": {"big": big, "line": line.replace("  ", " ").strip() + "?!", "say": "No calculator. Can you do this in your head?"},
+                "music": MUSIC[(day - 1) % len(MUSIC)], "musicvol": 0.8,
                 "lines": lines, "captions": captions(title, explain, True, fam)}
         json.dump(spec, open(os.path.join(out, f"d{day:02d}-short.json"), "w"), ensure_ascii=False, indent=1)
     for week, (fam, examples) in LONG.items():
@@ -224,7 +244,7 @@ def main():
         turn = f"Your turn: {q_say} Right or wrong?" if fam == "digitsum" else f"Your turn: {q_say}."
         lines.append({"say": f"{turn} Pause the video, write your answer in the comments, and subscribe for a new shortcut every day.",
                       "clear": True, "board": [B(q_board, .5, .45, 140, "orange")]})
-        spec = {"id": f"vmv-w{week}-long", "type": "concept", "day": week * 7, "format": "long", "tag": BRAND,
+        spec = {"id": f"vmv-w{week}-long", "type": "concept", "slot": "long", "day": week * 7, "format": "long", "tag": BRAND,
                 "thumb": {"big": big, "line": line}, "music": MUSIC[(week + 1) % len(MUSIC)], "musicvol": 0.7,
                 "lines": lines, "captions": captions(title.replace(" (", " | 3 Examples (", 1), explain, False, fam)}
         json.dump(spec, open(os.path.join(out, f"w{week}-long.json"), "w"), ensure_ascii=False, indent=1)

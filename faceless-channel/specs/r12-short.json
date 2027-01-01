@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r12-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 12,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.8,
+ "question": "If CAT is written as 3120, how is DOG written?",
+ "show": "CAT = 3120,  DOG = ?",
+ "options": [
+  "4715",
+  "4157",
+  "4167",
+  "3157"
+ ],
+ "answer": 1,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "CAT = 3120,  DOG = ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "CAT = 3120,  DOG = ?",
+  "line": "Can you crack it?",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "Each letter becomes its place in the alphabet: C is 3, A is 1, T is 20.",
+   "board": [
+    {
+     "text": "C=3  A=1  T=20",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "So D is 4, O is 15 and G is 7: 4157.",
+   "board": [
+    {
+     "text": "D=4  O=15  G=7",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 25. Today's challenge: 21, 23, 27, 33, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Crack the Code: If CAT = 3120, DOG = ? #shorts",
+  "madeForKids": false,
+  "description": "Each letter is its place in the alphabet: D = 4, O = 15, G = 7.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

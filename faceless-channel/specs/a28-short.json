@@ -1,0 +1,148 @@
+{
+ "id": "vmv-a28-short",
+ "type": "story",
+ "slot": "aptitude",
+ "day": 28,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Money doubles at 9%?",
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.8,
+ "people": {
+  "A": {
+   "name": "Sara",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    20,
+    15,
+    15
+   ],
+   "skin": [
+    150,
+    100,
+    70
+   ]
+  },
+  "B": {
+   "name": "Uncle Ravi",
+   "color": "green",
+   "hair": [
+    20,
+    15,
+    15
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ]
+  }
+ },
+ "hook": {
+  "big": "9% a year",
+  "line": "When does it double?",
+  "say": "The rule of 72, in 20 seconds."
+ },
+ "thumb": {
+  "top": "APTITUDE",
+  "big": "9% a year",
+  "line": "When does it double?"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "If my savings grow 9% every year, when will they double?",
+   "board": [
+    {
+     "text": "9% a year → double?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "There's a famous shortcut called the rule of 72.",
+   "board": [
+    {
+     "text": "Rule of 72",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 80,
+     "color": "blue"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Divide 72 by the rate: 72 divided by 9 is 8.",
+   "board": [
+    {
+     "text": "72 ÷ 9 = 8",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "So my money doubles in about 8 years!",
+   "board": [
+    {
+     "text": "About 8 years",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 80,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "It's close, not exact, and it works for any yearly rate with growth added each year.",
+   "board": [
+    {
+     "text": "Years ≈ 72 ÷ rate",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "A",
+   "say": "Yesterday's challenge: $60 in 2:3 = $24 and $36. Your turn: at 8% a year, when does money double? Comment your answer. I'll show it tomorrow!",
+   "board": [
+    {
+     "text": "Yesterday: $24 and $36",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 61,
+     "color": "green"
+    },
+    {
+     "text": "8% a year → ?",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 80,
+     "color": "orange"
+    }
+   ],
+   "clear": true
+  }
+ ],
+ "captions": {
+  "title": "When Does Money Double at 9%? The Rule of 72 #shorts",
+  "madeForKids": false,
+  "description": "Rule of 72: years to double ≈ 72 ÷ yearly rate. At 9% that is 72 ÷ 9 ≈ 8 years.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #compoundinterest #money #mathtricks #shorts"
+ }
+}

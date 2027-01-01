@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r24-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 24,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "question": "What number comes next in this series?",
+ "show": "1, 2, 6, 24, 120, ?",
+ "options": [
+  "240",
+  "720",
+  "600",
+  "144"
+ ],
+ "answer": 1,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "1, 2, 6, 24, 120, ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "1, 2, 6, 24, 120, ?",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "Multiply by 2, then 3, then 4, then 5.",
+   "board": [
+    {
+     "text": "×2  ×3  ×4  ×5",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "So next is times 6: 120 times 6 is 720.",
+   "board": [
+    {
+     "text": "120 × 6 = 720",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 27. Today's challenge: 33, 35, 39, 45, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Can You Find the Next Number? 1, 2, 6, 24, 120, ? #shorts",
+  "madeForKids": false,
+  "description": "The multipliers go 2, 3, 4, 5, so next is × 6. So the answer is 720.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

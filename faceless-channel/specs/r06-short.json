@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r06-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 6,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "04-reggaeton-groove.mp3",
+ "musicvol": 0.8,
+ "question": "What number comes next in this series?",
+ "show": "1, 1, 2, 3, 5, 8, ?",
+ "options": [
+  "11",
+  "12",
+  "16",
+  "13"
+ ],
+ "answer": 3,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "1, 1, 2, 3, 5, 8, ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "1, 1, 2, 3, 5, 8, ?",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "Each number is the sum of the two before it.",
+   "board": [
+    {
+     "text": "Add the last two",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "5 plus 8 is 13.",
+   "board": [
+    {
+     "text": "5 + 8 = 13",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 39. Today's challenge: 4, 12, 36, 108, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Can You Find the Next Number? 1, 1, 2, 3, 5, 8, ? #shorts",
+  "madeForKids": false,
+  "description": "Each number is the sum of the two before it. So the answer is 13.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

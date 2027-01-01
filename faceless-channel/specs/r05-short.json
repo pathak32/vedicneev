@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r05-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 5,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.8,
+ "question": "What number comes next in this series?",
+ "show": "2, 3, 5, 7, 11, ?",
+ "options": [
+  "13",
+  "12",
+  "15",
+  "14"
+ ],
+ "answer": 0,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "2, 3, 5, 7, 11, ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "2, 3, 5, 7, 11, ?",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "These are all prime numbers.",
+   "board": [
+    {
+     "text": "All prime numbers",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "The next prime after 11 is 13.",
+   "board": [
+    {
+     "text": "Next prime: 13",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 33. Today's challenge: 7, 15, 23, 31, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Can You Find the Next Number? 2, 3, 5, 7, 11, ? #shorts",
+  "madeForKids": false,
+  "description": "They are the prime numbers. So the answer is 13.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

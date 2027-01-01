@@ -1,0 +1,156 @@
+{
+ "id": "vmv-a11-short",
+ "type": "story",
+ "slot": "aptitude",
+ "day": 11,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "16% of 25 = ?",
+ "music": "03-trap-bells.mp3",
+ "musicvol": 0.8,
+ "people": {
+  "A": {
+   "name": "Leo",
+   "color": "yellow",
+   "hair": [
+    150,
+    90,
+    40
+   ],
+   "skin": [
+    250,
+    215,
+    185
+   ]
+  },
+  "B": {
+   "name": "Grandma",
+   "color": "red",
+   "long_hair": true,
+   "hair": [
+    185,
+    185,
+    190
+   ],
+   "skin": [
+    250,
+    215,
+    185
+   ],
+   "glasses": true
+  }
+ },
+ "hook": {
+  "big": "16% of 25 = ?",
+  "line": "In 1 second. Here's how",
+  "say": "The percent flip trick."
+ },
+ "thumb": {
+  "top": "APTITUDE",
+  "big": "16% of 25",
+  "line": "In 1 second"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "My homework says: what is 16% of 25? That looks hard.",
+   "board": [
+    {
+     "text": "16% of 25 = ?",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Flip it! 16% of 25 is the same as 25% of 16.",
+   "board": [
+    {
+     "text": "16% of 25 = 25% of 16",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 64,
+     "color": "blue"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "And 25% of 16 is easy: 4.",
+   "board": [
+    {
+     "text": "25% of 16 = 4",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "So 16% of 25 is 4. That was quick!",
+   "board": [
+    {
+     "text": "16% of 25 = 4 ✓",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 80,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "It works every time, because both are the two numbers multiplied, divided by 100.",
+   "board": [
+    {
+     "text": "x% of y = y% of x",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 80,
+     "color": "white"
+    },
+    {
+     "text": "16 × 25 ÷ 100 = 4",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 80,
+     "color": "green"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "A",
+   "say": "Yesterday's challenge: 6 and 12 days together = 4 days. Your turn: what is 12% of 50? Comment your answer. I'll show it tomorrow!",
+   "board": [
+    {
+     "text": "Yesterday: 4 days",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 64,
+     "color": "green"
+    },
+    {
+     "text": "12% of 50 = ?",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 80,
+     "color": "orange"
+    }
+   ],
+   "clear": true
+  }
+ ],
+ "captions": {
+  "title": "16% of 25 in 1 Second (Percent Flip Trick) #shorts",
+  "madeForKids": false,
+  "description": "x% of y = y% of x. So 16% of 25 = 25% of 16 = 4.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #percentage #mathtricks #mentalmath #shorts"
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "id": "vmv-a22-short",
+ "type": "story",
+ "slot": "aptitude",
+ "day": 22,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "50% off + 20% off = ?",
+ "music": "04-reggaeton-groove.mp3",
+ "musicvol": 0.8,
+ "people": {
+  "A": {
+   "name": "Maya",
+   "color": "green",
+   "long_hair": true,
+   "hair": [
+    90,
+    50,
+    25
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ]
+  },
+  "B": {
+   "name": "Dad",
+   "color": "blue",
+   "hair": [
+    25,
+    20,
+    20
+   ],
+   "skin": [
+    224,
+    172,
+    125
+   ],
+   "glasses": true
+  }
+ },
+ "hook": {
+  "big": "50% + 20% = 70%?",
+  "line": "Not 70%! Here's why",
+  "say": "A shop trick that fools almost everyone."
+ },
+ "thumb": {
+  "top": "APTITUDE",
+  "big": "50% + 20% = ?",
+  "line": "It's not 70%"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "This $120 jacket is 50% off, and today there's an extra 20% off. That's 70% off!",
+   "board": [
+    {
+     "text": "$120: 50% + 20% off",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 71,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Not quite. The second discount comes off the new price. 50% off $120 is $60.",
+   "board": [
+    {
+     "text": "$120 − 50% = $60",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 80,
+     "color": "blue"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Then 20% off $60 is $48.",
+   "board": [
+    {
+     "text": "$60 − 20% = $48",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "So I save $72 out of $120. That's 60%, not 70%!",
+   "board": [
+    {
+     "text": "Saved $72 = 60% off",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 71,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Quick rule: add the two, then take away their product divided by 100.",
+   "board": [
+    {
+     "text": "50 + 20 − (50 × 20 ÷ 100)",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 54,
+     "color": "white"
+    },
+    {
+     "text": "= 60% ✓",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 80,
+     "color": "green"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "A",
+   "say": "Yesterday's challenge: at 9% money doubles in about 8 years. Your turn: 20% off, then 10% off. What's the total? Comment your answer. I'll show it tomorrow!",
+   "board": [
+    {
+     "text": "Yesterday: about 8 years",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 56,
+     "color": "green"
+    },
+    {
+     "text": "20% + 10% = ?",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 80,
+     "color": "orange"
+    }
+   ],
+   "clear": true
+  }
+ ],
+ "captions": {
+  "title": "50% Off + 20% Off Is NOT 70% Off (Shop Trick) #shorts",
+  "madeForKids": false,
+  "description": "Two discounts in a row: the second comes off the new price. 50% then 20% off is 60% off in total: 50 + 20 − (50 × 20 ÷ 100) = 60.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #percentage #discount #mathtricks #mentalmath #shorts"
+ }
+}

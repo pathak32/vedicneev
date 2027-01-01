@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r13-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 13,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "01-pop-bounce.mp3",
+ "musicvol": 0.8,
+ "question": "What is the angle between the clock hands at 3:30?",
+ "show": "3:30  →  ?°",
+ "options": [
+  "75°",
+  "90°",
+  "60°",
+  "105°"
+ ],
+ "answer": 0,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "3:30  →  ?°",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "3:30  →  ?°",
+  "line": "It's NOT 90°!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "At 3:30 the minute hand points at 6, which is 180 degrees.",
+   "board": [
+    {
+     "text": "Minute hand: 180°",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "The hour hand has moved halfway to 4, to 105 degrees. 180 minus 105 is 75.",
+   "board": [
+    {
+     "text": "Hour 105° → 75°",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 41. Today's challenge: 15, 21, 27, 33, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Clock Puzzle: The Angle at 3:30 Is NOT 90° #shorts",
+  "madeForKids": false,
+  "description": "Minute hand at 180°, hour hand at 105° (halfway from 3 to 4), so the angle is 75°.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

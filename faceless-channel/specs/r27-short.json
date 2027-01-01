@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r27-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 27,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "05-edm-drive.mp3",
+ "musicvol": 0.8,
+ "question": "What is the angle between the clock hands at 4:20?",
+ "show": "4:20  →  ?°",
+ "options": [
+  "0°",
+  "20°",
+  "10°",
+  "5°"
+ ],
+ "answer": 2,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "4:20  →  ?°",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "4:20  →  ?°",
+  "line": "It's NOT zero!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "At 4:20 the minute hand points at 4, which is 120 degrees.",
+   "board": [
+    {
+     "text": "Minute hand: 120°",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "The hour hand is a third of the way past 4, at 130 degrees. So the angle is 10.",
+   "board": [
+    {
+     "text": "Hour 130° → 10°",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 243. Today's challenge: 2, 5, 10, 17, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Clock Puzzle: The Angle at 4:20 Is NOT 0° #shorts",
+  "madeForKids": false,
+  "description": "Minute hand at 120°, hour hand at 130°, so the angle is 10°.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

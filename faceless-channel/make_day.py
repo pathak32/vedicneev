@@ -56,40 +56,52 @@ def problems(spec, facts):
 
 
 APPROVED = os.path.join(HERE, "approved.json")
-SHORT_HOUR_UTC = 12  # 12:30 UTC = 6 PM India time, one Short a day
-LONG_WEEKDAY = 6     # long videos on Sundays, same time
+# Posting slots (UTC), one video per slot per day. Hitesh's yes on Jan 1 2027:
+# the Vedic trick at 6 PM, the reasoning puzzle at 9:30 PM and the aptitude
+# story at 5:30 AM India time, from Jan 2 6 PM onwards. Long videos on Sundays.
+SLOTS = {"trick": (12, 30), "reasoning": (16, 0), "aptitude": (0, 0), "long": (12, 30)}
+FIRST = datetime(2027, 1, 2, 12, 0, tzinfo=timezone.utc)  # nothing new before tomorrow's 6 PM Short
+LONG_WEEKDAY = 6
 
 
-def next_slot(queue, fmt):
-    """The next free posting time for this format: one Short a day, one long video a week."""
-    now = datetime.now(timezone.utc)
+def slot_of(v):
+    return v.get("slot") or ("long" if v.get("format") == "long" else "trick")
+
+
+def next_slot(queue, slot):
+    """The next free posting time in this slot: one a day (long videos: one a week, Sundays)."""
+    now = max(datetime.now(timezone.utc), FIRST)
     taken = [datetime.fromisoformat(v["postAfter"].replace("Z", "+00:00"))
-             for v in queue["videos"] if v.get("postAfter") and v.get("format") == fmt]
-    start = max(taken) + timedelta(days=1) if taken else now
-    slot = start.replace(hour=SHORT_HOUR_UTC, minute=30, second=0, microsecond=0)
-    if slot < start:
-        slot += timedelta(days=1)
-    if fmt == "long":
-        while slot.weekday() != LONG_WEEKDAY:
-            slot += timedelta(days=1)
-    return slot.isoformat(timespec="seconds").replace("+00:00", "Z")
+             for v in queue["videos"] if v.get("postAfter") and slot_of(v) == slot]
+    start = max(max(taken) + timedelta(days=1), now) if taken else now
+    h, m = SLOTS[slot]
+    t = start.replace(hour=h, minute=m, second=0, microsecond=0)
+    if t < start:
+        t += timedelta(days=1)
+    if slot == "long":
+        while t.weekday() != LONG_WEEKDAY:
+            t += timedelta(days=1)
+    return t.isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ahead", type=int, default=3)
+    ap.add_argument("--ahead", type=int, default=2)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
     queue = json.load(open(QUEUE)) if os.path.exists(QUEUE) else {"videos": []}
     approved = set(json.load(open(APPROVED))["ids"]) if os.path.exists(APPROVED) else set()
     done = {v["id"] for v in queue["videos"]}
-    waiting = [v for v in queue["videos"] if not v.get("posted")]
     specs = [json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(HERE, "specs", "*.json"))]
-    specs.sort(key=lambda s: (s.get("day", 0), s.get("format") != "short", s["id"]))
-    todo = [s for s in specs if s["id"] not in done][: max(0, a.ahead - len(waiting))]
+    specs.sort(key=lambda s: (s.get("day", 0), s["id"]))
+    # Keep --ahead made, unposted videos waiting in each slot, in day order.
+    todo = []
+    for slot in SLOTS:
+        waiting = [v for v in queue["videos"] if not v.get("posted") and slot_of(v) == slot]
+        todo += [s for s in specs if slot_of(s) == slot and s["id"] not in done][: max(0, (1 if slot == "long" else a.ahead) - len(waiting))]
     if not todo:
-        print(f"nothing to make: {len(waiting)} video(s) already waiting, {len([s for s in specs if s['id'] not in done])} spec(s) left")
+        print("nothing to make: every slot has enough videos waiting")
         return
 
     outdir = tempfile.mkdtemp() if a.dry_run else os.path.join(HERE, "videos")
@@ -117,14 +129,14 @@ def main():
             continue
         if not a.dry_run:
             queue["videos"].append({
-                "id": spec["id"], "type": spec.get("type", "concept"), "format": spec["format"],
+                "id": spec["id"], "type": spec.get("type", "concept"), "slot": slot_of(spec), "format": spec["format"],
                 "video": rel(video), "thumb": rel(thumb), "captions": spec["captions"], "facts": facts,
                 "voice": os.path.exists(voice), "madeAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 # A spec listed in approved.json was checked by Claude (maths,
                 # title, description); the render checks above passed, so it is
                 # scheduled. Anything else waits for the check.
                 "approved": spec["id"] in approved,
-                "postAfter": next_slot(queue, spec["format"]) if spec["id"] in approved else None,
+                "postAfter": next_slot(queue, slot_of(spec)) if spec["id"] in approved else None,
             })
     if not a.dry_run:
         json.dump(queue, open(QUEUE, "w"), ensure_ascii=False, indent=2)

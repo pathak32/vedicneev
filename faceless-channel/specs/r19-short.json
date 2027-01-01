@@ -1,0 +1,61 @@
+{
+ "id": "vmv-r19-short",
+ "type": "puzzle",
+ "slot": "reasoning",
+ "day": 19,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Reasoning Puzzle",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "question": "What number comes next in this series?",
+ "show": "0, 3, 8, 15, 24, ?",
+ "options": [
+  "33",
+  "36",
+  "35",
+  "32"
+ ],
+ "answer": 2,
+ "think": 5,
+ "thumb": {
+  "top": "REASONING PUZZLE",
+  "big": "0, 3, 8, 15, 24, ?",
+  "line": "5 seconds. Can you?"
+ },
+ "hook": {
+  "big": "0, 3, 8, 15, 24, ?",
+  "line": "Only 5 seconds!",
+  "say": "Most people need more time. Can you get it?"
+ },
+ "explain": [
+  {
+   "say": "Each number is one less than a square: 1, 4, 9, 16, 25.",
+   "board": [
+    {
+     "text": "Squares minus 1",
+     "row": 0,
+     "size": 70,
+     "color": "blue"
+    }
+   ]
+  },
+  {
+   "say": "Next square is 36, minus 1 is 35.",
+   "board": [
+    {
+     "text": "6² − 1 = 35",
+     "row": 1,
+     "size": 70,
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "outro": "Yesterday's challenge answer: 324. Today's challenge: 4, 7, 12, 19, what comes next? Comment your answer. I'll show it tomorrow!",
+ "captions": {
+  "title": "Can You Find the Next Number? 0, 3, 8, 15, 24, ? #shorts",
+  "madeForKids": false,
+  "description": "Each is one less than a square number. So the answer is 35.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new puzzle every day: {SUBSCRIBE}\n\n#reasoning #puzzle #brainteaser #mathpuzzle #aptitude #shorts"
+ }
+}

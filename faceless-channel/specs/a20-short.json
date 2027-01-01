@@ -1,0 +1,148 @@
+{
+ "id": "vmv-a20-short",
+ "type": "story",
+ "slot": "aptitude",
+ "day": 20,
+ "format": "short",
+ "tag": "Vedic Maths Visuals",
+ "header": "Share $100 in 3:7",
+ "music": "02-desi-dhol.mp3",
+ "musicvol": 0.8,
+ "people": {
+  "A": {
+   "name": "Sara",
+   "color": "blue",
+   "long_hair": true,
+   "hair": [
+    20,
+    15,
+    15
+   ],
+   "skin": [
+    150,
+    100,
+    70
+   ]
+  },
+  "B": {
+   "name": "Uncle Ravi",
+   "color": "green",
+   "hair": [
+    20,
+    15,
+    15
+   ],
+   "skin": [
+    198,
+    134,
+    90
+   ]
+  }
+ },
+ "hook": {
+  "big": "$100 in the ratio 3:7",
+  "line": "3 steps. Here's how",
+  "say": "Sharing money the fair way."
+ },
+ "thumb": {
+  "top": "APTITUDE",
+  "big": "$100 in 3 : 7",
+  "line": "3 quick steps"
+ },
+ "lines": [
+  {
+   "who": "A",
+   "say": "Grandpa gave us $100 to share in the ratio 3 to 7. How much do we each get?",
+   "board": [
+    {
+     "text": "$100 in the ratio 3:7",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 64,
+     "color": "white"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Step 1: add the ratio. 3 plus 7 is 10 equal parts.",
+   "board": [
+    {
+     "text": "3 + 7 = 10 parts",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 80,
+     "color": "blue"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "B",
+   "say": "Step 2: one part is $100 divided by 10: $10.",
+   "board": [
+    {
+     "text": "$100 ÷ 10 = $10",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 80,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "who": "A",
+   "say": "Step 3: I get 3 parts, $30, and you get 7 parts, $70!",
+   "board": [
+    {
+     "text": "$30 and $70",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 80,
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "who": "B",
+   "say": "Check: $30 plus $70 is $100. It always adds back up.",
+   "board": [
+    {
+     "text": "$30 + $70 = $100 ✓",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 75,
+     "color": "green"
+    }
+   ],
+   "clear": true
+  },
+  {
+   "who": "A",
+   "say": "Yesterday's challenge: up and down 30% = 9% less. Your turn: share $90 in the ratio 1 to 2. Comment your answer. I'll show it tomorrow!",
+   "board": [
+    {
+     "text": "Yesterday: 9% less",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 64,
+     "color": "green"
+    },
+    {
+     "text": "$90 in 1:2 = ?",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 80,
+     "color": "orange"
+    }
+   ],
+   "clear": true
+  }
+ ],
+ "captions": {
+  "title": "Share $100 in the Ratio 3:7 in 3 Steps #shorts",
+  "madeForKids": false,
+  "description": "Add the ratio (3 + 7 = 10 parts), find one part ($100 ÷ 10 = $10), then multiply: $30 and $70.\n\nLearn it step by step: https://vedicmindai.in/blog\nPractise more tricks free: https://vedicmindai.in\nSubscribe for a new maths puzzle or trick every day: {SUBSCRIBE}\n\n#aptitude #ratio #mathtricks #mentalmath #shorts"
+ }
+}

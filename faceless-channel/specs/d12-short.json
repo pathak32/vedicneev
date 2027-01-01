@@ -1,6 +1,8 @@
 {
  "id": "vmv-d12-short",
  "type": "concept",
+ "style": "pop",
+ "slot": "trick",
  "day": 12,
  "format": "short",
  "tag": "Vedic Maths Visuals",
@@ -8,6 +10,11 @@
  "thumb": {
   "big": "45²",
   "line": "= 2025  in 2 seconds"
+ },
+ "hook": {
+  "big": "45²",
+  "line": "= 2025 in 2 seconds?!",
+  "say": "No calculator. Can you do this in your head?"
  },
  "music": "02-desi-dhol.mp3",
  "musicvol": 0.8,
@@ -80,12 +87,29 @@
    ]
   },
   {
-   "say": "Try 135² yourself. Answer in the comments, and follow for a new shortcut every day.",
+   "say": "Yesterday's answer: 25² = 625. Today's challenge: 135². Comment your answer!",
+   "clear": true,
    "board": [
+    {
+     "text": "Today's challenge",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 80,
+     "color": "yellow",
+     "w": "Black"
+    },
+    {
+     "text": "Yesterday: 25² = 625",
+     "x": 0.5,
+     "y": 0.14,
+     "size": 56,
+     "color": "green",
+     "w": "Bold"
+    },
     {
      "text": "135²",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.74,
      "size": 100,
      "color": "orange",
      "w": "Black"
