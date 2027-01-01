@@ -1,4 +1,6 @@
 import { ALLOWED_LINKS } from "./check";
+import { crossLinkProblems } from "./crossLinks";
+import { withoutFaq } from "./searchTerms";
 import { REGIONAL_SAINIK_CATEGORIES, type RegionalLang } from "./languages";
 
 /**
@@ -25,6 +27,8 @@ const SCRIPT_RANGES: Record<RegionalLang, string> = {
 };
 
 export interface RegionalCheckInput {
+  /** The English slug this version translates. */
+  slug: string;
   title: string;
   excerpt: string;
   category: string;
@@ -44,12 +48,14 @@ function count(body: string, pattern: RegExp): number {
   return (body.match(pattern) ?? []).length;
 }
 
-export function regionalPrePublishCheck(post: RegionalCheckInput, lang: RegionalLang, englishContent: string): CheckResult {
+export function regionalPrePublishCheck(post: RegionalCheckInput, lang: RegionalLang, englishWithFaq: string): CheckResult {
+  const englishContent = withoutFaq(englishWithFaq);
   const problems: string[] = [];
   const body = post.content;
   const raw = `${post.title}\n${post.excerpt}\n${body}`;
 
   if (!post.title.trim() || !post.excerpt.trim() || !post.category.trim()) problems.push("title, excerpt or category is empty");
+  problems.push(...crossLinkProblems(post.slug));
   if (post.category !== REGIONAL_SAINIK_CATEGORIES[lang]) problems.push(`category is not the ${lang} series category`);
   if (post.excerpt.length < 80 || post.excerpt.length > 220) problems.push(`excerpt is ${post.excerpt.length} characters (80 to 220)`);
   if (raw.includes("`") || raw.includes("${")) problems.push("backtick or ${ in the text");

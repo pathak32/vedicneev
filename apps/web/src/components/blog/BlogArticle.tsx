@@ -27,10 +27,15 @@ export interface BlogArticleProps {
   otherLanguage?: { href: string; label: string };
   /** Links to the article in further languages, each labelled in its own script. */
   moreLanguages?: { href: string; label: string }[];
+  /**
+   * "More on this" link to the matching skill page on vedicmindai.in (Sainik
+   * series, see src/lib/blog/sainik/crossLinks.ts). Shown after the article.
+   */
+  moreOnThis?: { href: string; label: string };
 }
 
 /** Shared renderer for a full article — used by /blog/[slug], /hi/blog/[slug] (public) and /admin/blogs/[id]/preview (draft). */
-export function BlogArticle({ post, lang = "en", otherLanguage, moreLanguages }: BlogArticleProps) {
+export function BlogArticle({ post, lang = "en", otherLanguage, moreLanguages, moreOnThis }: BlogArticleProps) {
   // Splits at the middle `##` heading so the mid-article CTA lands on a
   // real section boundary, never mid-sentence — see splitMarkdownAtMidpoint's
   // own comment for the short-post fallback (no `after` half at all).
@@ -120,6 +125,22 @@ export function BlogArticle({ post, lang = "en", otherLanguage, moreLanguages }:
       ) : null}
 
       {cta}
+
+      {moreOnThis ? (
+        <aside dir="ltr" lang={uiLang} className="rounded-lg border border-border bg-muted/40 px-4 py-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            {uiLang === "hi" ? "इस पर और" : "More on this"}
+          </p>
+          <a
+            href={moreOnThis.href}
+            target="_blank"
+            rel="noopener"
+            className="mt-1 block text-sm font-semibold text-primary hover:underline"
+          >
+            {moreOnThis.label}
+          </a>
+        </aside>
+      ) : null}
     </article>
   );
 }

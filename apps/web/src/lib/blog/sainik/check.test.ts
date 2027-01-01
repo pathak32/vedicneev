@@ -12,7 +12,7 @@ describe("Sainik blog pre-publish check", () => {
       return [...en.problems.map((p) => `${item.order} en: ${p}`), ...hi.problems.map((p) => `${item.order} hi: ${p}`)];
     });
     expect(failures).toEqual([]);
-    expect(SAINIK_QUEUE).toHaveLength(114);
+    expect(SAINIK_QUEUE).toHaveLength(122);
   });
 
   it("holds a post with an outside link or Romanized Hindi", () => {

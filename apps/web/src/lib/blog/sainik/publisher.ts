@@ -23,6 +23,8 @@ import type { SainikQueueItem } from "./types";
  *   person and skipped, so the autopilot never undoes a manual unpublish.
  * - The queue is only ever created from, never edited: a published post is
  *   left exactly as it is.
+ * - A post with publishFrom waits until that India day; later posts in the
+ *   queue go out meanwhile.
  */
 
 /** The small part of the Prisma client this needs, so tests can pass a fake. */
@@ -61,7 +63,7 @@ export interface HeldPost {
 
 export interface PublishRunResult {
   /** Why nothing was attempted, when nothing was. */
-  skipped?: "before-publish-hour" | "daily-quota-met" | "queue-finished";
+  skipped?: "before-publish-hour" | "daily-quota-met" | "queue-finished" | "nothing-due-yet";
   publishedToday: number;
   published: PublishedPair[];
   held: HeldPost[];
@@ -75,6 +77,11 @@ export function startOfIndiaDay(now: Date): Date {
   const ist = new Date(now.getTime() + IST_OFFSET_MS);
   const midnightIstAsUtc = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate());
   return new Date(midnightIstAsUtc - IST_OFFSET_MS);
+}
+
+/** The India calendar day of `now`, as YYYY-MM-DD. */
+export function indiaDate(now: Date): string {
+  return new Date(now.getTime() + IST_OFFSET_MS).toISOString().slice(0, 10);
 }
 
 export function indiaHour(now: Date): number {
@@ -106,12 +113,15 @@ export async function publishSainikBatch(
   if (waiting.length === 0) return { ...base, skipped: "queue-finished", remainingInQueue: 0 };
   if (indiaHour(now) < SAINIK_PUBLISH_FROM_IST_HOUR) return { ...base, skipped: "before-publish-hour", remainingInQueue: waiting.length };
   if (publishedToday >= perDay) return { ...base, skipped: "daily-quota-met", remainingInQueue: waiting.length };
+  const today = indiaDate(now);
+  const due = waiting.filter((item) => !item.publishFrom || item.publishFrom <= today);
+  if (due.length === 0) return { ...base, skipped: "nothing-due-yet", remainingInQueue: waiting.length };
 
   let room = perDay - publishedToday;
   const published: PublishedPair[] = [];
   let remaining = waiting.length;
 
-  for (const item of waiting) {
+  for (const item of due) {
     if (room <= 0) break;
     const en = { ...item.en, slug: item.slug, category: SAINIK_BLOG_CATEGORY_EN };
     const hi = { ...item.hi, slug: hindiSlugFor(item.slug), category: SAINIK_BLOG_CATEGORY_HI };
