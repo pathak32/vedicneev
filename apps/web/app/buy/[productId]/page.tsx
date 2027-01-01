@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@vedicneev/db";
+import { isSupabaseAuthConfigured } from "@vedicneev/auth";
 
 import { localize } from "@/lib/exam/localize";
 import type { Multilingual } from "@/lib/exam/types";
 import type { StoreProduct } from "@/lib/store/types";
 import { BuyPageClient } from "@/components/store/BuyPageClient";
+import { getAuthenticatedUser } from "@/lib/auth/getAuthenticatedUser";
 
 export const dynamic = "force-dynamic";
 
@@ -49,5 +51,11 @@ export default async function BuyPage({
     previewOmrInstructions: (product.previewOmrInstructions as string[] | null) ?? null,
   };
 
-  return <BuyPageClient product={storeProduct} initialPromoCode={searchParams.promo} />;
+  // With real sign-in on, /api/checkout needs a signed-in buyer (it answers
+  // 401 otherwise — see resolveCheckoutUser). Checked here from the session
+  // cookie so a signed-out visitor sees "sign in to buy" up front and is
+  // sent to /login and back, instead of a bare "Not authenticated." error.
+  const signInRequired = isSupabaseAuthConfigured() && !(await getAuthenticatedUser());
+
+  return <BuyPageClient product={storeProduct} initialPromoCode={searchParams.promo} signInRequired={signInRequired} />;
 }

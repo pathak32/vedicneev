@@ -7,6 +7,7 @@ import { isSupabaseAuthConfigured } from "@vedicneev/auth";
 import { authDemoAllowed } from "@/lib/auth/demoMode";
 import { resolveCheckoutUser } from "@/lib/auth/resolveCheckoutUser";
 import { createRazorpayOrder } from "@/lib/payments/razorpayServer";
+import { checkPromoRules } from "@/lib/store/promoRules";
 
 // Creates a Razorpay order and PENDING Purchase row(s) — never cache or
 // statically collect this route.
@@ -46,6 +47,12 @@ export async function POST(request: Request) {
     const found = await prisma.promoCode.findUnique({ where: { code } });
     if (!found || !found.isActive) {
       return NextResponse.json({ error: "This promo code isn't valid." }, { status: 400 });
+    }
+    // End date and product limits (src/lib/store/promoRules.ts), enforced
+    // here on the real order amount, not only in the browser's preview.
+    const ruleCheck = checkPromoRules(found.code, primaryProduct.id);
+    if (!ruleCheck.ok) {
+      return NextResponse.json({ error: ruleCheck.error }, { status: 400 });
     }
     promo = found;
   }
