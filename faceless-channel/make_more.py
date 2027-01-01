@@ -134,7 +134,8 @@ def challenges():
         elif kind == 2:
             c = i % 5; xs = [k * k + c for k in range(1, 5)]; ans = 25 + c
         else:
-            a = 10 + i; xs = [a, a + 2, a + 6, a + 12]; ans = a + 20
+            a = 16 if i == 7 else 10 + i  # 17, 19, 23, 29 are also primes, so that one would have two answers
+            xs = [a, a + 2, a + 6, a + 12]; ans = a + 20
         out.append((seq(xs) + ", ?", ans))
     return out
 
@@ -202,8 +203,8 @@ def t_speed(s, nxt):
     return dict(header="Average speed = ?", big=f"{v1} and {v2} km/h", line=f"Average is NOT {naive}!", say="Almost everyone gets this wrong.",
         thumb=("APTITUDE", f"{v1} + {v2} km/h", f"Average is NOT {naive}"),
         lines=[("A", f"We drove {d} km to the lake at {v1} km/h and came back at {v2}. So the average was {naive}, right?", [bd(f"{v1} km/h there, {v2} back", .45, "white")], True),
-               ("B", f"Let's check with time. Going took {d} divided by {v1}: {t1} hours.", [bd(f"{d} ÷ {v1} = {t1} h", .2, "blue")], True),
-               ("B", f"Coming back took {d} divided by {v2}: {t2} hours.", [bd(f"{d} ÷ {v2} = {t2} h", .45, "yellow")], False),
+               ("B", f"Let's check with time. Going took {d} divided by {v1}: {t1} hour{'s' if t1 != 1 else ''}.", [bd(f"{d} ÷ {v1} = {t1} h", .2, "blue")], True),
+               ("B", f"Coming back took {d} divided by {v2}: {t2} hour{'s' if t2 != 1 else ''}.", [bd(f"{d} ÷ {v2} = {t2} h", .45, "yellow")], False),
                ("A", f"So {2 * d} km in {t1 + t2} hours. That's {avg} km/h, not {naive}!", [bd(f"{2 * d} ÷ {t1 + t2} = {avg} km/h", .72, "green")], False),
                ("B", "Shortcut for the same distance both ways: 2 times a times b, divided by a plus b.", [bd(f"2 × {v1} × {v2} ÷ ({v1} + {v2})", .3, "white", 64), bd(f"= {avg} km/h ✓", .62, "green", 100)], True),
                ("A", f"Your turn: {nxt[0]} km/h there, {nxt[1]} km/h back. What's the average? Comment below and follow for more!", [bd(f"{nxt[0]} and {nxt[1]} → ?", .45, "orange", 110)], True)],
