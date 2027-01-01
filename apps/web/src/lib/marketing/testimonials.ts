@@ -1,3 +1,5 @@
+import { AISSEE_FOCUS_ON } from "@/lib/marketing/examFocus";
+
 export interface Testimonial {
   quote: string;
   name: string;
@@ -21,7 +23,7 @@ export const SAMPLE_TESTIMONIALS: Testimonial[] = [
     quote:
       "The Mistake Vault changed how my daughter reviews mock tests — she's not just re-reading questions, she can see exactly which ones were careless mistakes versus things she needs to actually relearn.",
     name: "A parent",
-    role: "Class 6 JNVST aspirant",
+    role: AISSEE_FOCUS_ON ? "Class 6 Sainik School aspirant" : "Class 6 JNVST aspirant",
     initials: "P",
   },
   {
@@ -35,7 +37,7 @@ export const SAMPLE_TESTIMONIALS: Testimonial[] = [
     quote:
       "I liked seeing exactly where my son's score actually ranked against other kids taking the same mock, instead of a generic score with no context — it made the prep feel targeted instead of guesswork.",
     name: "A parent",
-    role: "RMS aspirant",
+    role: AISSEE_FOCUS_ON ? "Class 9 Sainik School aspirant" : "RMS aspirant",
     initials: "P",
   },
 ];

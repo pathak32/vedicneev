@@ -10,9 +10,18 @@ import { SubscriptionReconciler } from "@/components/payments/SubscriptionReconc
 import { ServiceWorkerRegistration } from "@/components/pwa/ServiceWorkerRegistration";
 import { ActiveStudentProvider } from "@/lib/auth/ActiveStudentContext";
 import { SITE_NAME as siteName, SITE_URL as appUrl } from "@/lib/siteConfig";
+import { AISSEE_FOCUS_ON } from "@/lib/marketing/examFocus";
 
-const defaultDescription =
-  "K-8 competitive school entrance exam prep for JNVST, AISSEE, RMS, and premier private admissions like DPS — full-length mock tests, instant diagnostics, a Mistake Vault, and Vedic speed-math shortcuts.";
+// AISSEE focus month: title, description and keywords read Sainik-only.
+const defaultDescription = AISSEE_FOCUS_ON
+  ? "Sainik School (AISSEE 2027, 31 January) Class 6 and Class 9 prep — full-length mock tests on the real pattern, instant diagnostics, a Mistake Vault, and Vedic speed-math shortcuts."
+  : "K-8 competitive school entrance exam prep for JNVST, AISSEE, RMS, and premier private admissions like DPS — full-length mock tests, instant diagnostics, a Mistake Vault, and Vedic speed-math shortcuts.";
+const defaultTitle = AISSEE_FOCUS_ON
+  ? `${siteName} — Sainik School (AISSEE 2027) Mock Tests`
+  : `${siteName} — JNVST, AISSEE & RMS Mock Tests`;
+const defaultKeywords = AISSEE_FOCUS_ON
+  ? ["AISSEE mock test", "AISSEE 2027", "Sainik School entrance exam", "Sainik School Class 6", "Sainik School Class 9", "Vedic maths for kids"]
+  : ["JNVST mock test", "AISSEE mock test", "Navodaya Vidyalaya entrance exam", "Sainik School entrance exam", "RMS entrance exam", "Vedic maths for kids", "K-8 entrance exam preparation"];
 
 export const metadata: Metadata = {
   // Resolves relative OG/Twitter image URLs against the deployed origin.
@@ -21,19 +30,11 @@ export const metadata: Metadata = {
   // appended automatically; routes with no override (rare) fall back to
   // `default` below rather than silently reusing another page's title.
   title: {
-    default: `${siteName} — JNVST, AISSEE & RMS Mock Tests`,
+    default: defaultTitle,
     template: `%s | ${siteName}`,
   },
   description: defaultDescription,
-  keywords: [
-    "JNVST mock test",
-    "AISSEE mock test",
-    "Navodaya Vidyalaya entrance exam",
-    "Sainik School entrance exam",
-    "RMS entrance exam",
-    "Vedic maths for kids",
-    "K-8 entrance exam preparation",
-  ],
+  keywords: defaultKeywords,
   applicationName: siteName,
   // Explicit baseline (Next.js defaults to this anyway) so it's obvious at
   // a glance that indexing is opt-out per-route, not opt-in — see the
@@ -52,12 +53,12 @@ export const metadata: Metadata = {
     siteName,
     locale: "en_IN",
     url: "/",
-    title: `${siteName} — JNVST, AISSEE & RMS Mock Tests`,
+    title: defaultTitle,
     description: defaultDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} — JNVST, AISSEE & RMS Mock Tests`,
+    title: defaultTitle,
     description: defaultDescription,
   },
 };
