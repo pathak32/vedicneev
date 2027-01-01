@@ -93,7 +93,22 @@ console.log(line);
 if (channelId) console.log(`channel id: ${channelId}, subscribe link: https://www.youtube.com/channel/${channelId}?sub_confirmation=1`);
 // In GitHub Actions, also show it as a note on the run, so it can be read without the log.
 if (process.env.GITHUB_ACTIONS) console.log(`::${rightChannel ? "notice" : "error"} title=YouTube channel::${line}`);
-if (mode === "check") process.exit(rightChannel ? 0 : 1);
+if (mode === "check") {
+  // Read the latest posted video back from YouTube, as it shows on the channel.
+  const last = [...queue.videos].reverse().find((v) => v.posted?.status === "posted");
+  if (rightChannel && last) {
+    const token = await youtubeAccessToken(env);
+    const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails&id=${last.posted.id}`, { headers: { Authorization: `Bearer ${token}` } });
+    const item = (await res.json().catch(() => ({}))).items?.[0];
+    if (!item) console.log(`read back ${last.id}: not found on YouTube`);
+    else {
+      console.log(`read back ${last.id}: on channel "${item.snippet.channelTitle}", ${item.status.privacyStatus}, upload ${item.status.uploadStatus}, ${item.contentDetails.duration}`);
+      console.log(`  title: ${item.snippet.title}`);
+      console.log(`  description:\n${item.snippet.description.replace(/^/gm, "    ")}`);
+    }
+  }
+  process.exit(rightChannel ? 0 : 1);
+}
 
 if (!rightChannel) throw new Error("not posting: the token belongs to another channel (or the name in channel.json is spelt differently)");
 if (!entry) process.exit(0);
