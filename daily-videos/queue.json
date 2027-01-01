@@ -600,8 +600,10 @@
       "linkedinAs": "text",
       "posted": {
         "linkedin": {
-          "status": "sending",
-          "at": "2027-01-01T05:30:50.588Z"
+          "status": "posted",
+          "postUrn": "urn:li:share:7544636251610431488",
+          "commentUrn": "urn:li:comment:(urn:li:activity:7544636252092862464,7544636253107908608)",
+          "at": "2027-01-01T05:30:55.520Z"
         }
       }
     },
