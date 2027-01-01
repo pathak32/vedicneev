@@ -46,11 +46,11 @@ step stay the same.
 1. On your computer, in the repo, sign in to the new channel and get its token:
 
    ```bash
-   node scripts/daily-videos/youtube-auth.mjs <YOUTUBE_CLIENT_ID> <YOUTUBE_CLIENT_SECRET>
+   node scripts/faceless/youtube-auth.mjs <YOUTUBE_CLIENT_ID> <YOUTUBE_CLIENT_SECRET>
    ```
 
    In the Google window, pick the **Vedic Maths Visuals** channel, not the
-   VedicMindAI one. The script prints a refresh token.
+   VedicMindAI one. The script prints the channel name it got and saves the token as the secret below by itself (if the gh tool is installed).
 2. Save that token as a repository secret named `YOUTUBE_VMV_REFRESH_TOKEN`
    (GitHub > the repo > Settings > Secrets and variables > Actions > New
    repository secret). Keep it out of chats and screenshots.
