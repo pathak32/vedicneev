@@ -176,8 +176,23 @@ def taught():
     return seen
 
 
-def captions(title, explain, short):
-    desc = (f"{explain}\n\nOne new maths shortcut every day on {BRAND}. Practise more tricks free at {SITE}\n\n"
+# The vedicmindai.in blog post that teaches each trick (checked on the blog
+# list, Jan 1 2027). Tricks with no post of their own link the blog list.
+BLOG = {
+    "near100": f"{SITE}/blog/nikhilam-navatashcaramam-dashatah-multiply-near-100-in-your-head",
+    "times11": f"{SITE}/blog/how-to-multiply-by-11-using-vedic-maths-complete-visual-tutorial",
+    "digitsum": f"{SITE}/blog/vedic-maths-digit-sum-check-never-make-an-arithmetic-error-again",
+}
+# publish.mjs swaps this for the channel's own subscribe link at posting time.
+SUBSCRIBE = "{SUBSCRIBE}"
+
+
+def captions(title, explain, short, fam):
+    blog = BLOG.get(fam, f"{SITE}/blog")
+    desc = (f"{explain}\n\n"
+            f"Learn it step by step: {blog}\n"
+            f"Practise more tricks free: {SITE}\n"
+            f"Subscribe for one new maths shortcut every day: {SUBSCRIBE}\n\n"
             "#vedicmaths #mentalmath #mathtricks" + (" #shorts" if short else ""))
     return {"title": (title + (" #shorts" if short else ""))[:100], "description": desc, "madeForKids": False}
 
@@ -193,7 +208,7 @@ def main():
         lines = lines + [{"say": outro.format(q=q_say[0].upper() + q_say[1:] if fam == "digitsum" else q_say), "board": [B(q_board, .5, .8, 100, "orange")]}]
         spec = {"id": f"vmv-d{day:02d}-short", "type": "concept", "day": day, "format": "short", "tag": BRAND, "header": header,
                 "thumb": {"big": big, "line": line}, "music": MUSIC[(day - 1) % len(MUSIC)], "musicvol": 0.8,
-                "lines": lines, "captions": captions(title, explain, True)}
+                "lines": lines, "captions": captions(title, explain, True, fam)}
         json.dump(spec, open(os.path.join(out, f"d{day:02d}-short.json"), "w"), ensure_ascii=False, indent=1)
     for week, (fam, examples) in LONG.items():
         lines = []
@@ -211,7 +226,7 @@ def main():
                       "clear": True, "board": [B(q_board, .5, .45, 140, "orange")]})
         spec = {"id": f"vmv-w{week}-long", "type": "concept", "day": week * 7, "format": "long", "tag": BRAND,
                 "thumb": {"big": big, "line": line}, "music": MUSIC[(week + 1) % len(MUSIC)], "musicvol": 0.7,
-                "lines": lines, "captions": captions(title.replace(" (", " | 3 Examples (", 1), explain, False)}
+                "lines": lines, "captions": captions(title.replace(" (", " | 3 Examples (", 1), explain, False, fam)}
         json.dump(spec, open(os.path.join(out, f"w{week}-long.json"), "w"), ensure_ascii=False, indent=1)
     # No practice question may be one that a video teaches.
     teach = {(f, "%d × %d" % a if len(a) == 2 else "%d²" % a) if f != "times11" and f != "times25" else (f, f"{a[0]} × {11 if f == 'times11' else 25}") for f, a in taught()}

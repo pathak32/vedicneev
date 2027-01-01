@@ -65,8 +65,10 @@ async function signedInChannel() {
     console.log(`the signed-in account has no YouTube channel (results: ${data.pageInfo?.totalResults ?? 0})`);
     return null;
   }
-  return data.items[0].snippet?.title ?? `(channel ${data.items[0].id} with no name)`;
+  channelId = data.items[0].id;
+  return data.items[0].snippet?.title ?? `(channel ${channelId} with no name)`;
 }
+let channelId = null;
 
 const queue = readQueue();
 const waiting = queue.videos.filter((v) => !v.posted);
@@ -88,13 +90,14 @@ const channel = await signedInChannel();
 const rightChannel = channel === CHANNEL.name;
 const line = `signed in to YouTube channel: "${channel}"${rightChannel ? " (matches)" : ` - does NOT match "${CHANNEL.name}" in faceless-channel/channel.json`}`;
 console.log(line);
+if (channelId) console.log(`channel id: ${channelId}, subscribe link: https://www.youtube.com/channel/${channelId}?sub_confirmation=1`);
 // In GitHub Actions, also show it as a note on the run, so it can be read without the log.
 if (process.env.GITHUB_ACTIONS) console.log(`::${rightChannel ? "notice" : "error"} title=YouTube channel::${line}`);
 if (mode === "check") process.exit(rightChannel ? 0 : 1);
 
 if (!rightChannel) throw new Error("not posting: the token belongs to another channel (or the name in channel.json is spelt differently)");
 if (!entry) process.exit(0);
-const bad = problem(entry);
+const bad = problem(entry) ?? (!channelId && entry.captions.description.includes("{SUBSCRIBE}") ? "no channel id for the subscribe link" : null);
 if (bad) throw new Error(`${entry.id} not sent: ${bad}`);
 
 entry.posted = { status: "sending", at: new Date().toISOString() };
@@ -103,7 +106,10 @@ let result;
 try {
   const bytes = readFileSync(entry.video);
   const cover = entry.thumb && existsSync(entry.thumb) ? readFileSync(entry.thumb) : undefined;
-  const posted = await postToYouTube({ bytes, caption: entry.captions, cover }, env);
+  // The description's {SUBSCRIBE} becomes this channel's own subscribe link.
+  const subscribe = `https://www.youtube.com/channel/${channelId}?sub_confirmation=1`;
+  const caption = { ...entry.captions, description: entry.captions.description.replaceAll("{SUBSCRIBE}", subscribe) };
+  const posted = await postToYouTube({ bytes, caption, cover }, env);
   const url = entry.format === "long" ? `https://www.youtube.com/watch?v=${posted.id}` : posted.url;
   result = { status: "posted", id: posted.id, url, ...(posted.thumbnail ? { thumbnail: posted.thumbnail } : {}) };
 } catch (error) {

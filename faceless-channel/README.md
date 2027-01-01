@@ -67,3 +67,16 @@ prints the channel's name and posts nothing.
 Only after Hitesh says yes to the first video and its title and description:
 turn on the two timers (remove the `#` before the schedule lines in both
 workflows), merge, and let the daily check approve each video.
+
+## Checked and scheduled (live since Jan 1 2027)
+
+`approved.json` lists the specs Claude has checked (maths, title, description).
+`make_day.py` schedules a new video only if its spec is listed and its render
+passes the file checks: one Short a day at 6 PM India time (12:30 UTC) and one
+long video on Sundays. To hold a video back, take its id out of `approved.json`
+(or set `"approved": false` in `queue.json`). A new video type or a new spec is
+not posted until its id is added there after a check.
+
+Each description links the matching vedicmindai.in blog post, the site, and the
+channel's own subscribe link (`{SUBSCRIBE}` in a spec becomes the link at
+posting time).

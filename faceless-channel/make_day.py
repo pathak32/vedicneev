@@ -1,4 +1,4 @@
-"""Makes the next videos for the faceless channel and queues them, unapproved.
+"""Makes the next videos for the faceless channel and queues them.
 
     python3 faceless-channel/make_day.py [--ahead 3] [--dry-run]
 
@@ -11,7 +11,7 @@ publish step posts only entries that were checked and set to approved.
 --dry-run renders into a temporary folder and leaves the queue alone.
 """
 import argparse, glob, json, os, subprocess, sys, tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -55,6 +55,26 @@ def problems(spec, facts):
     return bad
 
 
+APPROVED = os.path.join(HERE, "approved.json")
+SHORT_HOUR_UTC = 12  # 12:30 UTC = 6 PM India time, one Short a day
+LONG_WEEKDAY = 6     # long videos on Sundays, same time
+
+
+def next_slot(queue, fmt):
+    """The next free posting time for this format: one Short a day, one long video a week."""
+    now = datetime.now(timezone.utc)
+    taken = [datetime.fromisoformat(v["postAfter"].replace("Z", "+00:00"))
+             for v in queue["videos"] if v.get("postAfter") and v.get("format") == fmt]
+    start = max(taken) + timedelta(days=1) if taken else now
+    slot = start.replace(hour=SHORT_HOUR_UTC, minute=30, second=0, microsecond=0)
+    if slot < start:
+        slot += timedelta(days=1)
+    if fmt == "long":
+        while slot.weekday() != LONG_WEEKDAY:
+            slot += timedelta(days=1)
+    return slot.isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ahead", type=int, default=3)
@@ -62,6 +82,7 @@ def main():
     a = ap.parse_args()
 
     queue = json.load(open(QUEUE)) if os.path.exists(QUEUE) else {"videos": []}
+    approved = set(json.load(open(APPROVED))["ids"]) if os.path.exists(APPROVED) else set()
     done = {v["id"] for v in queue["videos"]}
     waiting = [v for v in queue["videos"] if not v.get("posted")]
     specs = [json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(HERE, "specs", "*.json"))]
@@ -99,9 +120,11 @@ def main():
                 "id": spec["id"], "type": spec.get("type", "concept"), "format": spec["format"],
                 "video": rel(video), "thumb": rel(thumb), "captions": spec["captions"], "facts": facts,
                 "voice": os.path.exists(voice), "madeAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                # Set by the daily check (Claude) once the video, title and
-                # description are right; postAfter is the earliest posting time.
-                "approved": False, "postAfter": None,
+                # A spec listed in approved.json was checked by Claude (maths,
+                # title, description); the render checks above passed, so it is
+                # scheduled. Anything else waits for the check.
+                "approved": spec["id"] in approved,
+                "postAfter": next_slot(queue, spec["format"]) if spec["id"] in approved else None,
             })
     if not a.dry_run:
         json.dump(queue, open(QUEUE, "w"), ensure_ascii=False, indent=2)

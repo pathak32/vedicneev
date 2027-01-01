@@ -1,3 +1,27 @@
 {
-  "videos": []
+  "videos": [
+    {
+      "id": "vmv-d01-short",
+      "type": "concept",
+      "format": "short",
+      "video": "faceless-channel/videos/vmv-d01-short.mp4",
+      "thumb": "faceless-channel/videos/vmv-d01-short.jpg",
+      "captions": {
+        "title": "97 × 96 in 3 Seconds (No Calculator) #shorts",
+        "description": "Numbers just under 100: cross subtract, then multiply the shortfalls.\n\nLearn it step by step: https://vedicmindai.in/blog/nikhilam-navatashcaramam-dashatah-multiply-near-100-in-your-head\nPractise more tricks free: https://vedicmindai.in\nSubscribe for one new maths shortcut every day: {SUBSCRIBE}\n\n#vedicmaths #mentalmath #mathtricks #shorts",
+        "madeForKids": false
+      },
+      "facts": {
+        "seconds": 26.8,
+        "width": 1080,
+        "height": 1920,
+        "audio": true,
+        "mb": 0.8
+      },
+      "voice": false,
+      "madeAt": "2027-01-01T09:05:01+00:00",
+      "approved": true,
+      "postAfter": "2027-01-01T09:05:01Z"
+    }
+  ]
 }

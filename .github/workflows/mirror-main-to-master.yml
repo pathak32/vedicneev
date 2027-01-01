@@ -9,6 +9,11 @@ on:
   push:
     branches:
       - main
+    # The Vedic Maths Visuals bot commits its queue here several times a day.
+    # Those commits need no site build, so they don't mirror on their own;
+    # the next other push to main carries them to master.
+    paths-ignore:
+      - "faceless-channel/**"
 
 permissions:
   contents: write

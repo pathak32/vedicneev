@@ -6,11 +6,10 @@ name: Faceless channel - make videos
 # description) and sets approved + postAfter; faceless-publish.yml then posts.
 # Its commits touch only faceless-channel/, so they never start a Vercel build.
 #
-# The daily timer stays off until Hitesh says yes to the first video. To turn
-# it on, remove the # in front of the two schedule lines.
+# The daily timer is on since Hitesh's yes on the first video (Jan 1 2027).
 on:
-  # schedule:
-  #   - cron: "40 20 * * *"   # 2:10 AM India time, well before the posting slot
+  schedule:
+    - cron: "40 20 * * *"   # 2:10 AM India time, well before the posting slot
   workflow_dispatch:
     inputs:
       ahead:
@@ -34,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'schedule' && 'main' || github.ref }}
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
