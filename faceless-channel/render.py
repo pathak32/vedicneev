@@ -2,8 +2,10 @@
 
     python3 faceless-channel/render.py SPEC.json OUT.mp4 [--thumb THUMB.jpg] [--voice VOICE.mp3]
 
-Video types: each spec has a "type". Only "concept" exists today (whiteboard
-steps that write themselves in, subtitles, background music). A new type is
+Video types: each spec has a "type": "concept" (whiteboard steps, subtitles,
+background music; with "style": "pop" it uses the colourful look in pop.py),
+"story" (a chat about a calculation) and "puzzle" (a reasoning or aptitude
+question with a countdown). story and puzzle are in pop.py. A new type is
 added by writing its render function and listing it in TYPES at the bottom;
 the make and publish steps don't change.
 
@@ -20,6 +22,7 @@ under it. With no voice the video has music and subtitles only.
 Needs Python 3 with Pillow, and ffmpeg. No network, no AI service.
 """
 import argparse, json, math, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -151,7 +154,19 @@ def thumbnail(spec, out):
     im.save(out, quality=90)
 
 
-TYPES = {"concept": (render_concept, thumbnail)}
+import pop  # the colourful look and the newer video types
+
+
+def _concept(spec, out, voice=None):
+    return (pop.render_concept if spec.get("style") == "pop" else render_concept)(spec, out, voice=voice)
+
+
+def _concept_thumb(spec, out):
+    return (pop.thumbnail if spec.get("style") == "pop" else thumbnail)(spec, out)
+
+
+TYPES = {"concept": (_concept, _concept_thumb), "story": (pop.render_story, pop.thumbnail),
+         "puzzle": (pop.render_puzzle, pop.thumbnail)}
 
 
 def main():
