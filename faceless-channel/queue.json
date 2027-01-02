@@ -298,8 +298,9 @@
       },
       "voice": false,
       "madeAt": "2027-01-01T11:59:27+00:00",
-      "approved": true,
-      "postAfter": "2027-01-02T02:30:00Z"
+      "approved": false,
+      "postAfter": "2027-01-02T02:30:00Z",
+      "held": "missed its 8 AM Jan 2 slot (GitHub skipped the timer runs); held until Hitesh decides on posting it late"
     },
     {
       "id": "vmv-p03-short",
